@@ -17,4 +17,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://eanorambuena.github.io/sitemap.xml
+Sitemap: https://norambuena.org/sitemap.xml

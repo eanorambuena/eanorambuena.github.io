@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://eanorambuena.github.io',
+  site: 'https://norambuena.org',
   integrations: [
     react(),
   ],
