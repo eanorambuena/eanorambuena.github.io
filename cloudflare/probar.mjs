@@ -11,7 +11,7 @@ r = await ir('https://www.norambuena.org/news/?a=1'); assert.deepEqual([r.status
 r = await ir('http://norambuena.org/x'); assert.equal(r.headers.get('location'), 'https://norambuena.org/x');
 r = await ir('https://norambuena.org/waving'); assert.deepEqual([r.status, r.headers.get('location')], [301, 'https://norambuena.org/waving/']);
 r = await ir('https://norambuena.org/FineTubing/?v=2'); assert.deepEqual([r.status, r.headers.get('location')], [302, 'https://eanorambuena.github.io/FineTubing/?v=2']);
-r = await ir('https://norambuena.org/uc-resoluciones/Home.html'); assert.equal(r.status, 302);
+for (const p of ['/geoda/', '/uc-resoluciones/Home.html', '/uc-planes-de-mejora/']) assert.equal((await ir('https://norambuena.org' + p)).status, 302, p);
 r = await ir('https://norambuena.org/no'); assert.equal(r.status, 404);
 r = await ir('https://norambuena.org/', { method: 'POST', body: 'a' }); assert.equal(r.status, 405);
 await ir('https://norambuena.org/waving/a.mp3', { headers: { range: 'bytes=0-9', cookie: 'c=1' } });
