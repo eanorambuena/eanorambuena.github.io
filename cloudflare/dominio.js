@@ -4,9 +4,8 @@ const DOMINIO = 'norambuena.org';
 const ORIGEN = 'https://eanorambuena.github.io';
 
 // Estas siguen en github.io y desde aquí solo se redirige:
-// - finetubing: hasta comprobar que Google deja entrar desde el dominio.
 // - geoda (antes uc-resoluciones) y uc-planes-de-mejora: herramientas de trabajo de la UC.
-const EN_GITHUB = new Set(['finetubing', 'geoda', 'uc-resoluciones', 'uc-planes-de-mejora']);
+const EN_GITHUB = new Set(['geoda', 'uc-resoluciones', 'uc-planes-de-mejora']);
 
 const PEDIDO = ['accept', 'accept-language', 'if-modified-since', 'if-none-match', 'range', 'if-range', 'user-agent'];
 
