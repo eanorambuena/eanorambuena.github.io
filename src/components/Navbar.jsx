@@ -104,7 +104,7 @@ export default function Navbar() {
               href={href}
               onClick={(e) => { e.preventDefault(); scrollTo(href.slice(1)) }}
               aria-current={active === href ? 'page' : undefined}
-              class={`px-4 py-2 text-sm rounded-lg transition-all duration-200 no-underline ${
+              class={`px-3 py-2 text-sm rounded-lg transition-all duration-200 no-underline ${
                 active === href
                   ? 'text-primary bg-surface-white/10'
                   : 'text-secondary hover:text-primary hover:bg-surface-white/5'
@@ -114,8 +114,14 @@ export default function Navbar() {
             </a>
           ))}
             <a
+              href="/apps"
+              class="px-3 py-2 text-sm rounded-lg transition-all duration-200 no-underline text-secondary hover:text-primary hover:bg-surface-white/5"
+            >
+              {t.nav.apps}
+            </a>
+            <a
               href="/news"
-              class="px-4 py-2 text-sm rounded-lg transition-all duration-200 no-underline text-secondary hover:text-primary hover:bg-surface-white/5"
+              class="px-3 py-2 text-sm rounded-lg transition-all duration-200 no-underline text-secondary hover:text-primary hover:bg-surface-white/5"
             >
               {t.nav.news}
             </a>
@@ -179,6 +185,12 @@ export default function Navbar() {
                 {t.nav[labelKey]}
               </a>
             ))}
+              <a
+                href="/apps"
+                class="px-4 py-3 text-sm rounded-lg text-left transition-all no-underline text-secondary hover:text-primary hover:bg-surface-white/5"
+              >
+                {t.nav.apps}
+              </a>
               <a
                 href="/news"
                 class="px-4 py-3 text-sm rounded-lg text-left transition-all no-underline text-secondary hover:text-primary hover:bg-surface-white/5"
