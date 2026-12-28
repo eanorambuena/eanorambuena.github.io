@@ -10,7 +10,7 @@ const textoBuscable = (a, g) =>
   [a.nombre, a.es, a.en, a.nota?.es, a.nota?.en, g.es, g.en, a.buscar].filter(Boolean).join(' ')
 ---
 
-<Layout title="Apps | Emmanuel Norambuena" description="Las aplicaciones de Emmanuel Norambuena en un solo lugar: música, estudio, finanzas e inteligencia artificial. Búscalas y ábrelas desde aquí.">
+<Layout title="Apps | Emmanuel Norambuena" description="Las aplicaciones de Emmanuel Norambuena en un solo lugar: música, estudio, finanzas e inteligencia artificial. Búscalas y ábrelas desde aquí." hideMusicWidget>
   <main id="main-content" class="relative z-10 min-h-screen px-6 pt-1 pb-20">
     <section class="max-w-5xl mx-auto">
       <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="es">Mis aplicaciones</h1>
@@ -192,6 +192,7 @@ const textoBuscable = (a, g) =>
   }
 
   .buscador {
+    --equis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
     position: relative;
     color: var(--muted);
   }
@@ -229,7 +230,18 @@ const textoBuscable = (a, g) =>
     border-color: transparent;
     border-radius: 1rem;
   }
+  .buscador input:not(:placeholder-shown) {
+    padding-right: 1.125rem;
+  }
   .buscador input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: 0.75rem;
+    background: var(--secondary);
+    -webkit-mask: var(--equis) center / contain no-repeat;
+    mask: var(--equis) center / contain no-repeat;
     cursor: pointer;
   }
   kbd {
