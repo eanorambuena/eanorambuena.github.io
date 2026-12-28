@@ -7,6 +7,7 @@ Product Engineer specializing in AI infrastructure, full-stack development, and 
 
 ## Key pages
 - Portfolio: https://norambuena.org/
+- Apps: https://norambuena.org/apps/
 - GitHub: https://github.com/eanorambuena
 - LinkedIn: https://linkedin.com/in/eanorambuena
 
