@@ -1,0 +1,346 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { apps, categorias } from '../data/apps'
+
+const grupos = categorias
+  .map((c) => ({ ...c, apps: apps.filter((a) => a.categoria === c.id) }))
+  .filter((g) => g.apps.length > 0)
+
+const textoBuscable = (a, g) =>
+  [a.nombre, a.es, a.en, a.nota?.es, a.nota?.en, g.es, g.en, a.buscar].filter(Boolean).join(' ')
+---
+
+<Layout title="Apps | Emmanuel Norambuena" description="Las aplicaciones de Emmanuel Norambuena en un solo lugar: música, estudio, finanzas e inteligencia artificial. Búscalas y ábrelas desde aquí.">
+  <main id="main-content" class="relative z-10 min-h-screen px-6 pt-8 pb-20">
+    <section class="max-w-5xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="es">Mis aplicaciones</h1>
+      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="en" hidden>My apps</h1>
+
+      <p class="text-secondary text-lg leading-relaxed max-w-3xl" data-lang="es">
+        Lo que he construido y se puede usar hoy. Toca una para abrirla.
+      </p>
+      <p class="text-secondary text-lg leading-relaxed max-w-3xl" data-lang="en" hidden>
+        What I have built and you can use today. Tap one to open it.
+      </p>
+    </section>
+
+    <section id="boveda" class="boveda">
+      <form class="buscador" role="search" action="/apps/">
+        <svg class="lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.9-3.9" />
+        </svg>
+        <input
+          id="buscar-app"
+          type="search"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          placeholder="Buscar una app"
+          aria-label="Buscar una app"
+          data-es="Buscar una app"
+          data-en="Search apps"
+        />
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <p id="cuantas" class="solo-lectores" role="status"></p>
+
+      {grupos.map((g) => (
+        <div class="grupo">
+          <h2>
+            <span data-lang="es">{g.es}</span>
+            <span data-lang="en" hidden>{g.en}</span>
+          </h2>
+          <ul>
+            {g.apps.map((a) => (
+              <li data-buscar={textoBuscable(a, g)}>
+                <a href={a.url} data-astro-reload>
+                  <img
+                    src={`/apps/iconos/${a.icono}`}
+                    alt=""
+                    width="56"
+                    height="56"
+                    class:list={{ logo: a.fondoIcono }}
+                    style={a.fondoIcono ? `background: ${a.fondoIcono}` : undefined}
+                  />
+                  <span class="texto">
+                    <span class="nombre">{a.nombre}</span>
+                    <span class="desc">
+                      <span data-lang="es">{a.es}</span>
+                      <span data-lang="en" hidden>{a.en}</span>
+                    </span>
+                    {a.nota && (
+                      <span class="nota">
+                        <span data-lang="es">{a.nota.es}</span>
+                        <span data-lang="en" hidden>{a.nota.en}</span>
+                      </span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div id="sin-apps" class="vacio" hidden>
+        <p>
+          <span data-lang="es">Ninguna app coincide con tu búsqueda.</span>
+          <span data-lang="en" hidden>No app matches your search.</span>
+        </p>
+        <button type="button" id="ver-todas">
+          <span data-lang="es">Ver todas</span>
+          <span data-lang="en" hidden>Show all</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const normalizar = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const idioma = () => (localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'es')
+  const caja = () => document.getElementById('buscar-app')
+
+  function aplicarIdioma() {
+    const campo = caja()
+    if (!campo) return
+    const lang = idioma()
+    // El menú cambia los textos solo en la primera carga; al llegar desde otra página del sitio lo hacemos aquí.
+    document.querySelectorAll('[data-lang]').forEach((el) => {
+      el.hidden = el.getAttribute('data-lang') !== lang
+    })
+    campo.placeholder = campo.dataset[lang]
+    campo.setAttribute('aria-label', campo.dataset[lang])
+  }
+
+  function filtrar() {
+    const campo = caja()
+    const palabras = normalizar(campo.value).split(/\s+/).filter(Boolean)
+    let visibles = 0
+    document.querySelectorAll('#boveda .grupo').forEach((grupo) => {
+      let enGrupo = 0
+      grupo.querySelectorAll('li').forEach((li) => {
+        const texto = normalizar(li.dataset.buscar)
+        const coincide = palabras.every((p) => texto.includes(p))
+        li.hidden = !coincide
+        if (coincide) enGrupo += 1
+      })
+      grupo.hidden = enGrupo === 0
+      visibles += enGrupo
+    })
+    document.getElementById('sin-apps').hidden = visibles > 0
+    document.getElementById('cuantas').textContent = palabras.length === 0 ? '' : visibles === 1 ? '1 app' : `${visibles} apps`
+  }
+
+  function limpiar() {
+    const campo = caja()
+    campo.value = ''
+    filtrar()
+    campo.focus()
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const campo = caja()
+    if (!campo) return
+    aplicarIdioma()
+    campo.addEventListener('input', filtrar)
+    // Enter abre la primera app que coincide.
+    campo.form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      if (campo.value.trim() === '') return
+      document.querySelector('#boveda .grupo:not([hidden]) li:not([hidden]) a')?.click()
+    })
+    document.getElementById('ver-todas').addEventListener('click', limpiar)
+    filtrar()
+  })
+
+  window.addEventListener('langchange', aplicarIdioma)
+
+  document.addEventListener('keydown', (e) => {
+    const campo = caja()
+    if (!campo) return
+    if (e.key === 'Escape' && document.activeElement === campo) limpiar()
+    const escribiendo = e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]')
+    if (e.key === '/' && !escribiendo && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault()
+      campo.focus()
+    }
+  })
+</script>
+</Layout>
+
+<style is:global>
+  /* La ruta "Inicio > Apps" quedaba debajo del menú fijo. */
+  nav[aria-label='Breadcrumb'] {
+    padding-top: 5.5rem;
+  }
+</style>
+
+<style>
+  .boveda {
+    max-width: 64rem;
+    margin: 2rem auto 0;
+  }
+  .boveda [hidden] {
+    display: none;
+  }
+
+  .buscador {
+    position: relative;
+    color: var(--muted);
+  }
+  .lupa {
+    position: absolute;
+    left: 1.125rem;
+    top: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .buscador input {
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 3.5rem 0 3.25rem;
+    font: inherit;
+    font-size: 1.0625rem;
+    color: var(--primary);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: border-color 0.15s ease;
+  }
+  .buscador input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .buscador input:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .buscador input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 0;
+    border-color: transparent;
+    border-radius: 1rem;
+  }
+  .buscador input::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+  kbd {
+    display: none;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 1.625rem;
+    padding: 0.125rem 0.375rem;
+    font: 500 0.8125rem/1.25rem ui-monospace, monospace;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (min-width: 48rem) {
+    .buscador input:placeholder-shown:not(:focus) ~ kbd {
+      display: block;
+    }
+  }
+
+  .grupo {
+    margin-top: 2.5rem;
+  }
+  .grupo h2 {
+    margin-bottom: 0.875rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.5rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem;
+    text-decoration: none;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  li a:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 7%, var(--surface-elevated));
+  }
+  li a:active {
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface-elevated));
+  }
+  li a:focus-visible {
+    border-radius: 1rem;
+  }
+  li img {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: contain;
+    border-radius: 0.875rem;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  li img.logo {
+    padding: 0.5rem;
+  }
+  .texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .nombre {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--primary);
+  }
+  .desc {
+    margin-top: 0.125rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--secondary);
+  }
+  .nota {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .vacio {
+    margin-top: 3rem;
+    text-align: center;
+    color: var(--secondary);
+  }
+  .vacio button {
+    margin-top: 1rem;
+    padding: 0.625rem 1.25rem;
+    font: inherit;
+    font-weight: 500;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 0.75rem;
+    cursor: pointer;
+  }
+  .solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
