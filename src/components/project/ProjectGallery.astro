@@ -7,10 +7,10 @@ const { gallery, title } = Astro.props.project
 ---
 
 <AnimatedSection client:load delay={0.1} className="mt-12">
-  <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+  <ul class="list-none m-0 p-0 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
     {gallery.map(({ image, caption }) => (
       <li>
-        <figure>
+        <figure class="m-0">
           <a href={image} target="_blank" rel="noopener" class="block rounded-2xl overflow-hidden border border-border hover:border-accent/50 transition-colors">
             <img src={image} alt={`${title.es}. ${caption.es}`} width="780" height="1688" class="w-full h-auto" loading="lazy" />
           </a>
