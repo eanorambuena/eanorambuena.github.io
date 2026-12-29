@@ -24,7 +24,7 @@ export const apps = [
   },
   {
     nombre: 'FineTubing',
-    url: 'https://norambuena.org/FineTubing/',
+    url: 'https://norambuena.org/get-finetubing/',
     icono: 'finetubing.svg',
     categoria: 'musica',
     es: 'Recomienda videos de YouTube según lo que quieras ver hoy y los guarda en tus listas.',
@@ -53,7 +53,7 @@ export const apps = [
   },
   {
     nombre: 'Buscacursos UC',
-    url: 'https://norambuena.org/buscacursos-dl/',
+    url: 'https://norambuena.org/get-buscacursos-uc/',
     icono: 'buscacursos-uc.svg',
     categoria: 'estudio',
     es: 'Pregúntale a Claude por ramos, horarios, vacantes y requisitos de la UC.',
@@ -111,7 +111,7 @@ export const apps = [
   },
   {
     nombre: 'Kunde',
-    url: 'https://norambuena.org/kilo-drenado/',
+    url: 'https://norambuena.org/get-kunde/',
     icono: 'kunde.png',
     categoria: 'dia',
     es: 'Fotografía dos conservas y te dice cuál conviene por kilo drenado. También revisa tu boleta.',
