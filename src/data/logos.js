@@ -60,10 +60,9 @@ export const logos = {
     light: '/emesg-logo.png',
   },
   'Aguas Andinas': {
-    dark: 'https://www.aguasandinas.cl/o/aguas-home-theme/images/logo-aguasandinas.png',
+    dark: '/aguas-dark.png',
     light: '/aguas-light.png',
-    imgClass: 'max-h-[90%] max-w-[90%]',
-    lightImgClass: 'max-h-[120%] max-w-[120%]',
+    imgClass: 'max-h-[120%] max-w-[120%]',
   },
   Metro: {
     dark: '/metro-logo-dark.svg',
