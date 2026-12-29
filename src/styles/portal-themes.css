@@ -57,3 +57,64 @@
   /* The staff fades out before it reaches the text. */
   .waving-scene .sea { mask: url(#staff-fade); }
 }
+
+/* FineTubing: black on white, a reading serif and one yellow highlighter that means "this is worth it". */
+@font-face { font-family: 'Literata'; src: url('/get/fonts/literata-latin.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/get/fonts/instrumentsans-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+[data-app='finetubing'] {
+  --title-font: 'Literata', Georgia, serif;
+  --title-weight: 700;
+  --title-size: clamp(2.125rem, 1.5rem + 2.9vw, 3.75rem);
+  --title-leading: 1.16;
+  --title-spacing: -0.02em;
+  --text-font: 'Instrument Sans', system-ui, sans-serif;
+  --radius: 0;
+  --radius-small: 0;
+  --step-radius: 0;
+  --page: #fff;
+  --ink: #161616;
+  --soft: #4d4d4d;
+  --line: #161616;
+  --card: #fff;
+  --hero: #fff;
+  --hero-ink: #161616;
+  --marker: #ffe75c;
+  --cta: #161616;
+  --cta-ink: #fff;
+  --cta-border: #161616;
+  --cta-hover: #333;
+  --step: #ffe75c;
+  --step-ink: #161616;
+}
+[data-app='finetubing'][data-theme='dark'] {
+  --page: #161616;
+  --ink: #f1f0ec;
+  --soft: #b4b3ad;
+  --line: #55554f;
+  --card: #161616;
+  --hero: #161616;
+  --hero-ink: #f1f0ec;
+  --marker: #e3c93a;
+  --cta: #f1f0ec;
+  --cta-ink: #161616;
+  --cta-border: #f1f0ec;
+  --cta-hover: #fff;
+  --step: #e3c93a;
+}
+[data-app='finetubing'] mark {
+  margin: 0 -0.12em;
+  padding: 0 0.12em;
+  background: linear-gradient(transparent 13%, var(--marker) 13%, var(--marker) 95%, transparent 95%);
+  color: #161616;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-app='finetubing'] .hero { border-bottom: 1px solid var(--line); }
+.finetubing-scene { width: 100%; font-family: var(--title-font); }
+.finetubing-scene p { font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem); }
+.finetubing-scene ul { display: grid; gap: 0.75rem; margin-top: 0.75rem; font-size: clamp(2.125rem, 1.4rem + 3vw, 3.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; }
+.finetubing-scene li span span { border-bottom: 3px solid currentColor; }
+@media (min-width: 56rem) {
+  .finetubing-scene { padding-left: 3.5rem; border-left: 1px solid var(--line); }
+}

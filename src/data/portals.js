@@ -120,4 +120,51 @@ export const portals = [
     ],
     note: { es: 'La música es privada: al abrirla pide contraseña.', en: 'The music is private: it asks for a password when opened.' },
   },
+  {
+    slug: 'finetubing',
+    name: 'FineTubing',
+    icon: '/apps/iconos/finetubing.svg',
+    shareImage: '/FineTubing/icono-subrayado-512.png',
+    touchIcon: '/FineTubing/icono-subrayado-apple-180.png',
+    themeColor: '#ffffff',
+    title: { es: 'Videos de YouTube elegidos por tus gustos,', en: 'YouTube videos picked for your taste,' },
+    titleMark: { es: 'sin relleno', en: 'no filler' },
+    lead: {
+      es: 'Lee los comentarios antes que tú y deja solo lo que vale la pena.',
+      en: 'It reads the comments before you do and keeps only what is worth your time.',
+    },
+    ctas: [
+      {
+        kind: 'pwa',
+        devices: ['android', 'iphone', 'computer'],
+        label: { es: 'Instalar la app', en: 'Install the app' },
+        detail: { es: 'Gratis, para celular o computador', en: 'Free, for phone or computer' },
+        manifest: '/FineTubing/manifest.webmanifest',
+      },
+    ],
+    open: { href: '/FineTubing/', es: 'O úsala en el navegador, sin instalar', en: 'Or use it in the browser, no install' },
+    qr: '/get/qr/finetubing.svg',
+    features: {
+      title: { es: 'Menos buscar, más ver', en: 'Less searching, more watching' },
+      items: [
+        {
+          title: { es: 'Descarta lo malo', en: 'It drops the bad ones' },
+          text: {
+            es: 'Si en los comentarios se quejan de relleno, el video no aparece. Los Shorts tampoco.',
+            en: 'If the comments complain about filler, the video does not show up. Neither do Shorts.',
+          },
+        },
+        {
+          title: { es: 'Pregunta qué quieres hoy', en: 'It asks what you want today' },
+          text: { es: 'Algo entretenido, informativo, ambas cosas o lo de siempre.', en: 'Something entertaining, informative, both, or the usual.' },
+        },
+        {
+          title: { es: 'Guarda en tus listas', en: 'It saves to your playlists' },
+          text: { es: 'En las de YouTube o en las propias de FineTubing.', en: 'Your YouTube ones or the ones inside FineTubing.' },
+        },
+      ],
+    },
+    guides: BROWSER_GUIDES('FineTubing', '/FineTubing/'),
+    links: [{ href: '/FineTubing/privacidad.html', es: 'Qué guarda FineTubing de ti', en: 'What FineTubing keeps about you' }],
+  },
 ]
