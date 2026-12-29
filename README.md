@@ -84,6 +84,10 @@ Automatic via GitHub Actions on push to `main`:
 
 Workflow: `.github/workflows/deploy.yml`
 
+### Live updates
+
+`public/al-dia.js` keeps open pages current: it compares the published date with the one of the open page and reloads in a calm moment (tab hidden or idle for two minutes, nothing playing, no form half filled, no dialog open). Every site on this domain can load it with `<script src="/al-dia.js" async></script>`; add `data-ocupada="selector"` for anything else that must not be interrupted.
+
 ## Accessibility
 
 - WCAG 2.1 AA target
