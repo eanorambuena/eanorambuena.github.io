@@ -2,6 +2,7 @@ const LABELS = {
   news: 'Noticias',
   'buy-me-a-coffee': 'Donar',
   projects: 'Proyectos',
+  'score-mobile': 'Score Mobile',
 }
 
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
