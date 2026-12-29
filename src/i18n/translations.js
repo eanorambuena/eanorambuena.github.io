@@ -53,19 +53,19 @@ export const es = {
     items: [
       {
         role: 'Analista de Automatización de Procesos y Sistemas',
-        desc: 'Construí GEODA en 7 semanas: la plataforma interna de la Vicerrectoría Académica con más de 25 apps (generador de resoluciones, planes de mejora, motor de procesos BPMN y formularios) sobre TypeScript y Cloudflare Workers, con permisos por rol en el servidor, mutation testing y CI/CD. Además automaticé flujos académicos con Power Automate, Power Apps y BPMN, y construí modelos ETL con Power Query M y dashboards de KPIs para la Dirección Académica UC.',
+        desc: 'Construí GEODA en <strong>7 semanas</strong>: la plataforma interna de la Vicerrectoría Académica con <strong>más de 25 apps</strong> (generador de resoluciones, planes de mejora, motor de procesos BPMN y formularios) sobre TypeScript y Cloudflare Workers, con permisos por rol en el servidor, mutation testing y CI/CD. Además automaticé flujos académicos con Power Automate, Power Apps y BPMN, y construí modelos ETL con Power Query M y dashboards de KPIs para la Dirección Académica UC.',
       },
       {
         role: 'Ingeniero de Software Fullstack Intern',
-        desc: 'Arquitecté despliegue cross-platform con Expo/EAS y migré el UI de React Native Paper a Tamagui. Reduje costos de IA de $200 a $0 con Cursor Rules. Desplegué APIs serverless en AWS con SST y Pulumi.',
+        desc: 'Arquitecté despliegue cross-platform con Expo/EAS y migré el UI de React Native Paper a Tamagui. Reduje costos de IA de <strong>$200 a $0</strong> con Cursor Rules. Desplegué APIs serverless en AWS con SST y Pulumi.',
       },
       {
         role: 'Ingeniero de Software (Front-End)',
-        desc: 'Construí app de visualización GIS desde cero para una minera global. Backend completo con FastAPI, Django y PostgreSQL. Frontend con React, TypeScript, Vite y Azure DevOps.',
+        desc: 'Construí app de visualización GIS <strong>desde cero</strong> para una minera global. Backend completo con FastAPI, Django y PostgreSQL. Frontend con React, TypeScript, Vite y Azure DevOps.',
       },
       {
         role: 'Arquitecto de Aplicaciones',
-        desc: 'Diseñé plataforma de coevaluación para 1,500+ estudiantes UC con Next.js y React. Migré base de datos en Supabase y reduje tiempo de corrección manual en 60%.',
+        desc: 'Diseñé plataforma de coevaluación para <strong>1,500+ estudiantes UC</strong> con Next.js y React. Migré base de datos en Supabase y reduje tiempo de corrección manual en <strong>60%</strong>.',
       },
       {
         role: 'Coordinador General',
@@ -202,19 +202,19 @@ export const en = {
     items: [
       {
         role: 'Process & Systems Automation Analyst',
-        desc: 'Built GEODA in 7 weeks: the Academic Vice-Rectorate internal platform with 25+ apps (resolution generator, improvement plans, BPMN process engine and forms) on TypeScript and Cloudflare Workers, with server-side role permissions, mutation testing and CI/CD. Also automated academic workflows with Power Automate, Power Apps and BPMN, and built ETL models with Power Query M and KPI dashboards for the UC Academic Directorate.',
+        desc: 'Built GEODA in <strong>7 weeks</strong>: the Academic Vice-Rectorate internal platform with <strong>25+ apps</strong> (resolution generator, improvement plans, BPMN process engine and forms) on TypeScript and Cloudflare Workers, with server-side role permissions, mutation testing and CI/CD. Also automated academic workflows with Power Automate, Power Apps and BPMN, and built ETL models with Power Query M and KPI dashboards for the UC Academic Directorate.',
       },
       {
         role: 'Fullstack Software Engineer Intern',
-        desc: 'Architected cross-platform deployment with Expo/EAS and led UI migration from React Native Paper to Tamagui. Reduced AI costs from $200 to $0 using Cursor Rules. Deployed serverless APIs on AWS with SST and Pulumi.',
+        desc: 'Architected cross-platform deployment with Expo/EAS and led UI migration from React Native Paper to Tamagui. Reduced AI costs from <strong>$200 to $0</strong> using Cursor Rules. Deployed serverless APIs on AWS with SST and Pulumi.',
       },
       {
         role: 'Software Engineer (Front-End)',
-        desc: 'Built GIS visualization app from scratch for a global mining company. Complete backend with FastAPI, Django, and PostgreSQL. Frontend with React, TypeScript, Vite, and Azure DevOps.',
+        desc: 'Built GIS visualization app <strong>from scratch</strong> for a global mining company. Complete backend with FastAPI, Django, and PostgreSQL. Frontend with React, TypeScript, Vite, and Azure DevOps.',
       },
       {
         role: 'Application Architect',
-        desc: 'Architected peer evaluation platform for 1,500+ UC students using Next.js and React. Managed Supabase database migration and cut manual grading time by 60%.',
+        desc: 'Architected peer evaluation platform for <strong>1,500+ UC students</strong> using Next.js and React. Managed Supabase database migration and cut manual grading time by <strong>60%</strong>.',
       },
       {
         role: 'General Coordinator',

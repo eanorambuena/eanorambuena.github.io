@@ -9,7 +9,8 @@ import T from './T.astro'
 const experiences = [
   {
     company: 'Pontificia Universidad Católica de Chile',
-    date: '2026 - Present',
+    date: '2026 - hoy',
+    dateEn: '2026 - Present',
     tags: ['TypeScript', 'Cloudflare Workers', 'BPMN', 'Power Automate', 'Power Apps', 'SharePoint'],
   },
   {
@@ -31,53 +32,55 @@ const experiences = [
     company: 'Open Source UC',
     date: '2023 - 2024',
     tags: ['Liderazgo', 'Eventos', 'Streaming', 'Comunidad'],
+    tagsEn: ['Leadership', 'Events', 'Streaming', 'Community'],
     url: 'https://osuc.dev/about/',
   },
 ]
 ---
 
-<section id="experience" class="py-32 px-4 relative">
-  <div class="max-w-2xl mx-auto">
-    <AnimatedSection client:load className="text-center mb-20">
-      <SectionHeading es={es.experience} en={en.experience} />
-      <p class="text-secondary mt-4 max-w-md mx-auto">
-        <T es={es.experience.desc} en={en.experience.desc} />
-      </p>
-    </AnimatedSection>
-    <div class="relative flex flex-col gap-8">
-      <div class="absolute left-6 top-2 bottom-4 w-px bg-gradient-to-b from-accent via-accent/30 to-transparent" />
-      {experiences.map((exp, i) => (
-        <AnimatedSection client:load delay={i * 0.12}>
-          <div class="relative pl-14">
-            <div class="absolute left-6 top-1 w-3 h-3 rounded-full bg-accent border-[3px] border-surface -translate-x-1/2 z-10 shadow-lg shadow-accent/30 animate-pulse" />
-            <div class="group relative bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 hover:border-accent/30 rounded-2xl p-6 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-accent/10 overflow-hidden">
-              <div class="absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl bg-gradient-to-b from-accent via-accent-secondary to-accent opacity-80 group-hover:opacity-100 transition-opacity" />
-              <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/0 via-transparent to-accent-secondary/0 group-hover:from-accent/10 group-hover:to-accent-secondary/10 transition-all duration-500 pointer-events-none" />
-              <div class="relative">
-                <div class="flex justify-between items-start mb-3">
-                  <h3 class="font-bold text-primary text-xl">
-                    {exp.url ? (
-                      <a href={exp.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:text-accent transition-colors">{exp.company} ↗</a>
-                    ) : exp.company}
-                  </h3>
-                  <span class="text-sm text-muted font-mono whitespace-nowrap ml-4">{exp.date}</span>
-                </div>
-                <p class="text-accent text-base mb-3 font-semibold tracking-wide">
-                  <T es={es.experience.items[i].role} en={en.experience.items[i].role} />
-                </p>
-                <p class="text-secondary leading-relaxed mb-4">
-                  <T es={es.experience.items[i].desc} en={en.experience.items[i].desc} />
-                </p>
-                <div class="flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
-                    <Badge>{tag}</Badge>
-                  ))}
-                </div>
-              </div>
+<section id="experience" class="py-14 md:py-20 px-4 relative">
+  <SectionHeading es={es.experience} en={en.experience} intro />
+  <ol class="max-w-5xl mx-auto">
+    {experiences.map((exp, i) => (
+      <li class="group/puesto relative grid grid-cols-[3rem_minmax(0,1fr)] lg:grid-cols-[9.5rem_3.5rem_minmax(0,1fr)] gap-x-2 lg:gap-x-3 pb-6 last:pb-0">
+        <T
+          as="p"
+          class="hidden lg:block pt-5 text-right font-mono text-base leading-7 text-secondary whitespace-nowrap"
+          es={exp.date}
+          en={exp.dateEn ?? exp.date}
+        />
+        <div class="relative" aria-hidden="true">
+          <div class="absolute left-1/2 top-0 -bottom-6 group-last/puesto:bottom-0 w-px bg-accent/50" />
+          <div class="absolute left-1/2 top-7 w-3 h-3 rounded-full bg-accent ring-[3px] ring-surface -translate-x-1/2" />
+        </div>
+        <AnimatedSection client:load>
+          <div class="group relative bg-card border border-border hover:border-accent/30 rounded-2xl pl-6 pr-5 py-5 md:pr-6 transition-all duration-500 hover:shadow-2xl hover:shadow-accent/10 overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-accent via-accent-secondary to-accent opacity-80 group-hover:opacity-100 transition-opacity" />
+            {/* The date floats, so a long name carries on below it. */}
+            <span class="lg:hidden float-right ml-4 text-sm leading-7 text-muted font-mono whitespace-nowrap">
+              <T es={exp.date} en={exp.dateEn ?? exp.date} />
+            </span>
+            <h3 class="font-bold text-primary text-xl leading-7">
+              {exp.url ? (
+                <a href={exp.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">{exp.company} ↗</a>
+              ) : exp.company}
+            </h3>
+            <p class="clear-right text-accent font-semibold tracking-wide mt-2">
+              <T es={es.experience.items[i].role} en={en.experience.items[i].role} />
+            </p>
+            <p class="text-secondary leading-relaxed mt-2 con-destacados">
+              <T html es={es.experience.items[i].desc} en={en.experience.items[i].desc} />
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3.5">
+              {exp.tags.map((tag, j) => (
+                <Badge>
+                  <T es={tag} en={exp.tagsEn?.[j] ?? tag} />
+                </Badge>
+              ))}
             </div>
           </div>
         </AnimatedSection>
-      ))}
-    </div>
-  </div>
+      </li>
+    ))}
+  </ol>
 </section>
