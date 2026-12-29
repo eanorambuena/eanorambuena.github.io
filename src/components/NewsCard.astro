@@ -1,13 +1,14 @@
 ---
 // A press mention in the newsroom. The whole card opens the source in a new tab.
 import { PRESS_KINDS } from '../data/press'
+import Badge from './Badge.astro'
 import Icon from './Icon.jsx'
 import T from './T.astro'
 
 const ACTIONS = {
-  instagram: { caption: 'instagram.com', icon: 'instagram', es: 'Ver en Instagram', en: 'View on Instagram' },
-  pdf: { caption: 'PDF', icon: 'document', es: 'Ver PDF', en: 'View PDF' },
-  article: { icon: 'externalWide', es: 'Leer artículo', en: 'Read article' },
+  instagram: { es: 'Ver en Instagram', en: 'View on Instagram' },
+  pdf: { es: 'Ver PDF', en: 'View PDF' },
+  article: { es: 'Leer artículo', en: 'Read article' },
 }
 
 function actionFor(url) {
@@ -19,40 +20,31 @@ function actionFor(url) {
 const { item } = Astro.props
 const kind = PRESS_KINDS[item.kind]
 const action = actionFor(item.url)
-const pill = 'inline-flex items-center rounded-full px-3 py-1 text-xs'
 ---
 
-<article class="group relative bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 hover:border-accent/40 rounded-2xl transition-all duration-500 overflow-hidden hover:scale-[1.02] hover:shadow-2xl hover:shadow-accent/10 cursor-pointer" onclick={`window.open('${item.url}', '_blank', 'noopener,noreferrer')`}>
-  <div class={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${kind.gradient} z-10 opacity-80 group-hover:opacity-100 transition-opacity`} />
-  <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/0 via-transparent to-accent-secondary/0 group-hover:from-accent/[0.04] group-hover:to-accent-secondary/[0.04] transition-all duration-500 pointer-events-none" />
-
-  <div class="block relative w-full" style="aspect-ratio: 16/9;">
-    <img src={item.clip} alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-    <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/30 to-transparent" />
-    <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
-      <Icon name={action.icon} className="w-12 h-12 text-white/80" strokeWidth={1.5} />
-      <span class="text-white/70 text-xs font-mono tracking-wider">{action.caption ?? item.source}</span>
-    </div>
-    <div class="absolute bottom-0 left-0 right-0 p-6">
-      <span class="inline-flex items-center gap-2 text-white/90 text-sm font-medium">
-        <T es={action.es} en={action.en} />
-        <Icon name="external" />
-      </span>
-    </div>
-  </div>
-
-  <div class="p-5 md:p-6">
-    <div class="flex flex-wrap items-center gap-2 mb-2">
-      <T class={`${pill} font-semibold bg-accent/15 text-primary border border-accent/10`} {...kind.label} />
-      <span class={`${pill} font-medium bg-surface/50 text-secondary border border-border/30`}>{item.source}</span>
+<article class="group relative flex flex-col bg-card border border-border hover:border-accent/40 rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-accent/10">
+  <div class={`absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b ${kind.gradient} z-10`} />
+  <img src={item.clip} alt="" class="w-full aspect-video object-cover object-top" loading="lazy" />
+  <div class="flex-1 flex flex-col pl-6 pr-5 pt-4 pb-2.5">
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm">
+      <Badge><T {...kind.label} /></Badge>
+      <span class="text-secondary">{item.source}</span>
       {item.date ? (
-        <time class="text-xs text-muted font-mono tracking-wide" datetime={item.date}>{item.date}</time>
+        <time class="text-muted font-mono" datetime={item.date}>{item.date}</time>
       ) : (
-        <T class="text-xs text-muted font-mono tracking-wide" es="Fecha no indicada" en="Date not specified" />
+        <T class="text-muted font-mono" es="Fecha no indicada" en="Date not specified" />
       )}
     </div>
-
-    <T as="h2" class="text-xl md:text-2xl font-bold text-primary leading-snug mb-2" {...item.title} />
-    <T as="p" class="text-secondary text-sm leading-relaxed mb-3" {...item.summary} />
+    <T as="h2" class="mt-3 text-xl font-bold text-primary leading-snug" {...item.title} />
+    <T as="p" class="mt-3 text-secondary leading-normal" {...item.summary} />
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-auto self-start inline-flex items-center gap-2 min-h-11 pt-1 font-medium text-accent-soft after:absolute after:inset-0"
+    >
+      <T {...action} />
+      <Icon name="external" />
+    </a>
   </div>
 </article>

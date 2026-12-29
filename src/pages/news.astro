@@ -13,7 +13,7 @@ const articles = pressItems.filter((item) => !item.url.endsWith('.pdf'))
 
 <Layout title="Noticias, prensa y apariciones | Emmanuel Norambuena" description="Apariciones en prensa, noticias y entrevistas de Emmanuel Norambuena, Product Engineer chileno. Menciones en medios, organizaciones y documentación académica.">
   <JsonLd data={pressSchema(articles)} />
-  <main id="main-content" class="relative z-10 min-h-screen px-6 pt-16 pb-20">
+  <main id="main-content" class="relative z-10 min-h-screen px-6 pt-4 pb-20">
     <section class="max-w-5xl mx-auto">
       <T as="p" class="text-accent text-sm font-mono tracking-widest uppercase mb-3" es="Prensa" en="Newsroom" />
 
