@@ -44,7 +44,7 @@ import Icon from './Icon.jsx'
             <Icon name="download" className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
             <T es={es.about.downloadCV} en={en.about.downloadCV} />
           </a>
-          <CVDialog client:load labelEs="¿Qué buscas?" labelEn="What are you looking for?" />
+          <CVDialog client:load label={{ es: '¿Qué buscas?', en: 'What are you looking for?' }} />
         </div>
       </div>
     </AnimatedSection>

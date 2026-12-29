@@ -1,7 +1,5 @@
 export default function YouTubePlayer({ videoId, start = 0 }) {
-  const src = start
-    ? `https://www.youtube.com/embed/${videoId}?start=${start}`
-    : `https://www.youtube.com/embed/${videoId}`
+  const src = `https://www.youtube.com/embed/${videoId}${start ? `?start=${start}` : ''}`
 
   return (
     <iframe
