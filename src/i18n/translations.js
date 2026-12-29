@@ -70,6 +70,7 @@ const es = {
     title: 'Building in Public',
     desc: 'Herramientas que he construido y compartido con la comunidad.',
     viewAll: 'Ver todas las contribuciones en GitHub →',
+    viewRepo: 'Ver en GitHub →',
   },
   education: {
     subtitle: 'Formación',
@@ -109,7 +110,6 @@ const es = {
     subtitle: 'Confianza',
     title: 'Empresas que confían en mi trabajo',
   },
-  opensourceGH: 'Ver en GitHub →',
   testimonios: {
     subtitle: 'Testimonios',
     title: 'Lo que dicen de mí',
@@ -208,6 +208,7 @@ const en = {
     title: 'Building in Public',
     desc: 'Tools I\'ve built and shared with the community.',
     viewAll: 'View all contributions on GitHub →',
+    viewRepo: 'View on GitHub →',
   },
   education: {
     subtitle: 'Education',
@@ -247,7 +248,6 @@ const en = {
     subtitle: 'Trust',
     title: 'Companies That Trust Me',
   },
-  opensourceGH: 'View on GitHub →',
   testimonios: {
     subtitle: 'Testimonials',
     title: 'What People Say',

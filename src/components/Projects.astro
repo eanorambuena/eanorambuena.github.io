@@ -1,106 +1,12 @@
 ---
 import { es, en } from '../i18n/translations'
+import { projects } from '../data/projects'
 import AnimatedSection from './AnimatedSection.jsx'
 import Card from './Card.astro'
 import Badge from './Badge.astro'
+import CardMedia from './CardMedia.astro'
 import { centrarUltimaImpar } from '../utils/grid'
 import T from './T.astro'
-
-const projects = [
-  {
-    titleEs: 'GEODA: Plataforma Académica UC',
-    titleEn: 'GEODA: UC Academic Operations Platform',
-    slug: 'geoda',
-    descKey: 'geoda',
-    tags: ['TypeScript', 'Cloudflare Workers', 'D1', 'Alpine.js', 'Vitest', 'Stryker'],
-    links: [],
-    color: 'from-blue-600 to-indigo-500',
-  },
-  {
-    titleEs: 'NeuralWorks — Fullstack POS',
-    titleEn: 'NeuralWorks — Fullstack POS',
-    slug: 'neuralworks',
-    descKey: 'neural',
-    image: '/projects/neural-app.png',
-    tags: ['React Native', 'TypeScript', 'AWS', 'Tamagui'],
-    links: [],
-    color: 'from-pink-500 to-rose-500',
-  },
-  {
-    titleEs: 'Smartlokus: GIS para Minería',
-    titleEn: 'Smartlokus: GIS App for Mining',
-    slug: 'smartlokus',
-    descKey: 'gis',
-    image: '/projects/smartlokus.png',
-    tags: ['React', 'TypeScript', 'GIS', 'Vite'],
-    links: [],
-    color: 'from-orange-500 to-red-500',
-  },
-  {
-    titleEs: 'Loopaas: Coevaluaciones Universitarias',
-    titleEn: 'Loopaas: Peer Evaluation Platform',
-    slug: 'loopaas',
-    descKey: 'peer',
-    tags: ['Next.js', 'React', 'PostgreSQL', 'Supabase', 'Auth0'],
-    links: [],
-    iframe: 'https://idsapp.vercel.app/',
-    color: 'from-green-500 to-teal-500',
-  },
-  {
-    titleEs: 'Kalmate: Terminal Financiera',
-    titleEn: 'Kalmate: Financial Terminal',
-    slug: 'kalmate',
-    descKey: 'kalmate',
-    tags: ['Nuxt 3', 'Vue', 'TypeScript', 'Yahoo Finance'],
-    links: [{ labelEs: 'Demo →', labelEn: 'Live Demo →', url: 'https://kalmate.pages.dev' }],
-    iframe: 'https://kalmate.pages.dev',
-    color: 'from-blue-500 to-cyan-500',
-  },
-  {
-    titleEs: 'Arby: Agente IA Autónomo',
-    titleEn: 'Arby: Autonomous AI Agent',
-    slug: 'arby',
-    descKey: 'arby',
-    tags: ['OpenCode', 'Python', 'LLM', 'Gemini', 'Whisper', 'Telegram', 'Oracle Cloud', 'Multi-Tenant', 'Sandboxing'],
-    links: [{ labelEs: 'Web →', labelEn: 'Web →', url: 'https://arbybot.pages.dev' }],
-    iframe: 'https://arbybot.pages.dev',
-    color: 'from-purple-500 to-pink-500',
-  },
-  {
-    titleEs: 'Safe & Found: Ubicación Familiar',
-    titleEn: 'Safe & Found: Family Location',
-    descKey: 'safeAndFound',
-    tags: ['Expo', 'TypeScript', 'Kotlin', 'MapLibre', 'Cloudflare Workers'],
-    // No tiene página de detalle: la ficha abre la descarga de la app.
-    href: 'https://norambuena.org/safeAndFound/',
-    slug: 'safe-and-found',
-    links: [],
-    iframe: 'https://norambuena.org/safeAndFound/',
-    // Es del mismo dominio que el portafolio: sin allow-same-origin para que siga aislada.
-    sandbox: 'allow-scripts',
-    color: 'from-red-500 to-orange-500',
-  },
-]
-
-const descEN = {
-  geoda: 'Internal platform for the UC Academic Vice-Rectorate, built in 7 weeks: 25+ apps replacing manual Word, Excel and email processes. Resolution generator, improvement plans, BPMN process engine and a form builder, with server-side role permissions.',
-  kalmate: 'Bloomberg-style financial terminal with real-time market data via Yahoo Finance API, built with Nuxt 3 and TradingView charts.',
-  peer: 'Peer evaluation platform with QR attendance, SSO, anonymous peer reviews, and grade reports. Replaced Google Forms + GScript that saturated PCs with 16GB RAM.',
-  gis: 'GIS app for mining built for Acofuz. Frontend scaffolded from scratch with extensible architecture. Python backend integration via API.',
-  neural: 'Fullstack engineer at NeuralWorks. Migrated the UI to Tamagui, built the POS inventory module, optimized AWS/Docker infrastructure and cut AI costs from >$200/month to $0 with Cursor Rules.',
-  arby: 'Your own Jarvis in your phone: talk while driving or traveling and it builds real products. Voice, vision, Telegram. Powered by OpenCode, Gemini, Whisper.',
-  safeAndFound: 'Android app for a family to see where everyone is and ask for help with one tap. End-to-end encrypted location.',
-}
-
-const descES = {
-  geoda: 'Plataforma interna de la Vicerrectoría Académica UC construida en 7 semanas: más de 25 apps que reemplazan procesos manuales en Word, Excel y correo. Generador de resoluciones, planes de mejora, motor de procesos BPMN y creador de formularios, con permisos por rol en el servidor.',
-  kalmate: 'Terminal financiera estilo Bloomberg con datos de mercado en tiempo real vía Yahoo Finance API, construido con Nuxt 3 y TradingView charts.',
-  peer: 'Plataforma de coevaluaciones con asistencia QR, SSO, evaluaciones anónimas entre pares e informes de notas. Reemplazó Google Forms + GScript que saturaba PCs con 16GB RAM.',
-  gis: 'App GIS para minería construida para Acofuz. Frontend desde cero con arquitectura extensible. Integración vía API con backend Python.',
-  neural: 'Fullstack engineer en NeuralWorks. Migré UI a Tamagui, construí módulo de inventario POS, optimicé infraestructura AWS/Docker y reduje costos de IA de >$200/mes a $0 con Cursor Rules.',
-  arby: 'Tu propio Jarvis en el celular: habla mientras conduces o viajas y construye productos reales. Voz, visión, Telegram. Potenciado por OpenCode, Gemini, Whisper.',
-  safeAndFound: 'App Android para que una familia vea dónde está cada uno y pida ayuda con un toque. Ubicación cifrada de extremo a extremo.',
-}
 ---
 
 <section id="projects" class="py-36 px-4 relative bg-surface-white/[.02]">
@@ -117,33 +23,19 @@ const descES = {
       </p>
     </AnimatedSection>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
-      {projects.map((p, i) => (
-          <AnimatedSection client:load delay={i * 0.1} className={centrarUltimaImpar(i, projects.length)}>
-            <Card href={p.href || `/projects/${p.slug}`} color={p.color}>
-              {p.iframe ? (
-                <div class="relative h-44 overflow-hidden bg-surface" transition:name={`${p.slug}-media`}>
-                  <div class="w-[250%] h-[250%] origin-top-left scale-[0.4]">
-                    <iframe src={p.iframe} title={p.titleEs} class="w-full h-full border-0" loading="lazy" sandbox={p.sandbox || 'allow-scripts allow-same-origin'} allow="geolocation 'none'" style="pointer-events: none;" />
-                  </div>
-                  <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/60 to-transparent" />
-                </div>
-              ) : p.image && (
-                <div class="relative h-44 overflow-hidden" transition:name={`${p.slug}-media`}>
-                  <img src={p.image} alt={p.titleEs} class="w-full h-full object-cover object-top" loading="lazy" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/40 to-transparent" />
-                </div>
-              )}
+      {projects.map((project, i) => (
+        <AnimatedSection client:load delay={i * 0.1} className={centrarUltimaImpar(i, projects.length)}>
+          <Card href={project.href || `/projects/${project.slug}`} color={project.color}>
+            <CardMedia name={project.slug} title={project.title.es} iframe={project.iframe} image={project.image} sandbox={project.sandbox} />
             <div class="p-6 flex-1 flex flex-col">
-              <h3 class="text-2xl font-bold text-primary mb-2 relative" transition:name={`${p.slug}-title`}>
-                <T es={p.titleEs} en={p.titleEn} />
+              <h3 class="text-2xl font-bold text-primary mb-2 relative" transition:name={`${project.slug}-title`}>
+                <T {...project.title} />
               </h3>
               <p class="text-secondary text-lg mb-4 leading-relaxed relative">
-                <T es={descES[p.descKey]} en={descEN[p.descKey]} />
+                <T {...project.summary} />
               </p>
               <div class="flex flex-wrap gap-2 flex-1 items-end">
-                {p.tags.map((tag) => (
-                  <Badge>{tag}</Badge>
-                ))}
+                {(project.cardTags || project.tags).map((tag) => <Badge>{tag}</Badge>)}
               </div>
             </div>
           </Card>

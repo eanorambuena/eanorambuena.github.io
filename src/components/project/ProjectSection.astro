@@ -1,0 +1,23 @@
+---
+// Panel of the main column of a project page.
+import AnimatedSection from '../AnimatedSection.jsx'
+import T from '../T.astro'
+
+interface Props {
+  title: { es: string; en: string }
+  color: string
+  delay: number
+}
+
+const { title, color, delay } = Astro.props
+---
+
+<AnimatedSection client:load delay={delay}>
+  <div class="bg-surface-elevated/40 backdrop-blur-sm border border-border/50 rounded-2xl p-8">
+    <h2 class="text-xl font-bold text-primary mb-6 flex items-center gap-3">
+      <span class={`w-1.5 h-6 rounded-full bg-gradient-to-b ${color}`} />
+      <T {...title} />
+    </h2>
+    <slot />
+  </div>
+</AnimatedSection>

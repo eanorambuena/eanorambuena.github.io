@@ -1,0 +1,40 @@
+---
+// What someone said about a project. The main one goes large in the header; the rest are panels.
+import Icon from '../Icon.jsx'
+import T from '../T.astro'
+
+interface Props {
+  quote: { author: string; role: string; text: { es: string; en: string } }
+  color: string
+  size: 'large' | 'small'
+}
+
+const STYLES = {
+  large: {
+    box: 'mt-10 bg-gradient-to-br from-accent/5 to-accent-secondary/5 border-accent/10',
+    bar: 'h-1.5',
+    icon: 'w-10 h-10',
+    text: 'text-xl md:text-2xl font-light',
+    author: 'text-sm',
+  },
+  small: {
+    box: 'bg-surface-elevated/40 backdrop-blur-sm border-border/50',
+    bar: 'h-1',
+    icon: 'w-8 h-8',
+    text: 'text-base',
+    author: 'text-xs',
+  },
+}
+
+const { quote, color, size } = Astro.props
+const style = STYLES[size]
+---
+
+<div class={`p-8 rounded-2xl border relative overflow-hidden ${style.box}`}>
+  <div class={`absolute top-0 left-0 right-0 bg-gradient-to-r ${style.bar} ${color}`} />
+  <Icon name="quote" className={`${style.icon} text-accent/20 mb-4`} />
+  <p class={`text-primary leading-relaxed italic mb-2 ${style.text}`}>
+    <T {...quote.text} />
+  </p>
+  <p class={`text-muted font-medium ${style.author}`}>— {quote.author}, {quote.role}</p>
+</div>
