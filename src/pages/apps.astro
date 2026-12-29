@@ -12,7 +12,7 @@ const textoBuscable = (a, g) =>
 ---
 
 <Layout title="Apps | Emmanuel Norambuena" description="Las aplicaciones de Emmanuel Norambuena en un solo lugar: música, estudio, finanzas e inteligencia artificial. Búscalas y ábrelas desde aquí." hideMusicWidget>
-  <main id="main-content" class="relative z-10 min-h-screen px-6 pt-1 pb-20">
+  <main id="main-content" class="relative z-10 min-h-screen px-6 pt-4 pb-20">
     <section class="max-w-5xl mx-auto">
       <T as="h1" class="text-4xl md:text-5xl font-bold text-primary mb-5" es="Mis aplicaciones" en="My apps" />
 
@@ -154,16 +154,6 @@ const textoBuscable = (a, g) =>
   })
 </script>
 </Layout>
-
-<style is:global>
-  /* La ruta "Inicio > Apps" quedaba debajo del menú fijo. */
-  nav[aria-label='Breadcrumb'] {
-    width: calc(100% - 3rem);
-    max-width: 64rem;
-    padding: 5.5rem 0 0;
-    margin-bottom: 0;
-  }
-</style>
 
 <style>
   .boveda {

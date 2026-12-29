@@ -30,7 +30,7 @@ const footerLinks = [
   { label: 'LinkedIn', href: linkedin, external: true },
   { label: 'X / Twitter', href: x, external: true },
   { label: 'Linktree', href: linktree, external: true },
-  { label: 'Donar', href: '/buy-me-a-coffee', class: 'text-sm text-[#00c853] hover:text-[#00e060] transition-colors' },
+  { label: 'Donar', href: '/buy-me-a-coffee', class: 'text-sm text-donate hover:underline' },
   { label: 'Apps', href: '/apps' },
   { label: 'Radio', href: '/radio' },
   { label: 'Press Kit', href: '/news#press-kit' },
@@ -91,25 +91,24 @@ const stack = ['Astro', 'React', 'Three.js', 'Tailwind']
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   </head>
   <body class="bg-surface text-primary antialiased min-h-screen overflow-x-hidden font-['Inter',sans-serif]">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-lg focus:outline-none">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-accent-strong focus:text-white focus:rounded-lg focus:outline-none">
       Skip to main content
     </a>
     <div class="fixed inset-0 pointer-events-none z-[1]" style="background-image: radial-gradient(color-mix(in srgb, var(--accent) 6%, transparent) 1px, transparent 1px); background-size: 28px 28px;"></div>
     <div class="fixed inset-0 pointer-events-none z-[1]" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--accent) 6%, transparent), transparent), radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in srgb, var(--accent-secondary) 5%, transparent), transparent);"></div>
     <Navbar client:load showMusic={!hideMusicWidget} />
     {breadcrumbs.length > 1 && (
-      <nav aria-label="Breadcrumb" class="relative z-20 max-w-5xl mx-auto px-6 pt-[4.5rem] -mb-11">
-        {/* Va bajo el menú fijo; el margen negativo deja el contenido casi donde estaba. */}
-        <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted font-mono">
+      <nav aria-label="Breadcrumb" class="relative z-20 max-w-5xl mx-auto px-6 pt-[4.25rem]">
+        <ol class="flex flex-wrap items-center gap-x-1.5 text-sm text-muted font-mono">
           {breadcrumbs.map((b, i) => (
             <li class="flex items-center gap-1.5">
               {i > 0 && (
-                <Icon name="chevronRight" className="w-3 h-3 text-muted/40" />
+                <Icon name="chevronRight" className="w-3 h-3 text-muted" />
               )}
               {i < breadcrumbs.length - 1 ? (
-                <a href={new URL(b.url).pathname + new URL(b.url).hash} class="hover:text-accent transition-colors no-underline">{b.name}</a>
+                <a href={new URL(b.url).pathname + new URL(b.url).hash} class="inline-flex items-center min-h-11 hover:text-accent transition-colors"><T es={b.name} en={b.nameEn} /></a>
               ) : (
-                <span class="text-primary font-medium" aria-current="page">{b.name}</span>
+                <span class="text-primary font-medium" aria-current="page"><T es={b.name} en={b.nameEn} /></span>
               )}
             </li>
           ))}

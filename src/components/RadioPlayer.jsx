@@ -29,7 +29,7 @@ const endsByItself = (track) => track.type === 'youtube' || Boolean(track.durati
 
 function OnAir({ label, position }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-6 py-3 border-b border-surface/10">
+    <div className="flex items-center justify-between gap-3 px-6 py-3 border-b border-border">
       <span className="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-accent">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
@@ -49,7 +49,7 @@ function StartButton({ texts, onClick }) {
       onClick={onClick}
       className="group w-full flex flex-col items-center justify-center gap-4 py-20 cursor-pointer bg-gradient-to-br from-accent/20 to-accent-secondary/20 hover:from-accent/30 hover:to-accent-secondary/30 transition-colors"
     >
-      <span className="flex items-center justify-center w-20 h-20 rounded-full bg-accent text-white shadow-lg shadow-accent/30 transition-transform group-hover:scale-110">
+      <span className="flex items-center justify-center w-20 h-20 rounded-full bg-accent-strong text-white shadow-lg shadow-accent/30 transition-transform group-hover:scale-110">
         <Icon name="play" className="w-9 h-9 ml-1" />
       </span>
       <span className="text-primary font-semibold">{texts.start}</span>
@@ -79,7 +79,7 @@ function TrackButton({ track, lang, isCurrent, onClick }) {
       onClick={onClick}
       aria-current={isCurrent ? 'true' : undefined}
       className={`w-full text-left rounded-xl border px-4 py-3 transition-all cursor-pointer ${
-        isCurrent ? 'bg-accent/15 border-accent/40' : 'bg-surface-elevated/60 border-surface/10 hover:border-accent/40'
+        isCurrent ? 'bg-accent/15 border-accent/40' : 'bg-surface-elevated/60 border-border hover:border-accent/40'
       }`}
     >
       <span className="text-[10px] font-mono tracking-wider uppercase text-accent">{track.kind[lang]}</span>
@@ -104,7 +104,7 @@ export default function RadioPlayer({ tracks }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-      <div className="lg:col-span-3 relative bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 rounded-2xl overflow-hidden">
+      <div className="lg:col-span-3 relative bg-surface-elevated/60 backdrop-blur-sm border border-border rounded-2xl overflow-hidden">
         <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-accent to-accent-secondary z-10" />
         <OnAir label={texts.onAir} position={`${index + 1} / ${tracks.length}`} />
         <div className="bg-black/40">
