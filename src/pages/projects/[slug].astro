@@ -4,6 +4,7 @@ import AnimatedSection from '../../components/AnimatedSection.jsx'
 import Icon from '../../components/Icon.jsx'
 import T from '../../components/T.astro'
 import ProjectAside from '../../components/project/ProjectAside.astro'
+import ProjectGallery from '../../components/project/ProjectGallery.astro'
 import ProjectMedia from '../../components/project/ProjectMedia.astro'
 import ProjectQuote from '../../components/project/ProjectQuote.astro'
 import ProjectSection from '../../components/project/ProjectSection.astro'
@@ -18,7 +19,7 @@ export function getStaticPaths() {
 const DESCRIPTION_LENGTH = 160
 
 const { project } = Astro.props
-const { slug, title, color, tags, metrics, features, costImage, links = [], testimonials = [] } = project
+const { slug, title, color, tags, metrics = [], features, costImage, gallery, links = [], testimonials = [] } = project
 const [mainQuote, ...otherQuotes] = testimonials
 const wordsThatFit = project.description.es.slice(0, DESCRIPTION_LENGTH).split(' ').slice(0, -1)
 ---
@@ -59,16 +60,18 @@ const wordsThatFit = project.description.es.slice(0, DESCRIPTION_LENGTH).split('
               <T {...project.description} />
             </p>
 
-            <div class="mt-8 grid grid-cols-3 gap-4">
-              {metrics.map((metric) => (
-                <div class="bg-surface/40 border border-border/30 rounded-xl p-4 text-center">
-                  <div class="text-2xl md:text-3xl font-bold text-accent">{metric.value}</div>
-                  <div class="text-xs text-secondary mt-1">
-                    <T {...metric.label} />
+            {metrics.length > 0 && (
+              <div class="mt-8 grid grid-cols-3 gap-4">
+                {metrics.map((metric) => (
+                  <div class="bg-surface/40 border border-border/30 rounded-xl p-4 text-center">
+                    <div class="text-2xl md:text-3xl font-bold text-accent">{metric.value}</div>
+                    <div class="text-xs text-secondary mt-1">
+                      <T {...metric.label} />
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
             {mainQuote && <ProjectQuote quote={mainQuote} color={color} size="large" />}
 
@@ -90,6 +93,8 @@ const wordsThatFit = project.description.es.slice(0, DESCRIPTION_LENGTH).split('
           </div>
         </div>
       </AnimatedSection>
+
+      {gallery && <ProjectGallery project={project} />}
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
         <div class="lg:col-span-2 space-y-10">
