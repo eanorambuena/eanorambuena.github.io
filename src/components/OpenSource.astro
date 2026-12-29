@@ -24,13 +24,11 @@ const repos = [
 ]
 ---
 
-<section id="opensource" class="py-36 px-4 relative">
+<section id="opensource" class="py-14 md:py-20 px-4 relative">
   <div class="max-w-5xl mx-auto">
-    <AnimatedSection client:load className="text-center mb-20">
-      <SectionHeading es={es.opensource} en={en.opensource} />
-    </AnimatedSection>
+    <SectionHeading es={es.opensource} en={en.opensource} />
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 auto-rows-fr">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
       {repos.map((repo, i) => (
         <AnimatedSection client:load delay={i * 0.1} className={centrarUltimaImpar(i, repos.length)}>
           <Card href={repo.url} color={repo.color}>

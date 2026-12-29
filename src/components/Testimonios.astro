@@ -1,20 +1,17 @@
 ---
 import { es, en } from '../i18n/translations'
-import AnimatedSection from './AnimatedSection.jsx'
 import SectionHeading from './SectionHeading.astro'
 import T from './T.astro'
 import Icon from './Icon.jsx'
 ---
 
-<section id="testimonios" aria-label={es.testimonios.subtitle} class="relative py-16 md:py-20 px-6 overflow-hidden">
+<section id="testimonios" aria-label={es.testimonios.subtitle} class="relative py-14 md:py-20 px-6 overflow-hidden">
   <div class="max-w-5xl mx-auto">
-    <AnimatedSection client:load className="space-y-4 mb-8 text-center">
-      <SectionHeading es={es.testimonios} en={en.testimonios} variant="quiet" />
-    </AnimatedSection>
+    <SectionHeading es={es.testimonios} en={en.testimonios} />
 
     <div class="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
       {es.testimonios.items.map((item, i) => (
-        <blockquote class="bg-surface-elevated/40 backdrop-blur-sm border border-surface/10 rounded-2xl p-4 flex flex-col gap-2">
+        <blockquote class="bg-surface-elevated/40 backdrop-blur-sm border border-border rounded-2xl p-4 flex flex-col gap-2">
           <footer>
             <span class="text-sm font-bold text-primary block">
               <T es={item.name} en={en.testimonios.items[i].name} />

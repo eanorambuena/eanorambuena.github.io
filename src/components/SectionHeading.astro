@@ -1,40 +1,34 @@
 ---
-// Eyebrow and title of a section of the home page.
+// Eyebrow, title and optional intro of a section of the home page, the same in all of them.
+import AnimatedSection from './AnimatedSection.jsx'
 import T from './T.astro'
 
 interface Heading {
   subtitle: string
   title: string
+  desc?: string
 }
 
 interface Props {
   es: Heading
   en: Heading
-  variant?: 'main' | 'quiet' | 'strip'
+  intro?: boolean
+  class?: string
 }
 
-const STYLES = {
-  main: {
-    subtitle: 'font-mono mb-4',
-    title: 'text-4xl md:text-5xl gradient-text',
-  },
-  quiet: {
-    subtitle: 'font-semibold',
-    title: 'text-3xl md:text-4xl text-primary',
-  },
-  strip: {
-    subtitle: 'font-mono mb-3',
-    title: 'text-3xl md:text-4xl gradient-text',
-  },
-}
-
-const { es, en, variant = 'main' } = Astro.props
-const style = STYLES[variant]
+const { es, en, intro = false, class: className = 'mb-12 md:mb-14' } = Astro.props
 ---
 
-<p class={`text-accent text-sm tracking-widest uppercase ${style.subtitle}`}>
-  <T es={es.subtitle} en={en.subtitle} />
-</p>
-<h2 class={`font-bold ${style.title}`}>
-  <T es={es.title} en={en.title} />
-</h2>
+<AnimatedSection client:load className={`text-center px-2 ${className}`}>
+  <p class="text-accent font-mono text-sm tracking-widest uppercase mb-3.5">
+    <T es={es.subtitle} en={en.subtitle} />
+  </p>
+  <h2 class="text-4xl md:text-5xl font-bold text-primary leading-tight text-balance">
+    <T es={es.title} en={en.title} />
+  </h2>
+  {intro && (
+    <p class="text-secondary mt-3.5 max-w-2xl mx-auto text-balance">
+      <T es={es.desc} en={en.desc} />
+    </p>
+  )}
+</AnimatedSection>
