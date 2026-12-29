@@ -23,7 +23,7 @@ Bloomberg-style financial terminal with real-time market data via Yahoo Finance.
 - Web: https://kalmate.app
 
 ### Peer Evaluation Platform
-Platform serving 1,500+ concurrent students with real-time dashboards and automated cross-review. Cut grading time by 60% across 3+ universities.
+Loopaas, a platform with 1,500+ total users and 500+ at the same time, with real-time dashboards and automated cross-review. Cut grading time by 60% across 3+ universities.
 
 ### GIS App for Mining
 Frontend GIS visualization app for Acofuz, used by Procel and Antofagasta Minerals. Handles 50k+ geospatial data points.
