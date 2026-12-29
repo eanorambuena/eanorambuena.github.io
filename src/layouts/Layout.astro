@@ -432,7 +432,8 @@ for (const part of pathParts) {
     <Navbar client:load />
     {!props.hideMusicWidget && <MusicWidget client:idle />}
     {breadcrumbs.length > 1 && (
-      <nav aria-label="Breadcrumb" class="relative z-10 max-w-5xl mx-auto px-6 pt-2 pb-1">
+      <nav aria-label="Breadcrumb" class="relative z-20 max-w-5xl mx-auto px-6 pt-[4.5rem] -mb-11">
+        {/* Va bajo el menú fijo; el margen negativo deja el contenido casi donde estaba. */}
         <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted font-mono">
           {breadcrumbs.map((b, i) => (
             <li class="flex items-center gap-1.5">
