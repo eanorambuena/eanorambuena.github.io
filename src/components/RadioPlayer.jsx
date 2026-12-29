@@ -47,7 +47,7 @@ function StartButton({ texts, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group w-full flex flex-col items-center justify-center gap-4 py-20 cursor-pointer bg-gradient-to-br from-accent/20 to-accent-secondary/20 hover:from-accent/30 hover:to-accent-secondary/30 transition-colors"
+      className="group w-full flex flex-col items-center justify-center gap-4 py-20 cursor-pointer bg-card bg-gradient-to-br from-accent/20 to-accent-secondary/20 hover:from-accent/30 hover:to-accent-secondary/30 transition-colors"
     >
       <span className="flex items-center justify-center w-20 h-20 rounded-full bg-accent-strong text-white shadow-lg shadow-accent/30 transition-transform group-hover:scale-110">
         <Icon name="play" className="w-9 h-9 ml-1" />
