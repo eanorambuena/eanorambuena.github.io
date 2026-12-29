@@ -59,7 +59,8 @@ let currentPath = ''
 for (const part of pathParts) {
   currentPath += '/' + part
   const label = breadcrumbLabels[part] || part
-  const url = siteUrl + currentPath + '/'
+  // No hay página /projects/: los proyectos están en la portada.
+  const url = currentPath === '/projects' ? siteUrl + '/#projects' : siteUrl + currentPath + '/'
   breadcrumbs.push({ name: label.charAt(0).toUpperCase() + label.slice(1), url })
 }
 ---
@@ -442,7 +443,7 @@ for (const part of pathParts) {
                 </svg>
               )}
               {i < breadcrumbs.length - 1 ? (
-                <a href={new URL(b.url).pathname} class="hover:text-accent transition-colors no-underline">{b.name}</a>
+                <a href={new URL(b.url).pathname + new URL(b.url).hash} class="hover:text-accent transition-colors no-underline">{b.name}</a>
               ) : (
                 <span class="text-primary font-medium" aria-current="page">{b.name}</span>
               )}
