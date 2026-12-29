@@ -5,10 +5,21 @@ interface Props {
   en: string
   as?: string
   class?: string
+  // The texts carry their own HTML tags, such as <strong>.
+  html?: boolean
 }
 
-const { es, en, as: Tag = 'span', class: className } = Astro.props
+const { es, en, as: Tag = 'span', class: className, html } = Astro.props
 ---
 
-<Tag class={className} data-lang="es">{es}</Tag>
-<Tag class={className} data-lang="en" hidden>{en}</Tag>
+{html ? (
+  <Fragment>
+    <Tag class={className} data-lang="es" set:html={es} />
+    <Tag class={className} data-lang="en" hidden set:html={en} />
+  </Fragment>
+) : (
+  <Fragment>
+    <Tag class={className} data-lang="es">{es}</Tag>
+    <Tag class={className} data-lang="en" hidden>{en}</Tag>
+  </Fragment>
+)}

@@ -1,4 +1,5 @@
 ---
+import '../styles/global.css'
 import 'flag-icons/css/flag-icons.min.css'
 import ClientRouter from 'astro/components/ClientRouter.astro'
 import Icon from '../components/Icon.jsx'
@@ -88,115 +89,7 @@ const stack = ['Astro', 'React', 'Three.js', 'Tailwind']
       document.addEventListener('astro:after-swap', showTheme)
     </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <style>
-      @import "tailwindcss";
-
-      @theme {
-        --color-surface: var(--surface);
-        --color-surface-elevated: var(--surface-elevated);
-        --color-surface-white: var(--surface-white);
-        --color-primary: var(--primary);
-        --color-secondary: var(--secondary);
-        --color-muted: var(--muted);
-        --color-accent: var(--accent);
-        --color-accent-secondary: var(--accent-secondary);
-        --color-border: var(--border);
-      }
-
-      [data-theme="dark"] {
-        --surface: #0a0a0a;
-        --surface-elevated: #18181b;
-        --surface-white: #ffffff;
-        --primary: #fafafa;
-        --secondary: #d4d4d8;
-        --muted: #808089;
-        --accent: #ab5cf7;
-        --accent-secondary: #3b82f6;
-        --border: rgba(255, 255, 255, 0.1);
-        --logo-filter: brightness(0) invert(1);
-      }
-
-      :root,
-      [data-theme="light"] {
-        --surface: #fafafa;
-        --surface-elevated: #f4f4f5;
-        --surface-white: #000000;
-        --primary: #09090b;
-        --secondary: #3f3f46;
-        --muted: #6b6b73;
-        --accent: #7c3aed;
-        --accent-secondary: #2563eb;
-        --border: rgba(0, 0, 0, 0.1);
-        --logo-filter: brightness(0);
-      }
-
-      .gradient-text {
-        color: var(--accent);
-        background: linear-gradient(to right, var(--accent), var(--accent-secondary));
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .metric {
-        color: var(--accent);
-        font-weight: 700;
-        font-size: 1.1em;
-      }
-      .hero-metric {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      .about-text strong {
-        color: var(--accent);
-        font-weight: 700;
-      }
-      @media (max-width: 768px) {
-        .metric, .about-text strong {
-          font-size: 1em;
-        }
-      }
-
-      *:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        border-radius: 8px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-      body {
-        animation: fadeIn 0.3s ease-out;
-        transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
-      }
-      nav, section, footer {
-        transition: background-color 0.5s ease, border-color 0.5s ease;
-      }
-      .reduce-motion, .reduce-motion * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      .high-contrast {
-        --primary: #000000;
-        --secondary: #1a1a1a;
-        --muted: #333333;
-        --border: rgba(0, 0, 0, 0.3);
-      }
-      [data-theme="dark"].high-contrast {
-        --primary: #ffffff;
-        --secondary: #e0e0e0;
-        --muted: #b0b0b0;
-        --border: rgba(255, 255, 255, 0.3);
-      }
-      @keyframes fadeIn {
-        from { opacity: 0 }
-        to { opacity: 1 }
-      }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   </head>
   <body class="bg-surface text-primary antialiased min-h-screen overflow-x-hidden font-['Inter',sans-serif]">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-lg focus:outline-none">

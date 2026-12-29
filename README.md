@@ -7,7 +7,7 @@ Personal portfolio website built with **Astro 6**, **React 19**, **Three.js**, a
 - **Framework**: Astro 6 (islands architecture)
 - **UI**: React 19 + TypeScript
 - **3D Graphics**: Three.js via @react-three/fiber, @react-three/drei, @react-three/postprocessing
-- **Styling**: Tailwind CSS v4 (JIT)
+- **Styling**: Tailwind CSS v4 (JIT), theme and base styles in `src/styles/global.css`
 - **Icons**: Lucide React (minimal usage) + inline SVGs
 - **i18n**: Custom hook with localStorage persistence (ES/EN)
 - **Deployment**: GitHub Pages via GitHub Actions
@@ -38,13 +38,14 @@ pnpm deploy
 ```
 src/
 ├── pages/        # One file per page: home, /news, /apps, /radio, /projects/[slug]…
-├── layouts/      # Layout.astro: head, navbar, footer and the look of the whole site
+├── layouts/      # Layout.astro: head, navbar and footer
 ├── components/   # Pieces of the pages: .astro (static) and .jsx (React islands)
 │   └── project/  # Pieces of the page of a project
 ├── data/         # What the site shows: projects, press, talks, radio, skills, logos, contact
 ├── i18n/         # Texts in Spanish and English, and the chosen language
 ├── hooks/        # React logic shared between components
 ├── scripts/      # Browser scripts of the static pieces
+├── styles/       # global.css: colors, fonts and base styles of the whole site; portal*.css: install pages
 └── utils/        # Small helpers
 ```
 
