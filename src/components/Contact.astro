@@ -6,16 +6,16 @@ import SectionHeading from './SectionHeading.astro'
 import T from './T.astro'
 ---
 
-<section id="contact" class="py-36 px-4 relative">
+<section id="contact" class="pt-10 pb-20 md:pt-16 px-4 relative">
+  <SectionHeading es={es.contact} en={en.contact} class="mb-4" />
   <AnimatedSection client:load className="max-w-2xl mx-auto text-center">
-    <SectionHeading es={es.contact} en={en.contact} />
-    <p class="text-secondary text-xl mt-6 mb-10 max-w-lg mx-auto leading-relaxed">
+    <p class="text-secondary text-xl mb-8 max-w-lg mx-auto leading-relaxed">
       <T es={es.contact.desc} en={en.contact.desc} />
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a
         href={`mailto:${EMAIL}`}
-        class="px-8 py-3.5 bg-accent hover:bg-accent rounded-xl font-medium text-white no-underline transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-accent/25 active:scale-95"
+        class="px-8 py-3.5 border border-accent-strong bg-accent-strong hover:brightness-110 rounded-xl font-medium text-white transition-all duration-300 hover:shadow-lg hover:shadow-accent/25 active:scale-95"
       >
         <T es={es.contact.btnEmail} en={en.contact.btnEmail} />
       </a>
@@ -23,24 +23,20 @@ import T from './T.astro'
         href={SOCIAL.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        class="px-8 py-3.5 border border-accent/30 hover:border-accent/60 rounded-xl font-medium text-secondary hover:text-primary no-underline transition-all duration-300 hover:scale-105 active:scale-95"
+        class="px-8 py-3.5 border border-accent/30 hover:border-accent/60 rounded-xl font-medium text-secondary hover:text-primary transition-all duration-300 active:scale-95"
       >
         <T es={es.contact.btnLinkedin} en={en.contact.btnLinkedin} />
       </a>
-      <a
-        href="/buy-me-a-coffee"
-        class="px-8 py-3.5 bg-[#00c853]/10 text-[#00c853] border border-[#00c853]/30 hover:border-[#00c853]/60 rounded-xl font-medium no-underline transition-all duration-300 hover:scale-105 active:scale-95"
-      >
+    </div>
+    <div class="flex justify-center mt-4 text-sm font-medium text-secondary">
+      <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-3 hover:text-accent transition-colors">GitHub</a>
+      <a href={SOCIAL.x} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-3 hover:text-accent transition-colors">X</a>
+      <a href="/buy-me-a-coffee" class="inline-flex items-center min-h-11 px-3 text-donate hover:underline">
         <T es="Donar" en="Donate" />
       </a>
     </div>
-    <div class="flex gap-6 justify-center mt-10 text-secondary">
-      {[['GitHub', SOCIAL.github], ['X', SOCIAL.x], ['LinkedIn', SOCIAL.linkedin]].map(([label, href]) => (
-        <a href={href} target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-accent hover:scale-110 transition-all duration-200 text-sm font-medium no-underline">{label}</a>
-      ))}
-    </div>
-    <p class="text-secondary text-sm mt-8">
-      <T es="Basado en Chile · Open a remoto · Conectado al ecosistema startup chileno" en="Based in Chile · Open to remote · Connected to the Chilean startup ecosystem" />
+    <p class="text-secondary text-sm mt-3">
+      <T es="Basado en Chile · Abierto a remoto · Conectado al ecosistema startup chileno" en="Based in Chile · Open to remote · Connected to the Chilean startup ecosystem" />
     </p>
   </AnimatedSection>
 </section>
