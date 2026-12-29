@@ -95,10 +95,6 @@ const textoBuscable = (a, g) =>
     const campo = caja()
     if (!campo) return
     const lang = idioma()
-    // El menú cambia los textos solo en la primera carga; al llegar desde otra página del sitio lo hacemos aquí.
-    document.querySelectorAll('[data-lang]').forEach((el) => {
-      el.hidden = el.getAttribute('data-lang') !== lang
-    })
     campo.placeholder = campo.dataset[lang]
     campo.setAttribute('aria-label', campo.dataset[lang])
   }

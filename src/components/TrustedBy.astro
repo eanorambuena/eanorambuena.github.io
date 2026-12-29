@@ -57,7 +57,7 @@ function picturesOf({ dark, light, tinted, size = DEFAULT_SIZE, darkSize = size,
 <script>
   import { startMarquee } from '../scripts/marquee'
 
-  startMarquee('marquee-track', 1.2)
+  document.addEventListener('astro:page-load', () => startMarquee('marquee-track', 1.2))
 </script>
 
 <script>
@@ -68,6 +68,8 @@ function picturesOf({ dark, light, tinted, size = DEFAULT_SIZE, darkSize = size,
     })
   }
 
-  if ('requestIdleCallback' in window) requestIdleCallback(fetchRemoteLogos, { timeout: 5000 })
-  else setTimeout(fetchRemoteLogos, 2000)
+  document.addEventListener('astro:page-load', () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(fetchRemoteLogos, { timeout: 5000 })
+    else setTimeout(fetchRemoteLogos, 2000)
+  })
 </script>

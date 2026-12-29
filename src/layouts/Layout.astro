@@ -76,11 +76,16 @@ const stack = ['Astro', 'React', 'Three.js', 'Tailwind']
 
     <script>
       // Theme before the menu loads, so the page does not change color. useTheme.jsx takes over from there.
-      const saved = localStorage.getItem('portfolio-theme')
-      const preferred = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-      const theme = saved === 'dark' || saved === 'light' ? saved : preferred
-      document.documentElement.setAttribute('data-theme', theme)
-      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = theme === 'light' ? '#fafafa' : '#0a0a0a'
+      function showTheme() {
+        const saved = localStorage.getItem('portfolio-theme')
+        const preferred = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        const theme = saved === 'dark' || saved === 'light' ? saved : preferred
+        document.documentElement.setAttribute('data-theme', theme)
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = theme === 'light' ? '#fafafa' : '#0a0a0a'
+      }
+
+      showTheme()
+      document.addEventListener('astro:after-swap', showTheme)
     </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -263,6 +268,7 @@ const stack = ['Astro', 'React', 'Three.js', 'Tailwind']
 
       showCurrentLang()
       window.addEventListener(LANG_EVENT, showCurrentLang)
+      document.addEventListener('astro:after-swap', showCurrentLang)
     </script>
     <script>
       import '../scripts/console'

@@ -73,5 +73,5 @@ import T from './T.astro'
 <script>
   import { startMarquee } from '../scripts/marquee'
 
-  startMarquee('press-marquee-track', 0.8)
+  document.addEventListener('astro:page-load', () => startMarquee('press-marquee-track', 0.8))
 </script>
