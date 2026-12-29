@@ -5,6 +5,7 @@ import { es, en } from '../i18n/translations'
 import 'flag-icons/css/flag-icons.min.css'
 import ClientRouter from 'astro/components/ClientRouter.astro'
 import T from '../components/T.astro'
+import Icon from '../components/Icon.jsx'
 interface Props {
   title?: string
   description?: string
@@ -439,9 +440,7 @@ for (const part of pathParts) {
           {breadcrumbs.map((b, i) => (
             <li class="flex items-center gap-1.5">
               {i > 0 && (
-                <svg class="w-3 h-3 text-muted/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
+                <Icon name="chevronRight" className="w-3 h-3 text-muted/40" />
               )}
               {i < breadcrumbs.length - 1 ? (
                 <a href={new URL(b.url).pathname + new URL(b.url).hash} class="hover:text-accent transition-colors no-underline">{b.name}</a>

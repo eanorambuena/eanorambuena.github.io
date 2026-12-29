@@ -2,18 +2,13 @@
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
 import Skills3D from './Skills3D.jsx'
-import T from './T.astro'
+import SectionHeading from './SectionHeading.astro'
 ---
 
 <section id="skills" class="py-28 px-4 relative">
   <div class="max-w-5xl mx-auto">
     <AnimatedSection client:load className="text-center mb-16">
-      <p class="text-accent font-mono text-sm tracking-widest uppercase mb-4">
-        <T es={es.skills.subtitle} en={en.skills.subtitle} />
-      </p>
-      <h2 class="text-4xl md:text-5xl font-bold gradient-text">
-        <T es={es.skills.title} en={en.skills.title} />
-      </h2>
+      <SectionHeading es={es.skills} en={en.skills} />
     </AnimatedSection>
     <Skills3D client:visible />
   </div>

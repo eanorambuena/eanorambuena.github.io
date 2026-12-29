@@ -2,18 +2,14 @@
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
 import YouTubePlayer from './YouTubePlayer.jsx'
+import SectionHeading from './SectionHeading.astro'
 import T from './T.astro'
 ---
 
 <section id="charlas" aria-label={es.charlas.subtitle} class="relative py-24 md:py-32 px-6 overflow-hidden">
   <div class="max-w-5xl mx-auto">
     <AnimatedSection client:load className="space-y-4 mb-14 text-center">
-      <p class="text-accent text-sm font-semibold tracking-widest uppercase">
-        <T es={es.charlas.subtitle} en={en.charlas.subtitle} />
-      </p>
-      <h2 class="text-3xl md:text-4xl font-bold text-primary">
-        <T es={es.charlas.title} en={en.charlas.title} />
-      </h2>
+      <SectionHeading es={es.charlas} en={en.charlas} variant="quiet" />
     </AnimatedSection>
 
     <AnimatedSection client:load className="space-y-6">

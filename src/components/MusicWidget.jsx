@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import IconButton from './IconButton'
 import { radioTracks } from '../data/radio'
+import Icon from './Icon.jsx'
 
 const songs = radioTracks.filter((t) => t.type === 'bandcamp')
 
@@ -91,9 +92,7 @@ export default function MusicWidget() {
                 ariaLabel="Minimizar reproductor"
                 className="!w-7 !h-7 !rounded-md !text-white/60 hover:!text-white !bg-white/10 hover:!bg-white/20"
               >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <Icon name="close" className="w-3.5 h-3.5" />
               </IconButton>
             </div>
           </div>
@@ -117,9 +116,7 @@ export default function MusicWidget() {
         aria-haspopup="dialog"
       >
         {open ? (
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <Icon name="close" className="w-5 h-5" />
         ) : (
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 18V5l12-2v13" />

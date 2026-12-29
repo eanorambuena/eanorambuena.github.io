@@ -1,18 +1,14 @@
 ---
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
+import SectionHeading from './SectionHeading.astro'
 import T from './T.astro'
 ---
 
 <section id="education" aria-label={es.education.subtitle} class="relative py-16 md:py-20 px-6 overflow-hidden">
   <div class="max-w-5xl mx-auto">
     <AnimatedSection client:load className="space-y-4 mb-10 text-center">
-      <p class="text-accent text-sm font-semibold tracking-widest uppercase">
-        <T es={es.education.subtitle} en={en.education.subtitle} />
-      </p>
-      <h2 class="text-3xl md:text-4xl font-bold text-primary">
-        <T es={es.education.title} en={en.education.title} />
-      </h2>
+      <SectionHeading es={es.education} en={en.education} variant="quiet" />
     </AnimatedSection>
 
     <div class="max-w-3xl mx-auto flex flex-col gap-8">

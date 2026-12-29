@@ -2,6 +2,7 @@
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
 import Badge from './Badge.astro'
+import SectionHeading from './SectionHeading.astro'
 import T from './T.astro'
 
 const experiences = [
@@ -42,12 +43,7 @@ const experiences = [
 <section id="experience" class="py-32 px-4 relative">
   <div class="max-w-2xl mx-auto">
     <AnimatedSection client:load className="text-center mb-20">
-      <p class="text-accent font-mono text-sm tracking-widest uppercase mb-4">
-        <T es={es.experience.subtitle} en={en.experience.subtitle} />
-      </p>
-      <h2 class="text-4xl md:text-5xl font-bold gradient-text">
-        <T es={es.experience.title} en={en.experience.title} />
-      </h2>
+      <SectionHeading es={es.experience} en={en.experience} />
       <p class="text-secondary mt-4 max-w-md mx-auto">
         <T es={es.experience.desc} en={en.experience.desc} />
       </p>

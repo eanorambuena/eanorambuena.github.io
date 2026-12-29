@@ -1,18 +1,14 @@
 ---
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
+import SectionHeading from './SectionHeading.astro'
 import T from './T.astro'
 ---
 
 <section id="contact" class="py-36 px-4 relative">
   <AnimatedSection client:load className="max-w-2xl mx-auto text-center">
-    <p class="text-accent font-mono text-sm tracking-widest uppercase mb-4">
-      <T es={es.contact.subtitle} en={en.contact.subtitle} />
-    </p>
-    <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">
-      <T es={es.contact.title} en={en.contact.title} />
-    </h2>
-    <p class="text-secondary text-xl mb-10 max-w-lg mx-auto leading-relaxed">
+    <SectionHeading es={es.contact} en={en.contact} />
+    <p class="text-secondary text-xl mt-6 mb-10 max-w-lg mx-auto leading-relaxed">
       <T es={es.contact.desc} en={en.contact.desc} />
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">

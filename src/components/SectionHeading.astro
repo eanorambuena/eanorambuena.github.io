@@ -1,0 +1,40 @@
+---
+// Eyebrow and title of a section of the home page.
+import T from './T.astro'
+
+interface Heading {
+  subtitle: string
+  title: string
+}
+
+interface Props {
+  es: Heading
+  en: Heading
+  variant?: 'main' | 'quiet' | 'strip'
+}
+
+const STYLES = {
+  main: {
+    subtitle: 'font-mono mb-4',
+    title: 'text-4xl md:text-5xl gradient-text',
+  },
+  quiet: {
+    subtitle: 'font-semibold',
+    title: 'text-3xl md:text-4xl text-primary',
+  },
+  strip: {
+    subtitle: 'font-mono mb-3',
+    title: 'text-3xl md:text-4xl gradient-text',
+  },
+}
+
+const { es, en, variant = 'main' } = Astro.props
+const style = STYLES[variant]
+---
+
+<p class={`text-accent text-sm tracking-widest uppercase ${style.subtitle}`}>
+  <T es={es.subtitle} en={en.subtitle} />
+</p>
+<h2 class={`font-bold ${style.title}`}>
+  <T es={es.title} en={en.title} />
+</h2>

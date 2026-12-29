@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import Icon from './Icon.jsx'
 
 // EmailJS: create a free account at emailjs.com, then set these IDs.
 // The public key is meant to be exposed client-side by design.
@@ -89,9 +90,7 @@ export default function CVDialog({ labelEs, labelEn }) {
         onClick={() => setOpen(true)}
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent/15 text-accent text-sm font-medium hover:bg-accent/25 transition-all border border-accent/10 group cursor-pointer"
       >
-        <svg class="w-4 h-4 transition-transform group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
+        <Icon name="download" className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
         {t(labelEs, labelEn)}
       </button>
 
@@ -122,9 +121,7 @@ export default function CVDialog({ labelEs, labelEn }) {
                     class="text-muted hover:text-primary transition-colors bg-transparent border-none cursor-pointer p-1"
                     aria-label={t('Cerrar', 'Close')}
                   >
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
+                    <Icon name="close" className="w-5 h-5" />
                   </button>
                 </div>
                 <p class="text-sm text-muted mb-6">

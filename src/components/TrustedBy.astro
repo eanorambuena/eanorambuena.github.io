@@ -2,7 +2,7 @@
 import { es, en } from '../i18n/translations'
 import { logos } from '../data/logos'
 import ThemeImage from './ThemeImage.astro'
-import T from './T.astro'
+import SectionHeading from './SectionHeading.astro'
 
 const companies = Object.entries(logos).map(([name, entry]) => ({ name, ...entry }))
 const isFiltered = (entry) => entry.filterDark || entry.filterLight
@@ -10,12 +10,7 @@ const isFiltered = (entry) => entry.filterDark || entry.filterLight
 
 <section class="py-28 overflow-hidden">
   <div class="text-center mb-12">
-    <p class="text-accent font-mono text-sm tracking-widest uppercase mb-3">
-      <T es={es.trustedBy.subtitle} en={en.trustedBy.subtitle} />
-    </p>
-    <h2 class="text-3xl md:text-4xl font-bold gradient-text">
-      <T es={es.trustedBy.title} en={en.trustedBy.title} />
-    </h2>
+    <SectionHeading es={es.trustedBy} en={en.trustedBy} variant="strip" />
   </div>
 
   <div class="relative w-full overflow-hidden">
