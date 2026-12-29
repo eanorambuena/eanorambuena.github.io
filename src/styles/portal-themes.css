@@ -118,3 +118,56 @@
 @media (min-width: 56rem) {
   .finetubing-scene { padding-left: 3.5rem; border-left: 1px solid var(--line); }
 }
+
+/* Kunde: a supermarket shelf tag. */
+@font-face { font-family: 'Barlow'; src: url('/get/fonts/barlow-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow'; src: url('/get/fonts/barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/get/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+[data-app='kunde'] {
+  --title-font: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --title-weight: 700;
+  --title-size: clamp(3rem, 2rem + 4.6vw, 5.5rem);
+  --title-leading: 0.95;
+  --text-font: 'Barlow', system-ui, sans-serif;
+  --radius: 0.875rem;
+  --radius-small: 0.625rem;
+  --icon-shadow: 0 0 0 2px #111;
+  --page: #fff;
+  --ink: #111;
+  --soft: #444;
+  --line: #111;
+  --line-width: 2px;
+  --card: #fff;
+  --hero: #ffe500;
+  --hero-ink: #111;
+  --notice: #111;
+  --notice-ink: #fff;
+  --cta: #0b3d91;
+  --cta-ink: #fff;
+  --cta-border: #0b3d91;
+  --cta-hover: #082e6e;
+  --cta-size: 1.75rem;
+  --step: #ffe500;
+  --step-ink: #111;
+  --focus: #0b3d91;
+}
+[data-app='kunde'][data-theme='dark'] {
+  --page: #14130a;
+  --ink: #fffbe0;
+  --soft: #cfcbb0;
+  --line: #5c5836;
+  --card: #1e1d10;
+}
+[data-app='kunde'][data-theme='dark'] main > :not(.hero) { --focus: #ffe500; }
+[data-app='kunde'] .hero { border-bottom: 3px solid #111; }
+.kunde-scene { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: 100%; max-width: 36rem; padding-top: 1.25rem; color: #111; }
+.kunde-scene li { position: relative; display: grid; border: 3px solid #111; border-radius: 0.875rem; background: #fff; }
+.kunde-scene .best { translate: 0 -1.125rem; }
+.kunde-scene strong { position: absolute; top: -1.125rem; right: 0.75rem; padding: 0.125rem 0.75rem; border-radius: 99px; background: #111; color: #fff; font-size: 1rem; }
+.kunde-scene .what { padding: 0.875rem 0.875rem 0; font-size: 1rem; line-height: 1.2; }
+.kunde-scene .price { padding: 0.125rem 0.875rem 0.5rem; font: 700 clamp(2.75rem, 1.8rem + 3.6vw, 5rem)/1 var(--title-font); }
+.kunde-scene .price small { font-size: 0.36em; vertical-align: 0.95em; }
+.kunde-scene .kilo { padding: 0.625rem 0.875rem; border-top: 3px solid #111; border-radius: 0 0 0.625rem 0.625rem; font-size: 1rem; line-height: 1.2; }
+.kunde-scene .kilo b { display: block; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); }
+.kunde-scene .best .kilo { background: #c8f7c5; }

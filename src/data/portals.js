@@ -39,6 +39,19 @@ const BROWSER_GUIDES = (name, url) => [
   },
 ]
 
+const APK_GUIDE = (name) => ({
+  id: 'android',
+  devices: ['android', 'computer', 'iphone', 'tv'],
+  title: { es: 'En tu celular Android', en: 'On your Android phone' },
+  steps: [
+    { es: 'Toca «Descargar para Android» y abre el archivo.', en: 'Tap “Download for Android” and open the file.' },
+    { es: 'Si el celular pregunta, permite instalar apps desde tu navegador.', en: 'If the phone asks, allow installing apps from your browser.' },
+    { es: `Toca «Instalar» y abre ${name}.`, en: `Tap “Install” and open ${name}.` },
+  ],
+})
+
+const ANDROID_ONLY = { devices: ['iphone'], es: 'Funciona solo en celulares Android.', en: 'It only works on Android phones.' }
+
 export const portals = [
   {
     slug: 'waving',
@@ -166,5 +179,53 @@ export const portals = [
     },
     guides: BROWSER_GUIDES('FineTubing', '/FineTubing/'),
     links: [{ href: '/FineTubing/privacidad.html', es: 'Qué guarda FineTubing de ti', en: 'What FineTubing keeps about you' }],
+  },
+  {
+    slug: 'kunde',
+    name: 'Kunde',
+    icon: '/apps/iconos/kunde.png',
+    shareImage: '/apps/iconos/kunde.png',
+    themeColor: '#ffe500',
+    title: { es: 'El más barato no siempre conviene', en: 'The cheapest is not always the better buy' },
+    lead: {
+      es: 'Fotografía dos conservas y Kunde te dice cuál conviene por kilo drenado, que es lo que de verdad te comes.',
+      en: 'Take a photo of two cans and Kunde tells you which is the better buy per drained kilo, the part you actually eat.',
+    },
+    notice: ANDROID_ONLY,
+    ctas: [
+      {
+        kind: 'file',
+        devices: ['android', 'computer'],
+        guide: 'android',
+        label: { es: 'Descargar para Android', en: 'Download for Android' },
+        detail: { es: 'Gratis', en: 'Free' },
+        href: '/kilo-drenado/kunde.apk',
+        version: '/kilo-drenado/version.json',
+      },
+    ],
+    qr: '/get/qr/kunde.svg',
+    features: {
+      title: { es: 'Tu compañera de supermercado', en: 'Your supermarket companion' },
+      items: [
+        {
+          title: { es: 'Revisa la boleta', en: 'Checks the receipt' },
+          text: { es: 'Compara lo que te cobraron con los flejes que fotografiaste.', en: 'Compares what you were charged with the shelf tags you photographed.' },
+        },
+        {
+          title: { es: 'Funciona sin señal', en: 'Works without signal' },
+          text: { es: 'Lee los precios en el teléfono y te dice el resultado en voz alta.', en: 'It reads prices on the phone and says the result out loud.' },
+        },
+        {
+          title: { es: 'No pierde nada', en: 'Loses nothing' },
+          text: {
+            es: 'Si entras con Google, tus precios y fotos quedan respaldados solo en tu cuenta.',
+            en: 'If you sign in with Google, your prices and photos are backed up to your account only.',
+          },
+        },
+      ],
+    },
+    guides: [APK_GUIDE('Kunde')],
+    note: { es: 'Las versiones nuevas llegan solas a la app.', en: 'New versions reach the app on their own.' },
+    links: [{ href: '/kilo-drenado/privacidad.html', es: 'Qué guarda Kunde de ti', en: 'What Kunde keeps about you' }],
   },
 ]

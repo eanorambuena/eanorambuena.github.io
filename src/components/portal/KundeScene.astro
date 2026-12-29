@@ -1,0 +1,22 @@
+---
+// Two shelf tags: the cheaper can is not the better buy. An example, with the sums done by the page.
+import T from '../T.astro'
+
+const cans = [
+  { grams: 120, price: 1990 },
+  { grams: 160, price: 2490 },
+].map((can) => ({ ...can, perKilo: Math.round((can.price * 1000) / can.grams) }))
+const best = Math.min(...cans.map((can) => can.perKilo))
+const pesos = (value) => value.toLocaleString('es-CL', { useGrouping: 'always' })
+---
+
+<ul class="kunde-scene">
+  {cans.map((can) => (
+    <li class:list={{ best: can.perKilo === best }}>
+      {can.perKilo === best && <strong><T es="Conviene" en="Better buy" /></strong>}
+      <span class="what"><T es={`Atún, ${can.grams} g drenados`} en={`Tuna, ${can.grams} g drained`} /></span>
+      <span class="price"><small>CLP</small> {pesos(can.price)}</span>
+      <span class="kilo"><b>CLP {pesos(can.perKilo)}</b> <T es="el kilo drenado" en="per drained kilo" /></span>
+    </li>
+  ))}
+</ul>
