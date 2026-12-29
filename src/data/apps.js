@@ -15,7 +15,7 @@ export const apps = [
   {
     nombre: 'Waving',
     url: 'https://norambuena.org/waving/',
-    icono: 'waving.svg',
+    icono: 'waving-ballena.svg',
     categoria: 'musica',
     es: 'Reproductor para escuchar mi colección de música en el navegador.',
     en: 'Player to listen to my music collection in the browser.',
