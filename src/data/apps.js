@@ -14,7 +14,7 @@ export const categorias = [
 export const apps = [
   {
     nombre: 'Waving',
-    url: 'https://norambuena.org/waving/',
+    url: 'https://norambuena.org/get-waving/',
     icono: 'waving-ballena.svg',
     categoria: 'musica',
     es: 'Reproductor para mi colección de música y la que guardo en FineTubing.',
