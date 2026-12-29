@@ -1,14 +1,17 @@
 ---
-// Top of a card: a scaled-down live preview of the site or, without `iframe`, a picture.
+import T from './T.astro'
+
+// Top of a card: a scaled-down live preview of the site, a picture or, when there is nothing to show, its figures.
 interface Props {
   name: string
   title: string
   iframe?: string
   image?: string
+  cover?: { value: string; label: { es: string; en: string } }[]
   sandbox?: string
 }
 
-const { name, title, iframe, image, sandbox = 'allow-scripts allow-same-origin' } = Astro.props
+const { name, title, iframe, image, cover, sandbox = 'allow-scripts allow-same-origin' } = Astro.props
 ---
 
 {
@@ -17,12 +20,21 @@ const { name, title, iframe, image, sandbox = 'allow-scripts allow-same-origin' 
       <div class="w-[250%] h-[250%] origin-top-left scale-[0.4]">
         <iframe src={iframe} title={title} class="w-full h-full border-0" loading="lazy" sandbox={sandbox} allow="geolocation 'none'" style="pointer-events: none;" />
       </div>
-      <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/60 to-transparent" />
+      <div class="absolute inset-0 bg-gradient-to-t from-card to-transparent to-50%" />
+    </div>
+  ) : cover ? (
+    <div class="h-44 px-6 flex items-center justify-between gap-3 text-white bg-gradient-to-r from-blue-700 to-indigo-600" transition:name={`${name}-media`}>
+      {cover.map(({ value, label }) => (
+        <div>
+          <div class="text-[2.5rem] leading-[1.1] font-bold">{value}</div>
+          <T as="div" class="text-sm" {...label} />
+        </div>
+      ))}
     </div>
   ) : image && (
     <div class="relative h-44 overflow-hidden" transition:name={`${name}-media`}>
       <img src={image} alt={title} class="w-full h-full object-cover object-top" loading="lazy" />
-      <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/40 to-transparent" />
+      <div class="absolute inset-0 bg-gradient-to-t from-card to-transparent to-50%" />
     </div>
   )
 }

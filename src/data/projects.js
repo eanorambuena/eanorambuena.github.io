@@ -6,6 +6,7 @@
 //   iframe     live preview of the site; without it, `image` is shown
 //   sandbox    permissions of that iframe, when they are not the usual ones
 //   cardTags   tags of the card, when they differ from the ones on the page
+//   cover      figures for the top of the card, when there is neither site nor picture to show
 //   costImage  picture for the "Impact" section of the page
 //   gallery    phone screenshots shown on the page, each with its caption
 export const projects = [
@@ -13,6 +14,11 @@ export const projects = [
     slug: 'geoda',
     title: { es: 'GEODA: Plataforma Académica UC', en: 'GEODA: UC Academic Operations Platform' },
     color: 'from-blue-600 to-indigo-500',
+    cover: [
+      { value: '25+', label: { es: 'apps internas', en: 'internal apps' } },
+      { value: '7', label: { es: 'semanas', en: 'weeks' } },
+      { value: '751', label: { es: 'commits', en: 'commits' } },
+    ],
     tags: ['TypeScript', 'Alpine.js', 'Cloudflare Workers', 'D1', 'ExcelJS', 'Vitest', 'Playwright', 'Stryker', 'GitHub Actions'],
     cardTags: ['TypeScript', 'Cloudflare Workers', 'D1', 'Alpine.js', 'Vitest', 'Stryker'],
     summary: {
