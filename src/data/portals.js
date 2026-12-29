@@ -80,7 +80,7 @@ export const portals = [
         devices: ['tv'],
         guide: 'tv',
         icon: '/apps/iconos/waving-tv.svg',
-        label: { es: 'Descargar para la tele', en: 'Download for TV' },
+        label: { es: 'Descargar para TV', en: 'Download for TV' },
         detail: { es: 'Android TV o Google TV', en: 'Android TV or Google TV' },
         href: '/waving/tv.apk',
         version: '/waving/tv.json',

@@ -102,7 +102,10 @@
   --cta-hover: #fff;
   --step: #e3c93a;
 }
+/* Behind the text, so the highlighter never covers the tail of a letter above it. */
 [data-app='finetubing'] mark {
+  position: relative;
+  z-index: -1;
   margin: 0 -0.12em;
   padding: 0 0.12em;
   background: linear-gradient(transparent 13%, var(--marker) 13%, var(--marker) 95%, transparent 95%);
@@ -111,9 +114,9 @@
   box-decoration-break: clone;
 }
 [data-app='finetubing'] .hero { border-bottom: 1px solid var(--line); }
-.finetubing-scene { width: 100%; font-family: var(--title-font); }
+.finetubing-scene { position: relative; z-index: 0; width: 100%; font-family: var(--title-font); }
 .finetubing-scene p { font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem); }
-.finetubing-scene ul { display: grid; gap: 0.75rem; margin-top: 0.75rem; font-size: clamp(2.125rem, 1.4rem + 3vw, 3.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; }
+.finetubing-scene ul { display: grid; gap: 0.75rem; margin-top: 0.75rem; font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.022em; }
 .finetubing-scene li span span { border-bottom: 3px solid currentColor; }
 @media (min-width: 56rem) {
   .finetubing-scene { padding-left: 3.5rem; border-left: 1px solid var(--line); }
@@ -147,7 +150,7 @@
   --cta-ink: #fff;
   --cta-border: #0b3d91;
   --cta-hover: #082e6e;
-  --cta-size: 1.75rem;
+  --cta-size: 1.5rem;
   --step: #ffe500;
   --step-ink: #111;
   --focus: #0b3d91;
@@ -167,7 +170,7 @@
 .kunde-scene strong { position: absolute; top: -1.125rem; right: 0.75rem; padding: 0.125rem 0.75rem; border-radius: 99px; background: #111; color: #fff; font-size: 1rem; }
 .kunde-scene .what { padding: 0.875rem 0.875rem 0; font-size: 1rem; line-height: 1.2; }
 .kunde-scene .price { padding: 0.125rem 0.875rem 0.5rem; font: 700 clamp(2.75rem, 1.8rem + 3.6vw, 5rem)/1 var(--title-font); }
-.kunde-scene .price small { font-size: 0.36em; vertical-align: 0.95em; }
+.kunde-scene .price small { display: block; margin-top: 0.375rem; font-size: 1.125rem; line-height: 1; }
 .kunde-scene .kilo { padding: 0.625rem 0.875rem; border-top: 3px solid #111; border-radius: 0 0 0.625rem 0.625rem; font-size: 1rem; line-height: 1.2; }
 .kunde-scene .kilo b { display: block; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); }
 .kunde-scene .best .kilo { background: #c8f7c5; }

@@ -17,7 +17,7 @@ const { slug, name, title, lead, ctas, open, notice, qr, features, guides, note,
 const Scene = scenes[slug]
 const url = new URL(`/get-${slug}/`, Astro.site).href
 const shareImage = new URL(portal.shareImage, Astro.site).href
-const metaTitle = `${name}: ${title.es}`
+const metaTitle = `${name}: ${[title.es, portal.titleMark?.es].filter(Boolean).join(' ')}`
 const manifest = ctas.find((cta) => cta.kind === 'pwa')?.manifest
 ---
 
