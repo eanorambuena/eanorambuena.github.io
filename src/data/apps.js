@@ -110,6 +110,16 @@ export const apps = [
     buscar: 'safeandfound safe and found ubicacion mapa familiar grupo emergencia seguridad location family emergency',
   },
   {
+    nombre: 'Kunde',
+    url: 'https://norambuena.org/kilo-drenado/',
+    icono: 'kunde.png',
+    categoria: 'dia',
+    es: 'Fotografía dos conservas y te dice cuál conviene por kilo drenado.',
+    en: 'Take a photo of two canned foods and see which is the better buy per drained kilo.',
+    nota: { es: 'Para Android', en: 'For Android' },
+    buscar: 'kilo drenado precio supermercado compras fleje boleta ofertas atun ahorro grocery price shopping',
+  },
+  {
     nombre: 'Tarjeta de Navidad',
     url: 'https://norambuena.org/tarjeta-navidad/',
     icono: 'tarjeta-navidad.svg',
