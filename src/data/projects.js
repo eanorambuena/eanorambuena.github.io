@@ -7,6 +7,7 @@
 //   sandbox    permissions of that iframe, when they are not the usual ones
 //   cardTags   tags of the card, when they differ from the ones on the page
 //   costImage  picture for the "Impact" section of the page
+//   gallery    phone screenshots shown on the page, each with its caption
 export const projects = [
   {
     slug: 'geoda',
@@ -222,6 +223,66 @@ export const projects = [
     ],
     links: [
       { label: { es: 'Web →', en: 'Web →' }, url: 'https://idsapp.vercel.app/' },
+    ],
+  },
+  {
+    slug: 'score-mobile',
+    title: { es: 'Score Mobile: Encuestas en Terreno', en: 'Score Mobile: Field Surveys' },
+    color: 'from-yellow-400 to-amber-500',
+    tags: ['Expo', 'React Native', 'TypeScript', 'Tamagui', 'SQLite', 'Jest', 'Playwright'],
+    cardTags: ['Expo', 'React Native', 'TypeScript', 'Tamagui', 'SQLite'],
+    image: '/projects/score-mobile/cover.jpg',
+    summary: {
+      es: 'App para levantar datos en locales que venden Score Energy Drink: encuestas, fotos y puntos, también sin conexión. Proyecto de título en equipo; fui el arquitecto de software.',
+      en: 'App to collect data in stores that sell Score Energy Drink: surveys, photos and points, offline too. Capstone project built as a team; I was the software architect.',
+    },
+    description: {
+      es: 'App para quienes visitan almacenes y minimarkets y registran el stock, el precio y la exhibición de Score Energy Drink. Cada visita suma puntos. Si no hay señal, las respuestas quedan guardadas en el teléfono y se envían solas cuando vuelve la conexión. La hicimos en equipo como proyecto de título en la Pontificia Universidad Católica de Chile, donde fui el arquitecto de software.',
+      en: 'App for people who visit grocery stores and minimarkets and record the stock, price and display of Score Energy Drink. Every visit earns points. With no signal, the answers stay saved on the phone and are sent on their own once the connection is back. We built it as a team as our capstone project at Pontificia Universidad Católica de Chile, where I was the software architect.',
+    },
+    gallery: [
+      {
+        image: '/projects/score-mobile/home.webp',
+        caption: { es: 'Encuestas asignadas y puntos', en: 'Assigned surveys and points' },
+      },
+      {
+        image: '/projects/score-mobile/question.webp',
+        caption: { es: 'Una pregunta a la vez', en: 'One question at a time' },
+      },
+      {
+        image: '/projects/score-mobile/offline.webp',
+        caption: { es: 'Sin señal, todo queda guardado', en: 'With no signal, everything is saved' },
+      },
+      {
+        image: '/projects/score-mobile/points.webp',
+        caption: { es: 'Puntos por cada visita', en: 'Points for every visit' },
+      },
+    ],
+    features: [
+      {
+        es: 'Funciona sin conexión: guarda las respuestas en el teléfono y las envía al volver la señal, sin duplicarlas',
+        en: 'Works offline: it saves the answers on the phone and sends them when the signal is back, with no duplicates',
+      },
+      {
+        es: 'Diez tipos de pregunta, entre ellos precio, foto, escala y catálogo, con preguntas que dependen de otra respuesta',
+        en: 'Ten question types, such as price, photo, scale and catalog, with questions that depend on another answer',
+      },
+      {
+        es: 'Registro del local con su ubicación y resumen para revisar antes de enviar',
+        en: 'Store details with its location, and a summary to review before sending',
+      },
+      {
+        es: 'Puntos por cada levantamiento e historial de lo enviado',
+        en: 'Points for every survey sent and a history of past ones',
+      },
+      {
+        es: 'Sistema de diseño propio con Tamagui y los colores de la marca',
+        en: 'Its own design system with Tamagui and the brand colors',
+      },
+      {
+        es: 'Pruebas primero: unitarias con Jest y del flujo completo con Playwright',
+        en: 'Tests first: unit tests with Jest and full-flow tests with Playwright',
+      },
     ],
   },
   {

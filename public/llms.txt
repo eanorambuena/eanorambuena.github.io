@@ -25,6 +25,10 @@ Bloomberg-style financial terminal with real-time market data via Yahoo Finance.
 ### Peer Evaluation Platform
 Loopaas, a platform with 1,500+ total users and 500+ at the same time, with real-time dashboards and automated cross-review. Cut grading time by 60% across 3+ universities.
 
+### Score Mobile
+App to collect data in stores that sell Score Energy Drink: surveys, photos and points, offline too. Capstone project built as a team; Emmanuel was the software architect.
+- Page: https://norambuena.org/projects/score-mobile/
+
 ### GIS App for Mining
 Frontend GIS visualization app for Acofuz, used by Procel and Antofagasta Minerals. Handles 50k+ geospatial data points.
 

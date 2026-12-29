@@ -41,6 +41,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://norambuena.org/projects/score-mobile/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://norambuena.org/projects/kalmate/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
