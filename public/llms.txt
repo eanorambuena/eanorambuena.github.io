@@ -20,7 +20,7 @@ Lightweight library for building web components using functional programming pat
 
 ### Kalmate
 Bloomberg-style financial terminal with real-time market data via Yahoo Finance. Built with Nuxt 3 and TradingView charts.
-- Web: https://kalmate.app
+- Web: https://kalmate.pages.dev
 
 ### Peer Evaluation Platform
 Loopaas, a platform with 1,500+ total users and 500+ at the same time, with real-time dashboards and automated cross-review. Cut grading time by 60% across 3+ universities.
@@ -28,12 +28,29 @@ Loopaas, a platform with 1,500+ total users and 500+ at the same time, with real
 ### GIS App for Mining
 Frontend GIS visualization app for Acofuz, used by Procel and Antofagasta Minerals. Handles 50k+ geospatial data points.
 
+### Waving
+Web music player for his own collection and the songs he saves in FineTubing.
+- Web: https://norambuena.org/waving/
+
+### FineTubing
+YouTube recommender based on what you want to watch today. Saves videos to your playlists.
+- Web: https://norambuena.org/FineTubing/
+
+### Kunde
+Android app that compares canned foods by price per drained kilo and checks the receipt.
+- Web: https://norambuena.org/kilo-drenado/
+
+### Safe & Found
+Android app for a family to see where everyone is and ask for help with one tap. End-to-end encrypted.
+- Web: https://norambuena.org/safeAndFound/
+
 ### Neural
 User management and client administration dashboard with role-based access and real-time updates.
 
 ## Experience
-- NeuralWorks SpA (2024-2025): React Native, TypeScript, AI
-- Acofuz (2024): React, TypeScript, GIS
+- Pontificia Universidad Católica de Chile (2026-present): Process and systems automation, TypeScript, Cloudflare Workers, Power Automate
+- NeuralWorks SpA (2026): React Native, TypeScript, AI
+- Acofuz (2024-2026): React, TypeScript, GIS
 - IDS UC (2023-2024): Next.js, React, PostgreSQL, AWS
 - Open Source UC (2023-2024): Leadership, Events, Community
 
