@@ -115,9 +115,9 @@ export const personSchema = (siteUrl) => ({
     url: 'https://www.uc.cl',
   },
   worksFor: {
-    '@type': 'Organization',
-    name: 'NeuralWorks SpA',
-    url: 'https://neuralworks.cl',
+    '@type': 'CollegeOrUniversity',
+    name: 'Pontificia Universidad Católica de Chile',
+    url: 'https://www.uc.cl',
   },
   sameAs: Object.values(SOCIAL),
 })
