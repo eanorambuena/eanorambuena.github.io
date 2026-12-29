@@ -33,7 +33,7 @@ export default function HeroContent() {
         >
           {t.hero.tagline}
         </motion.p>
-        <h1 className="text-5xl md:text-7xl font-bold leading-tight">
+        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
           {TITLE_WORDS.map((word, i) => (
             <motion.span
               key={word.text}
@@ -47,32 +47,39 @@ export default function HeroContent() {
           ))}
         </h1>
         <motion.p
-          className="text-2xl text-secondary leading-relaxed max-w-lg"
+          className="text-2xl text-secondary leading-relaxed text-pretty max-w-lg"
           {...appear(0.6, 15)}
         >
           {t.hero.desc}
-          <span className="hero-metric"> {t.hero.descAccent}</span>
         </motion.p>
       </div>
+      <motion.dl className="grid grid-cols-[1fr_1fr_1.25fr] gap-3 max-w-lg" {...appear(0.7, 15)}>
+        {t.hero.metrics.map(({ value, label }) => (
+          <div key={label} className="flex flex-col-reverse justify-end bg-surface/60 border border-border rounded-xl px-1.5 py-3.5 text-center">
+            <dt className="text-sm leading-snug text-secondary mt-1">{label}</dt>
+            <dd className="text-[1.375rem] lg:text-[1.75rem] leading-tight font-bold text-accent whitespace-nowrap">{value}</dd>
+          </div>
+        ))}
+      </motion.dl>
       <motion.div
-        className="flex gap-4"
+        className="flex flex-wrap gap-4"
         {...appear(0.8, 15)}
       >
         <a
           href={`mailto:${EMAIL}`}
-          className="px-8 py-3.5 bg-accent hover:bg-accent rounded-xl font-medium text-white transition-all duration-300 text-base no-underline"
+          className="px-8 py-3.5 bg-accent-strong hover:brightness-110 rounded-xl font-medium text-white transition-all duration-300 border border-accent-strong"
         >
           {t.hero.btnContact}
         </a>
         <button
           onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-          className="px-8 py-3.5 border border-accent/30 hover:border-accent/60 rounded-xl font-medium text-secondary hover:text-primary transition-all duration-300 hover:scale-105 active:scale-95 text-base bg-transparent"
+          className="px-8 py-3.5 border border-accent/30 hover:border-accent/60 rounded-xl font-medium text-secondary hover:text-primary transition-all duration-300 active:scale-95"
         >
           {t.hero.btnProjects}
         </button>
       </motion.div>
       <motion.div
-        className="flex gap-5 text-secondary pt-2"
+        className="flex text-secondary -ml-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4, delay: 1.0 }}
@@ -83,7 +90,7 @@ export default function HeroContent() {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-secondary hover:text-accent hover:scale-110 transition-all duration-200"
+            className="w-11 h-11 flex items-center justify-center hover:text-accent hover:scale-110 transition-all duration-200"
             aria-label={`${link.name} (opens in new tab)`}
           >
             <Icon name={link.icon} className="w-5 h-5" />

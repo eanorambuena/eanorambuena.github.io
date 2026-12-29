@@ -24,8 +24,12 @@ export const es = {
   },
   hero: {
     tagline: 'Product Engineer',
-    desc: 'Fullstack product engineer basado en Chile.',
-    descAccent: ' Construyo herramientas que ahorran dinero real: reduje costos de IA de $200/usuario a $0 y creé Loopaas, con 1,500+ usuarios en total y 500+ a la vez.',
+    desc: 'Fullstack product engineer basado en Chile. Construyo herramientas que ahorran dinero real.',
+    metrics: [
+      { value: '1,500+', label: 'usuarios en Loopaas' },
+      { value: '500+', label: 'de ellos a la vez' },
+      { value: '$200 a $0', label: 'en IA por usuario' },
+    ],
     btnProjects: 'Ver Proyectos',
     btnContact: 'Contactar',
   },
@@ -169,8 +173,12 @@ export const en = {
   },
   hero: {
     tagline: 'Product Engineer',
-    desc: 'Fullstack product engineer based in Chile.',
-    descAccent: ' I build tools that save real money — reduced AI infra costs from $200/user to $0 and built Loopaas, with 1,500+ total users and 500+ at the same time.',
+    desc: 'Fullstack product engineer based in Chile. I build tools that save real money.',
+    metrics: [
+      { value: '1,500+', label: 'users on Loopaas' },
+      { value: '500+', label: 'at the same time' },
+      { value: '$200 to $0', label: 'in AI per user' },
+    ],
     btnProjects: 'View Projects',
     btnContact: 'Get in Touch',
   },
