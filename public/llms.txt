@@ -35,14 +35,16 @@ Frontend GIS visualization app for Acofuz, used by Procel and Antofagasta Minera
 ### Waving
 Web music player for his own collection and the songs he saves in FineTubing.
 - Web: https://norambuena.org/waving/
+- Install: https://norambuena.org/get-waving/
 
 ### FineTubing
 YouTube recommender based on what you want to watch today. Saves videos to your playlists.
 - Web: https://norambuena.org/FineTubing/
+- Install: https://norambuena.org/get-finetubing/
 
 ### Kunde
 Android app that compares canned foods by price per drained kilo and checks the receipt.
-- Web: https://norambuena.org/kilo-drenado/
+- Download: https://norambuena.org/get-kunde/
 
 ### Safe & Found
 Android app for a family to see where everyone is and ask for help with one tap. End-to-end encrypted.
