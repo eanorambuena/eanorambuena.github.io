@@ -1,11 +1,19 @@
 ---
 import { es, en } from '../i18n/translations'
 import { logos } from '../data/logos'
-import ThemeImage from './ThemeImage.astro'
 import SectionHeading from './SectionHeading.astro'
 
-const companies = Object.entries(logos).map(([name, entry]) => ({ name, ...entry }))
-const isFiltered = (entry) => entry.filterDark || entry.filterLight
+const DEFAULT_SIZE = 'max-h-[90%] max-w-[90%]'
+
+// A logo that needs one version per theme gives two pictures, and the styles below show one of them.
+function picturesOf({ dark, light, tinted, size = DEFAULT_SIZE, darkSize = size, lightSize = size }) {
+  if (tinted) return [{ source: dark, look: `${size} theme-filter` }]
+  if (dark === light) return [{ source: dark, look: size }]
+  return [
+    { source: dark, look: `${darkSize} dark-only` },
+    { source: light, look: `${lightSize} light-only` },
+  ]
+}
 ---
 
 <section class="py-28 overflow-hidden">
@@ -15,49 +23,16 @@ const isFiltered = (entry) => entry.filterDark || entry.filterLight
 
   <div class="relative w-full overflow-hidden">
     <div class="flex" id="marquee-track">
-      {[...companies, ...companies].map((c, i) => (
-        <div
-          key={i}
-          class={`flex-shrink-0 w-48 h-28 ${i < companies.length * 2 - 1 ? 'mr-8' : ''} bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 rounded-2xl flex items-center justify-center px-4 hover:border-accent/30 hover:bg-surface-elevated/80 transition-all duration-300 relative overflow-hidden`}
-        >
+      {[...logos, ...logos].map((logo) => (
+        <div class="flex-shrink-0 w-48 h-28 mr-8 bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 rounded-2xl flex items-center justify-center px-4 hover:border-accent/30 hover:bg-surface-elevated/80 transition-all duration-300 relative overflow-hidden">
           <div class="absolute top-0 left-4 right-4 h-0.5 bg-gradient-to-r from-accent/40 to-accent-secondary/40 rounded-full" />
-          {
-            c.inline ? (
-              <>
-                <div class={`w-full h-full flex items-center justify-center ${c.inlineClass || 'p-5'} dark-only`} set:html={c.dark} />
-                <div class={`w-full h-full flex items-center justify-center ${c.inlineClass || 'p-5'} light-only`} set:html={c.light} />
-              </>
-            ) : isFiltered(c) ? (
-              <img
-                src={c.dark}
-                alt={`${c.name} logo`}
-                class={`${c.imgClass || 'max-h-[90%] max-w-[90%]'} object-contain theme-filter`}
-                loading="lazy"
-              />
-            ) : c.dark !== c.light ? (
-              <>
-                <img
-                  src={c.dark}
-                  alt={`${c.name} logo`}
-                  class={`${c.darkImgClass || c.imgClass || 'max-h-[90%] max-w-[90%]'} object-contain dark-only`}
-                  loading="lazy"
-                />
-                <img
-                  src={c.light}
-                  alt={`${c.name} logo`}
-                  class={`${c.lightImgClass || c.imgClass || 'max-h-[90%] max-w-[90%]'} object-contain light-only`}
-                  loading="lazy"
-                />
-              </>
+          {picturesOf(logo).map(({ source, look }) =>
+            logo.inline ? (
+              <div class={`w-full h-full flex items-center justify-center ${look}`} set:html={source} />
             ) : (
-              <img
-                src={c.dark}
-                alt={`${c.name} logo`}
-                class={`${c.imgClass || 'max-h-[90%] max-w-[90%]'} object-contain`}
-                loading="lazy"
-              />
+              <img src={source} alt={`${logo.name} logo`} class={`object-contain ${look}`} loading="lazy" />
             )
-          }
+          )}
         </div>
       ))}
     </div>
@@ -80,45 +55,19 @@ const isFiltered = (entry) => entry.filterDark || entry.filterLight
 </style>
 
 <script>
-  const track = document.getElementById('marquee-track')
-  if (track) {
-    let pos = 0
-    let speed = 1.2
-    const half = track.scrollWidth / 2
+  import { startMarquee } from '../scripts/marquee'
 
-    function step() {
-      pos -= speed
-      if (pos <= -half) pos = 0
-      track.style.transform = `translateX(${pos}px)`
-      requestAnimationFrame(step)
-    }
-    requestAnimationFrame(step)
-
-    track.addEventListener('mouseenter', () => { speed = 0 })
-    track.addEventListener('mouseleave', () => { speed = 1.2 })
-  }
+  startMarquee('marquee-track', 1.2)
 </script>
 
 <script>
-  (function() {
-    var remoteLogos = [
-      'https://expandemineria.cl/wp-content/uploads/2024/05/AMSA-Logo-300x94.png',
-      'https://www.aminerals.cl/images/default-source/logos-amsa/logo-amsa.svg',
-      'https://www.procelservicios.cl/img/logo.png',
-      'https://upload.wikimedia.org/wikipedia/commons/d/d8/Marca-uc.svg'
-    ]
+  // The strip shows its logos as it moves: the ones from other sites are fetched ahead, once the page is idle.
+  function fetchRemoteLogos() {
+    document.querySelectorAll('#marquee-track img[src^="https:"]').forEach((logo) => {
+      new Image().src = logo.src
+    })
+  }
 
-    function prefetch() {
-      remoteLogos.forEach(function(src) {
-        var img = new Image()
-        img.src = src
-      })
-    }
-
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(prefetch, { timeout: 5000 })
-    } else {
-      setTimeout(prefetch, 2000)
-    }
-  })()
+  if ('requestIdleCallback' in window) requestIdleCallback(fetchRemoteLogos, { timeout: 5000 })
+  else setTimeout(fetchRemoteLogos, 2000)
 </script>
