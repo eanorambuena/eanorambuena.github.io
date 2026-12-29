@@ -1,0 +1,119 @@
+---
+// Install page of one app: same structure for all, each with the look of its own app. Content lives in src/data/portals.js.
+import '../styles/portal.css'
+import '../styles/portal-themes.css'
+import T from '../components/T.astro'
+import PortalCta from '../components/portal/PortalCta.astro'
+import PortalGuide from '../components/portal/PortalGuide.astro'
+import { scenes } from '../components/portal/scenes'
+import { portals } from '../data/portals'
+
+export function getStaticPaths() {
+  return portals.map((portal) => ({ params: { app: portal.slug }, props: { portal } }))
+}
+
+const { portal } = Astro.props
+const { slug, name, title, lead, ctas, open, notice, qr, features, guides, note, links = [] } = portal
+const Scene = scenes[slug]
+const url = new URL(`/get-${slug}/`, Astro.site).href
+const shareImage = new URL(portal.shareImage, Astro.site).href
+const metaTitle = `${name}: ${title.es}`
+const manifest = ctas.find((cta) => cta.kind === 'pwa')?.manifest
+---
+
+<!doctype html>
+<html lang="es" data-app={slug}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={lead.es} />
+    <meta name="theme-color" content={portal.themeColor} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href={portal.icon} />
+    {portal.touchIcon && <link rel="apple-touch-icon" href={portal.touchIcon} />}
+    {manifest && <link rel="manifest" href={manifest} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={lead.es} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Before the first paint: language and theme chosen in the rest of the site, and the visitor's device.
+      ;(() => {
+        const root = document.documentElement
+        const saved = (key) => {
+          try { return localStorage.getItem(key) } catch { return null }
+        }
+        const agent = navigator.userAgent
+        const isIPhone = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)
+        const isTv = /\bTV\b|MiTV|BRAVIA|AFT[A-Z]|SMART-TV|GoogleTV/i.test(agent)
+        root.lang = saved('portfolio-lang') === 'en' ? 'en' : 'es'
+        root.dataset.theme = saved('portfolio-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        root.dataset.device = isTv ? 'tv' : isIPhone ? 'iphone' : /Android/.test(agent) ? 'android' : 'computer'
+      })()
+    </script>
+    <script is:inline src="/al-dia.js" async></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/apps/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+        <T es="Todas las apps" en="All apps" />
+      </a>
+      <button type="button" id="language"><T es="English" en="Español" /></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <p class="brand"><img src={portal.icon} alt="" width="64" height="64" />{name}</p>
+          <h1><T {...title} />{portal.titleMark && <> <mark><T {...portal.titleMark} /></mark></>}</h1>
+          <p class="lead"><T {...lead} /></p>
+          {notice && <p class="notice" data-only={notice.devices.join(' ')}><T {...notice} /></p>}
+          <div class="ctas">
+            {ctas.map((cta) => <PortalCta cta={cta} />)}
+          </div>
+          {open && <p class="open"><a href={open.href}><T es={open.es} en={open.en} /></a></p>}
+          {qr && (
+            <div class="qr" data-only="computer">
+              <img src={qr} alt="" width="112" height="112" />
+              <p><T es="¿Es para tu celular? Apunta la cámara a este código." en="For your phone? Point its camera at this code." /></p>
+            </div>
+          )}
+        </div>
+        <div class="scene"><Scene /></div>
+      </section>
+
+      <section class="features">
+        <h2><T {...features.title} /></h2>
+        <ul>
+          {features.items.map((item) => (
+            <li>
+              <h3><T {...item.title} /></h3>
+              <p><T {...item.text} /></p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="guides" id="install">
+        <h2><T es="Cómo instalarla" en="How to install it" /></h2>
+        <div class="guide-list">
+          {guides.map((guide) => <PortalGuide guide={guide} />)}
+        </div>
+        {note && <p class="note"><T {...note} /></p>}
+      </section>
+    </main>
+
+    <footer>
+      {links.map((link) => <a href={link.href}><T es={link.es} en={link.en} /></a>)}
+      <span><T es="Hecha en Chile por" en="Made in Chile by" /> <a href="/">Emmanuel Norambuena</a></span>
+    </footer>
+
+    <script>
+      import '../scripts/portal.js'
+    </script>
+  </body>
+</html>

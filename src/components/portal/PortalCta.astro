@@ -1,0 +1,26 @@
+---
+// One of the big buttons of an install page. Without JavaScript it still leads to the steps or downloads the file.
+import T from '../T.astro'
+
+const { cta } = Astro.props
+const isFile = cta.kind === 'file'
+---
+
+<a
+  class="cta"
+  href={isFile ? cta.href : '#install'}
+  download={isFile}
+  data-kind={cta.kind}
+  data-devices={cta.devices.join(' ')}
+  data-guide={cta.guide}
+  data-manifest={cta.manifest}
+>
+  {cta.icon && <img src={cta.icon} alt="" width="48" height="48" />}
+  <span class="cta-text">
+    <span class="cta-label"><T {...cta.label} /></span>
+    <small>
+      <T {...cta.detail} />{isFile && <span class="file-info" data-file={cta.href} data-version={cta.version} data-version-pattern={cta.versionPattern} />}
+    </small>
+  </span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+</a>

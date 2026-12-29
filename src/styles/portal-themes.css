@@ -1,0 +1,59 @@
+/* The look of each app on its install page, taken from the app itself. Dark theme comes from the rest of the site or the system. */
+
+/* Waving: its cobalt, cream and yellow, and the round letters of its wordmark. */
+@font-face { font-family: 'Fredoka'; src: url('/get/fonts/fredoka-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/get/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+[data-app='waving'] {
+  --title-font: 'Fredoka', system-ui, sans-serif;
+  --title-weight: 600;
+  --title-size: clamp(2.5rem, 1.6rem + 4.4vw, 4.75rem);
+  --title-leading: 1;
+  --text-font: 'Inter', system-ui, sans-serif;
+  --radius: 1.375rem;
+  --radius-small: 0.75rem;
+  --icon-shadow: 0 0 0 2px #fff6e6;
+  --page: #fffaf0;
+  --ink: #14205c;
+  --soft: #454f86;
+  --line: #d9dcf0;
+  --card: #fff;
+  --hero: #2447ff;
+  --hero-ink: #fff6e6;
+  --cta: #fff6e6;
+  --cta-ink: #1c36c9;
+  --cta-border: #fff6e6;
+  --cta-hover: #fff;
+  --cta-2-ink: #14205c;
+  --cta-2: #ffc23d;
+  --cta-2-border: #ffc23d;
+  --cta-2-hover: #ffd06a;
+  --step: #2447ff;
+  --step-ink: #fff6e6;
+  --code: #e8ebff;
+  --code-ink: #14205c;
+}
+[data-app='waving'][data-theme='dark'] {
+  --page: #0b1030;
+  --ink: #fff6e6;
+  --soft: #b9c1ee;
+  --line: #2b3570;
+  --card: #131a45;
+  --hero: #1b37d1;
+  --code: #242f6b;
+  --code-ink: #fff6e6;
+}
+.waving-scene { width: min(100%, 17rem); overflow: visible; }
+.waving-scene .whale { fill: #fff6e6; }
+.waving-scene .staff { stroke: #fff6e6; stroke-opacity: 0.4; stroke-width: 4; }
+@media (prefers-reduced-motion: no-preference) {
+  .waving-scene .whale { transform-box: fill-box; animation: whale-float 6s ease-in-out infinite; }
+  .waving-scene .staff { animation: staff-drift 12s linear infinite; }
+}
+@keyframes whale-float { 50% { translate: 0 -14px; } }
+@keyframes staff-drift { to { transform: translateX(-320px); } }
+@media (min-width: 56rem) {
+  .waving-scene { width: 100%; }
+  /* The staff fades out before it reaches the text. */
+  [data-app='waving'] .scene { margin-right: calc(-1 * max(1.25rem, (100vw - 70rem) / 2)); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+}

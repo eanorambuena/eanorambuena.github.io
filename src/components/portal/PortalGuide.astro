@@ -1,0 +1,21 @@
+---
+// Numbered steps to install on one kind of device.
+import T from '../T.astro'
+
+const { guide } = Astro.props
+---
+
+<article class="guide" id={`install-${guide.id}`} data-devices={guide.devices.join(' ')}>
+  <h3><T {...guide.title} /></h3>
+  <ol>
+    {guide.steps.map((step) => (
+      <li>
+        <div>
+          {step.href ? <a href={step.href}><T es={step.es} en={step.en} /></a> : <T es={step.es} en={step.en} />}
+          {step.code && <code>{step.code}</code>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  {guide.note && <p class="guide-note"><T {...guide.note} /></p>}
+</article>
