@@ -18,6 +18,6 @@ const { slug, title, iframe, image, imageAspect = '16/9' } = Astro.props.project
     ) : (
       <img src={image} alt={title.es} class="w-full h-full object-cover object-top" loading="lazy" />
     )}
-    <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/10 to-transparent pointer-events-none" />
+    <div class="absolute inset-0 bg-gradient-to-t from-card to-transparent to-40% pointer-events-none" />
   </div>
 )}

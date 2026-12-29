@@ -1,0 +1,22 @@
+---
+// Figures in equal boxes, side by side.
+import T from './T.astro'
+
+interface Props {
+  items: { value: string; label: { es: string; en: string } }[]
+}
+
+const { items } = Astro.props
+const LONG_VALUE = 7
+---
+
+<div class="grid gap-3" style={`grid-template-columns: repeat(${items.length}, minmax(0, 1fr))`}>
+  {items.map(({ value, label }) => (
+    <div class="bg-surface/60 border border-border rounded-xl px-1.5 py-3.5 text-center">
+      <div class:list={['font-bold text-accent leading-tight md:text-3xl', value.length > LONG_VALUE ? 'text-base' : 'text-2xl sm:text-[1.75rem]']}>{value}</div>
+      <div class="text-sm text-secondary leading-snug mt-1 [overflow-wrap:anywhere]">
+        <T {...label} />
+      </div>
+    </div>
+  ))}
+</div>
