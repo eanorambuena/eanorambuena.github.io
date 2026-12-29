@@ -410,6 +410,60 @@ export const projects = [
     ],
   },
   {
+    slug: 'buscacursos-uc',
+    title: { es: 'Buscacursos UC: Extensión para Claude', en: 'Buscacursos UC: Extension for Claude' },
+    color: 'from-teal-600 to-emerald-500',
+    tags: ['Python', 'MCP', 'Claude', 'Web scraping', 'SQL', 'GitHub Actions'],
+    iframe: 'https://norambuena.org/buscacursos-dl/',
+    // Same domain as the portfolio: without allow-same-origin it stays isolated.
+    sandbox: 'allow-scripts',
+    // Only for sharing the page: the header shows the live site.
+    image: '/buscacursos-dl/tutorial/paso-0.png',
+    summary: {
+      es: 'Extensión para preguntarle a Claude por los ramos de la UC: secciones, horarios, vacantes, requisitos y programas. Trae una copia de más de 43 mil ramos del catálogo.',
+      en: 'Extension to ask Claude about UC courses: sections, schedules, seats, requirements and syllabi. It ships with a copy of 43,000+ courses from the catalog.',
+    },
+    description: {
+      es: 'Extensión de código abierto para preguntarle a Claude, en lenguaje natural, por los ramos de la UC: qué secciones hay, a qué hora, con cuántas vacantes y qué requisitos piden. Consulta Buscacursos y Catálogo UC en vivo, y trae una copia de más de 43 mil ramos para responder al instante preguntas sobre todo el catálogo, como qué ramos piden Cálculo I. Se construye sobre buscacursos-dl, el scraper creado por Martín Andrighetti.',
+      en: 'Open source extension to ask Claude, in plain language, about UC courses: which sections there are, at what time, how many seats are left and what they require. It queries Buscacursos and Catálogo UC live, and ships with a copy of 43,000+ courses to instantly answer questions about the whole catalog, such as which courses require Calculus I. It is built on buscacursos-dl, the scraper created by Martín Andrighetti.',
+    },
+    metrics: [
+      { value: '43K+', label: { es: 'Ramos del catálogo', en: 'Courses in the catalog' } },
+      { value: '14K+', label: { es: 'Programas de curso', en: 'Course syllabi' } },
+      { value: '3', label: { es: 'Sistemas operativos', en: 'Operating systems' } },
+    ],
+    features: [
+      {
+        es: 'Servidor MCP propio que conecta a Claude con Buscacursos y Catálogo UC',
+        en: 'Custom MCP server that connects Claude to Buscacursos and Catálogo UC',
+      },
+      {
+        es: 'Secciones, profesores, horarios, salas y vacantes, leídos en vivo',
+        en: 'Sections, professors, schedules, rooms and seats, read live',
+      },
+      {
+        es: 'Preguntas sobre todo el catálogo con SQL de solo lectura, por ejemplo qué ramos abre un curso',
+        en: 'Questions about the whole catalog with read-only SQL, such as which courses a class opens',
+      },
+      {
+        es: 'Se instala en Claude Desktop con un archivo que ya trae Python y sus dependencias',
+        en: 'Installs in Claude Desktop from one file that already includes Python and its dependencies',
+      },
+      {
+        es: 'Instalación probada de forma automática en Windows, macOS y Linux',
+        en: 'Installation tested automatically on Windows, macOS and Linux',
+      },
+      {
+        es: 'Revisa una vez al día si hay una versión nueva y se actualiza sola',
+        en: 'Checks for a new version once a day and updates itself',
+      },
+    ],
+    links: [
+      { label: { es: 'Descargar →', en: 'Download →' }, url: 'https://norambuena.org/get-buscacursos-uc/' },
+      { label: { es: 'Código →', en: 'Code →' }, url: 'https://github.com/eanorambuena/buscacursos-dl' },
+    ],
+  },
+  {
     slug: 'safe-and-found',
     title: { es: 'Safe & Found: Ubicación Familiar', en: 'Safe & Found: Family Location' },
     color: 'from-red-500 to-orange-500',

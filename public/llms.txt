@@ -50,6 +50,12 @@ Android app that compares canned foods by price per drained kilo and checks the 
 Android app for a family to see where everyone is and ask for help with one tap. End-to-end encrypted.
 - Web: https://norambuena.org/safeAndFound/
 
+### Buscacursos UC
+Open source extension to ask Claude about UC courses: sections, schedules, seats, requirements and syllabi. Built on buscacursos-dl, the scraper created by Martín Andrighetti.
+- Page: https://norambuena.org/projects/buscacursos-uc/
+- Install: https://norambuena.org/get-buscacursos-uc/
+- GitHub: https://github.com/eanorambuena/buscacursos-dl
+
 ### Neural
 User management and client administration dashboard with role-based access and real-time updates.
 
