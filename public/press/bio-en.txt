@@ -12,9 +12,9 @@ Experience:
 Key projects:
 - Kalmate: Bloomberg-style financial terminal powered by Yahoo Finance
 - emmy-dom: Functional Web Components
-- Loopaa: peer evaluation platform for universities
+- Loopaas: peer evaluation platform for universities
 
 Technologies: TypeScript, Python, React, Next.js, Node.js, FastAPI, React Native, Expo, PostgreSQL, Supabase, AWS, Docker, Tailwind CSS.
 
-Web: https://eanorambuena.cl
+Web: https://norambuena.org
 GitHub: https://github.com/eanorambuena
