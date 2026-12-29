@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cl.eanorambuena.safeandfound",
+      "sha256_cert_fingerprints": ["F4:9B:E1:9D:EA:F2:1B:D9:D3:01:DC:EF:93:0E:7D:5F:F2:F8:5D:56:EF:05:4A:90:67:8F:CB:78:BA:F5:78:40"]
+    }
+  }
+]
