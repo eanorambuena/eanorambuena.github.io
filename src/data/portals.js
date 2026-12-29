@@ -72,7 +72,7 @@ export const portals = [
         devices: ['android', 'iphone', 'computer'],
         icon: '/apps/iconos/waving-ballena.svg',
         label: { es: 'Instalar la app', en: 'Install the app' },
-        detail: { es: 'Para celular o computador', en: 'For phone or computer' },
+        detail: { es: 'Celular o computador', en: 'Phone or computer' },
         manifest: '/waving/manifest.webmanifest',
       },
       {
