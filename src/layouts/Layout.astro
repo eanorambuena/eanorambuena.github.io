@@ -1,70 +1,41 @@
 ---
-import Navbar from '../components/Navbar.jsx'
-import MusicWidget from '../components/MusicWidget.jsx'
-import { es, en } from '../i18n/translations'
 import 'flag-icons/css/flag-icons.min.css'
 import ClientRouter from 'astro/components/ClientRouter.astro'
-import T from '../components/T.astro'
 import Icon from '../components/Icon.jsx'
+import MusicWidget from '../components/MusicWidget.jsx'
+import Navbar from '../components/Navbar.jsx'
+import Seo from '../components/Seo.astro'
+import T from '../components/T.astro'
+import { EMAIL, NAME, SOCIAL } from '../data/site'
+import { LANG_EVENT, LANG_KEY } from '../i18n/storage'
+import { es, en } from '../i18n/translations'
+import { breadcrumbsOf } from '../utils/breadcrumbs'
+
 interface Props {
   title?: string
   description?: string
   ogImage?: string
   ogImageAlt?: string
-  canonicalUrl?: string
   noindex?: boolean
   hideMusicWidget?: boolean
 }
 
-const props = Astro.props as Props
+const { hideMusicWidget = false, ...seo } = Astro.props
+const breadcrumbs = breadcrumbsOf(Astro.url.pathname, Astro.site!.origin)
+const { github, linkedin, x, linktree } = SOCIAL
 
-const noindex = props.noindex === true
-
-const site = Astro.site
-const siteUrl = site?.origin || 'https://norambuena.org'
-const path = Astro.url.pathname.replace(/\/+$/, '') || ''
-const canonicalUrl = props.canonicalUrl || (path ? `${siteUrl}${path}/` : siteUrl)
-
-const ogImagePng = `${siteUrl}/og-image.png`
-const ogImageW = 1200
-const ogImageH = 630
-function localISO(date) {
-  const o = -date.getTimezoneOffset()
-  const s = o >= 0 ? '+' : '-'
-  const p = n => String(Math.abs(n)).padStart(2, '0')
-  return date.getFullYear() + '-' + p(date.getMonth()+1) + '-' + p(date.getDate()) +
-    'T' + p(date.getHours()) + ':' + p(date.getMinutes()) + ':' + p(date.getSeconds()) +
-    s + p(o/60) + ':' + p(o%60)
-}
-const dateModified = localISO(new Date())
-
-const defaultTitle = 'Emmanuel Norambuena — Product Engineer & Builder'
-const defaultDescription = 'Product Engineer chileno. Desarrollo rápido y pienso en sistemas. Loopaas, con 1,500+ usuarios en total y 500+ a la vez, reducción de costos de IA de $200 a $0. Creador de emmy-dom y Kalmate.'
-const defaultOgImage = `${siteUrl}/og-image.png`
-const defaultOgImageAlt = 'Emmanuel Norambuena — Product Engineer & Builder'
-
-const metaTitle = props.title || defaultTitle
-const metaDescription = props.description || defaultDescription
-const metaOgImage = props.ogImage || defaultOgImage
-const metaOgImageAlt = props.ogImageAlt || defaultOgImageAlt
-
-const breadcrumbLabels: Record<string, string> = {
-  '': 'Inicio',
-  'news': 'Noticias',
-  'buy-me-a-coffee': 'Donar',
-  'projects': 'Proyectos',
-}
-
-const pathParts = Astro.url.pathname.replace(/\/+$/, '').split('/').filter(Boolean)
-const breadcrumbs: { name: string; url: string }[] = [{ name: 'Inicio', url: siteUrl }]
-let currentPath = ''
-for (const part of pathParts) {
-  currentPath += '/' + part
-  const label = breadcrumbLabels[part] || part
-  // No hay página /projects/: los proyectos están en la portada.
-  const url = currentPath === '/projects' ? siteUrl + '/#projects' : siteUrl + currentPath + '/'
-  breadcrumbs.push({ name: label.charAt(0).toUpperCase() + label.slice(1), url })
-}
+const footerLink = 'text-sm text-muted hover:text-accent transition-colors'
+const footerLinks = [
+  { label: 'GitHub', href: github, external: true },
+  { label: 'LinkedIn', href: linkedin, external: true },
+  { label: 'X / Twitter', href: x, external: true },
+  { label: 'Linktree', href: linktree, external: true },
+  { label: 'Donar', href: '/buy-me-a-coffee', class: 'text-sm text-[#00c853] hover:text-[#00e060] transition-colors' },
+  { label: 'Apps', href: '/apps' },
+  { label: 'Radio', href: '/radio' },
+  { label: 'Press Kit', href: '/news#press-kit' },
+]
+const stack = ['Astro', 'React', 'Three.js', 'Tailwind']
 ---
 
 <!DOCTYPE html>
@@ -72,12 +43,7 @@ for (const part of pathParts) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{metaTitle}</title>
-    <meta name="description" content={metaDescription} />
-    <meta name="author" content="Emmanuel Norambuena" />
-    <meta name="application-name" content="Emmanuel Norambuena" />
-    <meta name="keywords" content="eanorambuena, Emmanuel Norambuena, Product Engineer Chile, AI infrastructure, full-stack developer Chile, React developer, Three.js, NeuralWorks, Pontificia Universidad Católica de Chile, startup Chile, desarrollo web Chile, emmy-dom, emmy.js, Functional Web Components, TypeScript, React Native, Tamagui, Expo, Astro, Tailwind CSS, Node.js, PostgreSQL, AWS, Docker, open source Chile, real-time systems, AI cost optimization, GIS development, PUC Chile, OSUC, Open Source UC" />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large'} />
+    <Seo {...seo} breadcrumbs={breadcrumbs} />
     <meta name="revisit-after" content="7 days" />
     <meta name="theme-color" id="theme-color-meta" content="#0a0a0a" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -90,11 +56,9 @@ for (const part of pathParts) {
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="x-default" href={siteUrl} />
-    <link rel="me" href="https://github.com/eanorambuena" />
-    <link rel="me" href="https://linkedin.com/in/eanorambuena" />
-    <link rel="me" href="https://x.com/eanorambuena" />
+    <link rel="me" href={github} />
+    <link rel="me" href={linkedin} />
+    <link rel="me" href={x} />
     <ClientRouter />
     <script is:inline src="/al-dia.js" async></script>
 
@@ -111,209 +75,13 @@ for (const part of pathParts) {
     <link rel="preconnect" href="https://upload.wikimedia.org" />
 
     <script>
-      (function() {
-        var theme = localStorage.getItem('portfolio-theme')
-        if (theme !== 'dark' && theme !== 'light') {
-          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-        }
-        document.documentElement.setAttribute('data-theme', theme)
-        var meta = document.querySelector('meta[name="theme-color"]')
-        if (meta) meta.content = theme === 'light' ? '#fafafa' : '#0a0a0a'
-      })()
+      // Theme before the menu loads, so the page does not change color. useTheme.jsx takes over from there.
+      const saved = localStorage.getItem('portfolio-theme')
+      const preferred = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      const theme = saved === 'dark' || saved === 'light' ? saved : preferred
+      document.documentElement.setAttribute('data-theme', theme)
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = theme === 'light' ? '#fafafa' : '#0a0a0a'
     </script>
-    <script>
-      (function() {
-        var lang = localStorage.getItem('portfolio-lang') || 'es'
-        document.documentElement.lang = lang
-        window.addEventListener('langchange', function() {
-          document.documentElement.lang = localStorage.getItem('portfolio-lang') || 'es'
-        })
-      })()
-    </script>
-
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={metaTitle} />
-    <meta property="og:description" content={metaDescription} />
-    <meta property="og:image" content={metaOgImage} />
-    <meta property="og:image:width" content={String(ogImageW)} />
-    <meta property="og:image:height" content={String(ogImageH)} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content={metaOgImageAlt} />
-    <meta property="og:image:secure_url" content={metaOgImage} />
-    <meta property="og:site_name" content="Emmanuel Norambuena" />
-    <meta property="og:locale" content="es_CL" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:country-name" content="Chile" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content="@eanorambuena" />
-    <meta name="twitter:site" content="@eanorambuena" />
-    <meta name="twitter:title" content={metaTitle} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content={metaOgImage} />
-
-    <meta property="al:web:url" content={canonicalUrl} />
-    <meta property="al:web:should_fallback" content="true" />
-
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "@id": siteUrl + "#website",
-      "url": siteUrl,
-      "name": "Emmanuel Norambuena",
-      "alternateName": "Emmanuel Norambuena — Product Engineer & Builder",
-      "publisher": {
-        "@type": "Person",
-        "name": "Emmanuel Norambuena"
-      },
-      "inLanguage": ["es-CL", "en-US"],
-      "description": "Portfolio personal de Emmanuel Norambuena, Product Engineer chileno. AI infrastructure, Functional Web Components (emmy-dom), full-stack development, y real-time systems.",
-      "image": ogImagePng,
-      "author": {
-        "@type": "Person",
-        "@id": siteUrl + "#person"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": siteUrl + "/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": siteUrl + "#person",
-      "name": "Emmanuel Norambuena",
-      "givenName": "Emmanuel",
-      "familyName": "Norambuena",
-      "url": siteUrl,
-      "jobTitle": "Product Engineer",
-      "email": "eanorambuena@uc.cl",
-      "image": `${siteUrl}/eanorambuena.jpg`,
-      "nationality": {
-        "@type": "Country",
-        "name": "Chile"
-      },
-      "birthPlace": {
-        "@type": "Country",
-        "name": "Chile"
-      },
-      "homeLocation": {
-        "@type": "Place",
-        "name": "Chile",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "CL"
-        }
-      },
-      "knowsAbout": [
-        "Software Engineering",
-        "React",
-        "TypeScript",
-        "Artificial Intelligence",
-        "AI Infrastructure",
-        "AI Cost Optimization",
-        "Product Development",
-        "Web Development",
-        "Full Stack Development",
-        "Three.js",
-        "Node.js",
-        "AWS",
-        "PostgreSQL",
-        "React Native",
-        "Functional Web Components",
-        "emmy-dom",
-        "emmy.js",
-        "Tamagui",
-        "Expo",
-        "Astro",
-        "Tailwind CSS",
-        "Docker",
-        "Nuxt 3",
-        "Vue",
-        "Next.js",
-        "Supabase",
-        "Auth0",
-        "Real-time Systems",
-        "GIS",
-        "Geospatial Visualization",
-        "Mining Software",
-        "Open Source",
-        "Community Building",
-        "Developer Advocacy",
-        "Vite",
-        "Pulumi",
-        "Cloud Infrastructure",
-        "AWS Infrastructure",
-        "Serverless",
-        "SST (Serverless Stack)",
-        "Financial Engineering",
-        "RiskAmerica",
-        "Bloomberg Terminal",
-        "Financial Modeling",
-        "Yahoo Finance API",
-        "Kalman Filter",
-        "TradingView",
-        "Market Data Analysis",
-        "Quantitative Finance"
-      ],
-      "knowsLanguage": ["Spanish", "English"],
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Pontificia Universidad Católica de Chile",
-        "url": "https://www.uc.cl"
-      },
-      "worksFor": {
-        "@type": "Organization",
-        "name": "NeuralWorks SpA",
-        "url": "https://neuralworks.cl"
-      },
-      "sameAs": [
-        "https://github.com/eanorambuena",
-        "https://linkedin.com/in/eanorambuena",
-        "https://x.com/eanorambuena",
-        "https://linktr.ee/eanorambuena"
-      ]
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "url": siteUrl + "/",
-      "name": "Emmanuel Norambuena — Product Engineer & Builder",
-      "description": "Portfolio de Emmanuel Norambuena, Product Engineer. AI infrastructure, full-stack development, real-time systems.",
-      "image": [ogImagePng, `${siteUrl}/eanorambuena.jpg`],
-      "mainEntity": {
-        "@id": siteUrl + "#person"
-      },
-      "dateCreated": "2024-01-01T00:00:00-03:00",
-      "dateModified": dateModified,
-      "datePublished": "2024-01-01T00:00:00-03:00"
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": breadcrumbs.map((b, i) => ({
-        "@type": "ListItem",
-        "position": i + 1,
-        "name": b.name,
-        "item": b.url
-      }))
-    })} />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://neuralworks.cl/#organization",
-      "name": "NeuralWorks SpA",
-      "url": "https://neuralworks.cl",
-      "description": "Startup chilena de tecnología que desarrolla soluciones POS para tablets con React Native, AWS y Tamagui.",
-      "foundingDate": "2021",
-      "founder": { "@type": "Person", "name": "Vicente Sánchez" },
-      "address": { "@type": "PostalAddress", "addressCountry": "CL" }
-    })} />
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <style>
@@ -432,7 +200,7 @@ for (const part of pathParts) {
     <div class="fixed inset-0 pointer-events-none z-[1]" style="background-image: radial-gradient(color-mix(in srgb, var(--accent) 6%, transparent) 1px, transparent 1px); background-size: 28px 28px;"></div>
     <div class="fixed inset-0 pointer-events-none z-[1]" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--accent) 6%, transparent), transparent), radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in srgb, var(--accent-secondary) 5%, transparent), transparent);"></div>
     <Navbar client:load />
-    {!props.hideMusicWidget && <MusicWidget client:idle />}
+    {!hideMusicWidget && <MusicWidget client:idle />}
     {breadcrumbs.length > 1 && (
       <nav aria-label="Breadcrumb" class="relative z-20 max-w-5xl mx-auto px-6 pt-[4.5rem] -mb-11">
         {/* Va bajo el menú fijo; el margen negativo deja el contenido casi donde estaba. */}
@@ -457,30 +225,22 @@ for (const part of pathParts) {
       <div class="max-w-5xl mx-auto px-6 py-12">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div class="space-y-3">
-            <p class="text-primary font-semibold">Emmanuel Norambuena</p>
+            <p class="text-primary font-semibold">{NAME}</p>
             <p class="text-sm text-muted">Product Engineer basado en Chile.</p>
-            <a href="mailto:eanorambuena@uc.cl" class="text-sm text-muted hover:text-accent transition-colors inline-block">eanorambuena@uc.cl</a>
+            <a href={`mailto:${EMAIL}`} class={`${footerLink} inline-block`}>{EMAIL}</a>
           </div>
           <div class="space-y-3">
             <p class="text-muted text-xs font-semibold uppercase tracking-wider">Links</p>
             <div class="flex flex-col gap-1.5">
-              <a href="https://github.com/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-sm text-muted hover:text-accent transition-colors">GitHub</a>
-              <a href="https://linkedin.com/in/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-sm text-muted hover:text-accent transition-colors">LinkedIn</a>
-              <a href="https://x.com/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-sm text-muted hover:text-accent transition-colors">X / Twitter</a>
-              <a href="https://linktr.ee/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-sm text-muted hover:text-accent transition-colors">Linktree</a>
-              <a href="/buy-me-a-coffee" class="text-sm text-[#00c853] hover:text-[#00e060] transition-colors">Donar</a>
-              <a href="/apps" class="text-sm text-muted hover:text-accent transition-colors">Apps</a>
-              <a href="/radio" class="text-sm text-muted hover:text-accent transition-colors">Radio</a>
-              <a href="/news#press-kit" class="text-sm text-muted hover:text-accent transition-colors">Press Kit</a>
+              {footerLinks.map((link) => (
+                <a href={link.href} class={link.class ?? footerLink} {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}>{link.label}</a>
+              ))}
             </div>
           </div>
           <div class="space-y-3">
             <p class="text-muted text-xs font-semibold uppercase tracking-wider">Stack</p>
             <div class="flex flex-wrap gap-2">
-              <span class="text-xs px-2 py-1 rounded-md bg-surface-elevated text-muted">Astro</span>
-              <span class="text-xs px-2 py-1 rounded-md bg-surface-elevated text-muted">React</span>
-              <span class="text-xs px-2 py-1 rounded-md bg-surface-elevated text-muted">Three.js</span>
-              <span class="text-xs px-2 py-1 rounded-md bg-surface-elevated text-muted">Tailwind</span>
+              {stack.map((name) => <span class="text-xs px-2 py-1 rounded-md bg-surface-elevated text-muted">{name}</span>)}
             </div>
           </div>
         </div>
@@ -491,51 +251,21 @@ for (const part of pathParts) {
         </div>
       </div>
     </footer>
-    <script>
-    (function(){
-      (function(){
-        var origWarn = console.warn
-        console.warn = function(m) {
-          if (typeof m === 'string' && m.includes('THREE.Clock')) return
-          origWarn.apply(console, arguments)
-        }
-      })()
-      console.clear()
-      var easter = [
-        '\n  %c  🥚  You found the easter egg!',
-        '%c  ─────────────────────────────',
-        '%c  Hi there, fellow dev 👋',
-        '%c  Built with ❤️ by Emmanuel Norambuena',
-        '%c  https://github.com/eanorambuena/eanorambuena.github.io',
-        '%c  ─────────────────────────────',
-        '%c  "Building products people love"\n',
-        'font-size: 24px',
-        'font-size: 12px; color: #6b7280',
-        'font-size: 14px; color: #e5e7eb',
-        'font-size: 12px; color: #a855f7',
-        'font-size: 12px; color: #3b82f6; text-decoration: underline',
-        'font-size: 12px; color: #6b7280',
-        'font-size: 14px; color: #e5e7eb; font-style: italic',
-      ]
-      console.log(easter[0], ...easter.slice(7))
-      console.log(easter[1], easter[7])
-      console.log(easter.slice(2, 7).join('\n'), ...easter.slice(7))
-    })();
-    </script>
-    <script>
-    (function(){
-      function applyLang(lang) {
-        document.querySelectorAll('[data-lang]').forEach(function(el) {
-          el.hidden = el.getAttribute('data-lang') !== lang
+    <script is:inline define:vars={{ LANG_KEY, LANG_EVENT }}>
+      // Inline, so the visitor never sees the page in the other language first. useLang.jsx takes over from there.
+      function showCurrentLang() {
+        const lang = localStorage.getItem(LANG_KEY) || 'es'
+        document.documentElement.lang = lang
+        document.querySelectorAll('[data-lang]').forEach((text) => {
+          text.hidden = text.dataset.lang !== lang
         })
       }
-      var lang = localStorage.getItem('portfolio-lang') || 'es'
-      applyLang(lang)
-      window.addEventListener('langchange', function() {
-        applyLang(localStorage.getItem('portfolio-lang') || 'es')
-      })
 
-    })();
+      showCurrentLang()
+      window.addEventListener(LANG_EVENT, showCurrentLang)
+    </script>
+    <script>
+      import '../scripts/console'
     </script>
   </body>
 </html>

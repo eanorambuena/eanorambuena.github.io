@@ -1,4 +1,4 @@
-import { GPA } from '../data/profile.js'
+import { GPA } from '../data/site.js'
 
 const es = {
   nav: {

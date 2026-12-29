@@ -1,33 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Icon from '../components/Icon.jsx'
+import JsonLd from '../components/JsonLd.astro'
 import NewsCard from '../components/NewsCard.astro'
 import PressKit from '../components/PressKit.astro'
 import T from '../components/T.astro'
 import { pressItems } from '../data/press'
+import { pressSchema } from '../data/schema'
 
 const articles = pressItems.filter((item) => !item.url.endsWith('.pdf'))
 ---
 
 <Layout title="Noticias, prensa y apariciones | Emmanuel Norambuena" description="Apariciones en prensa, noticias y entrevistas de Emmanuel Norambuena, Product Engineer chileno. Menciones en medios, organizaciones y documentación académica.">
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": articles.map(item => ({
-      "@type": "Article",
-      "headline": item.title.es,
-      "description": item.summary.es,
-      "url": item.url,
-      "author": {
-        "@type": "Organization",
-        "name": item.source
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": item.source
-      },
-      ...(item.date ? { "datePublished": item.date } : {})
-    }))
-  })} />
+  <JsonLd data={pressSchema(articles)} />
   <main id="main-content" class="relative z-10 min-h-screen px-6 pt-16 pb-20">
     <section class="max-w-5xl mx-auto">
       <T as="p" class="text-accent text-sm font-mono tracking-widest uppercase mb-3" es="Prensa" en="Newsroom" />

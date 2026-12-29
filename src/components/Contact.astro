@@ -1,4 +1,5 @@
 ---
+import { EMAIL, SOCIAL } from '../data/site'
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
 import SectionHeading from './SectionHeading.astro'
@@ -13,13 +14,13 @@ import T from './T.astro'
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a
-        href="mailto:eanorambuena@uc.cl"
+        href={`mailto:${EMAIL}`}
         class="px-8 py-3.5 bg-accent hover:bg-accent rounded-xl font-medium text-white no-underline transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-accent/25 active:scale-95"
       >
         <T es={es.contact.btnEmail} en={en.contact.btnEmail} />
       </a>
       <a
-        href="https://linkedin.com/in/eanorambuena"
+        href={SOCIAL.linkedin}
         target="_blank"
         rel="noopener noreferrer"
         class="px-8 py-3.5 border border-accent/30 hover:border-accent/60 rounded-xl font-medium text-secondary hover:text-primary no-underline transition-all duration-300 hover:scale-105 active:scale-95"
@@ -34,9 +35,9 @@ import T from './T.astro'
       </a>
     </div>
     <div class="flex gap-6 justify-center mt-10 text-secondary">
-      <a href="https://github.com/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-accent hover:scale-110 transition-all duration-200 text-sm font-medium no-underline">GitHub</a>
-      <a href="https://x.com/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-accent hover:scale-110 transition-all duration-200 text-sm font-medium no-underline">X</a>
-      <a href="https://linkedin.com/in/eanorambuena" target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-accent hover:scale-110 transition-all duration-200 text-sm font-medium no-underline">LinkedIn</a>
+      {[['GitHub', SOCIAL.github], ['X', SOCIAL.x], ['LinkedIn', SOCIAL.linkedin]].map(([label, href]) => (
+        <a href={href} target="_blank" rel="noopener noreferrer" class="text-secondary hover:text-accent hover:scale-110 transition-all duration-200 text-sm font-medium no-underline">{label}</a>
+      ))}
     </div>
     <p class="text-secondary text-sm mt-8">
       <T es="Basado en Chile · Open a remoto · Conectado al ecosistema startup chileno" en="Based in Chile · Open to remote · Connected to the Chilean startup ecosystem" />

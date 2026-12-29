@@ -1,0 +1,68 @@
+---
+// What search engines and social networks read of a page.
+import JsonLd from './JsonLd.astro'
+import { NAME, TITLE } from '../data/site'
+import { breadcrumbSchema, neuralWorksSchema, personSchema, profilePageSchema, websiteSchema } from '../data/schema'
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+  ogImageAlt?: string
+  noindex?: boolean
+  breadcrumbs: { name: string; url: string }[]
+}
+
+const siteUrl = Astro.site!.origin
+const {
+  title = TITLE,
+  description = 'Product Engineer chileno. Desarrollo rápido y pienso en sistemas. Loopaas, con 1,500+ usuarios en total y 500+ a la vez, reducción de costos de IA de $200 a $0. Creador de emmy-dom y Kalmate.',
+  ogImage = `${siteUrl}/og-image.png`,
+  ogImageAlt = TITLE,
+  noindex = false,
+  breadcrumbs,
+} = Astro.props
+const path = Astro.url.pathname.replace(/\/+$/, '')
+const canonicalUrl = path ? `${siteUrl}${path}/` : siteUrl
+const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large'
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={NAME} />
+<meta name="application-name" content={NAME} />
+<meta name="keywords" content="eanorambuena, Emmanuel Norambuena, Product Engineer Chile, AI infrastructure, full-stack developer Chile, React developer, Three.js, NeuralWorks, Pontificia Universidad Católica de Chile, startup Chile, desarrollo web Chile, emmy-dom, emmy.js, Functional Web Components, TypeScript, React Native, Tamagui, Expo, Astro, Tailwind CSS, Node.js, PostgreSQL, AWS, Docker, open source Chile, real-time systems, AI cost optimization, GIS development, PUC Chile, OSUC, Open Source UC" />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="x-default" href={siteUrl} />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:site_name" content={NAME} />
+<meta property="og:locale" content="es_CL" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:country-name" content="Chile" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content="@eanorambuena" />
+<meta name="twitter:site" content="@eanorambuena" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<meta property="al:web:url" content={canonicalUrl} />
+<meta property="al:web:should_fallback" content="true" />
+
+<JsonLd data={websiteSchema(siteUrl)} />
+<JsonLd data={personSchema(siteUrl)} />
+<JsonLd data={profilePageSchema(siteUrl)} />
+<JsonLd data={breadcrumbSchema(breadcrumbs)} />
+<JsonLd data={neuralWorksSchema} />
