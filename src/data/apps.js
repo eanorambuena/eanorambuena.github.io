@@ -7,6 +7,7 @@ export const categorias = [
   { id: 'musica', es: 'Música y videos', en: 'Music and video' },
   { id: 'estudio', es: 'Estudio y finanzas', en: 'Study and finance' },
   { id: 'desarrollo', es: 'IA y desarrollo', en: 'AI and development' },
+  { id: 'dia', es: 'Día a día', en: 'Everyday' },
   { id: 'compartir', es: 'Para compartir', en: 'To share' },
 ]
 
@@ -97,6 +98,16 @@ export const apps = [
     es: 'Librería para construir interfaces con Web Components funcionales.',
     en: 'Library for building interfaces with functional Web Components.',
     buscar: 'emmy dom javascript open source biblioteca',
+  },
+  {
+    nombre: 'Safe & Found',
+    url: 'https://norambuena.org/safeAndFound/',
+    icono: 'safe-and-found.png',
+    categoria: 'dia',
+    es: 'Tu familia ve dónde está cada uno y pide ayuda con un toque, todo cifrado.',
+    en: 'Your family sees where everyone is and asks for help with one tap, all encrypted.',
+    nota: { es: 'Para Android', en: 'For Android' },
+    buscar: 'safeandfound safe and found ubicacion mapa familiar grupo emergencia seguridad location family emergency',
   },
   {
     nombre: 'Tarjeta de Navidad',
