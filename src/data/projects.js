@@ -414,7 +414,7 @@ export const projects = [
     title: { es: 'Buscacursos UC: Extensión para Claude', en: 'Buscacursos UC: Extension for Claude' },
     color: 'from-teal-600 to-emerald-500',
     tags: ['Python', 'MCP', 'Claude', 'Web scraping', 'SQL', 'GitHub Actions'],
-    iframe: 'https://norambuena.org/buscacursos-dl/',
+    iframe: 'https://norambuena.org/get-buscacursos-uc/',
     // Same domain as the portfolio: without allow-same-origin it stays isolated.
     sandbox: 'allow-scripts',
     // Only for sharing the page: the header shows the live site.
