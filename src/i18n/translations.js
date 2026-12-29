@@ -2,6 +2,7 @@ import { GPA } from '../data/site.js'
 
 export const es = {
   nav: {
+    label: 'Principal',
     about: 'Sobre mí',
     experience: 'Experiencia',
     education: 'Educación',
@@ -11,6 +12,15 @@ export const es = {
     skills: 'Skills',
     opensource: 'Open Source',
     contact: 'Contacto',
+    music: 'Música',
+    musicPlaying: 'Sonando',
+    a11y: 'Accesibilidad',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    toTop: 'Ir al inicio',
+    toLight: 'Cambiar a modo claro',
+    toDark: 'Cambiar a modo oscuro',
+    otherLang: 'Switch to English',
   },
   hero: {
     tagline: 'Product Engineer',
@@ -137,6 +147,7 @@ export const es = {
 
 export const en = {
   nav: {
+    label: 'Main',
     about: 'About',
     experience: 'Experience',
     education: 'Education',
@@ -146,6 +157,15 @@ export const en = {
     skills: 'Skills',
     opensource: 'Open Source',
     contact: 'Contact',
+    music: 'Music',
+    musicPlaying: 'Playing',
+    a11y: 'Accessibility',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    toTop: 'Back to top',
+    toLight: 'Switch to light mode',
+    toDark: 'Switch to dark mode',
+    otherLang: 'Cambiar a español',
   },
   hero: {
     tagline: 'Product Engineer',

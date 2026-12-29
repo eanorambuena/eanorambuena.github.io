@@ -1,17 +1,26 @@
 import { useEffect, useState } from 'react'
 
-// Id of the section that is at the middle of the screen.
+const READING_LINE = 0.45
+
+// Id of the last section that has reached the middle of the screen, or '' above the first one.
+function sectionAtReadingLine(ids) {
+  const line = window.innerHeight * READING_LINE
+  const reached = ids
+    .map((id) => ({ id, top: document.getElementById(id)?.getBoundingClientRect().top }))
+    .filter(({ top }) => top <= line)
+    .sort((a, b) => b.top - a.top)
+  return reached[0]?.id ?? ''
+}
+
 export function useActiveSection(ids) {
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.filter((entry) => entry.isIntersecting).forEach((entry) => setActive(entry.target.id)),
-      { rootMargin: '-40% 0px -55% 0px' }
-    )
-    ids.map((id) => document.getElementById(id)).filter(Boolean).forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    const onScroll = () => setActive(sectionAtReadingLine(ids))
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return [active, setActive]
+  return active
 }

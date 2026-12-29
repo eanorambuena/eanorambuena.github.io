@@ -3,7 +3,6 @@ import '../styles/global.css'
 import 'flag-icons/css/flag-icons.min.css'
 import ClientRouter from 'astro/components/ClientRouter.astro'
 import Icon from '../components/Icon.jsx'
-import MusicWidget from '../components/MusicWidget.jsx'
 import Navbar from '../components/Navbar.jsx'
 import Seo from '../components/Seo.astro'
 import T from '../components/T.astro'
@@ -97,8 +96,7 @@ const stack = ['Astro', 'React', 'Three.js', 'Tailwind']
     </a>
     <div class="fixed inset-0 pointer-events-none z-[1]" style="background-image: radial-gradient(color-mix(in srgb, var(--accent) 6%, transparent) 1px, transparent 1px); background-size: 28px 28px;"></div>
     <div class="fixed inset-0 pointer-events-none z-[1]" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--accent) 6%, transparent), transparent), radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in srgb, var(--accent-secondary) 5%, transparent), transparent);"></div>
-    <Navbar client:load />
-    {!hideMusicWidget && <MusicWidget client:idle />}
+    <Navbar client:load showMusic={!hideMusicWidget} />
     {breadcrumbs.length > 1 && (
       <nav aria-label="Breadcrumb" class="relative z-20 max-w-5xl mx-auto px-6 pt-[4.5rem] -mb-11">
         {/* Va bajo el menú fijo; el margen negativo deja el contenido casi donde estaba. */}

@@ -10,7 +10,7 @@ export default function IconButton({ ariaLabel, animateKey, children, className 
     <button
       aria-label={ariaLabel}
       {...rest}
-      className={`w-10 h-10 rounded-xl inline-flex items-center justify-center text-secondary hover:text-primary transition-colors bg-surface-white/5 hover:bg-surface-white/10 ${animated ? 'relative ' : ''}${className}`}
+      className={`w-11 h-11 rounded-xl border border-border inline-flex items-center justify-center text-secondary hover:text-primary transition-colors bg-surface-white/5 hover:bg-surface-white/10 ${animated ? 'relative ' : ''}${className}`}
     >
       {animated ? (
         <AnimatePresence mode="wait" initial={false}>
