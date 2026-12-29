@@ -73,6 +73,7 @@ export const portals = [
       },
     ],
     open: { href: '/waving/', es: 'O ábrela en el navegador, sin instalar', en: 'Or open it in the browser, no install' },
+    qr: '/get/qr/waving.svg',
     features: {
       title: { es: 'La misma música en todas partes', en: 'The same music everywhere' },
       items: [
