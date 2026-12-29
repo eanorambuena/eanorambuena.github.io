@@ -1,0 +1,14 @@
+---
+// A text in both languages. The language script in Layout.astro shows one and hides the other.
+interface Props {
+  es: string
+  en: string
+  as?: string
+  class?: string
+}
+
+const { es, en, as: Tag = 'span', class: className } = Astro.props
+---
+
+<Tag class={className} data-lang="es">{es}</Tag>
+<Tag class={className} data-lang="en" hidden>{en}</Tag>

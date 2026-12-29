@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro'
 import { pressItems } from '../data/press'
 import { GPA } from '../data/profile'
+import T from '../components/T.astro'
 
 const kindColor = {
   'Prensa': 'from-blue-500 to-cyan-500',
@@ -36,18 +37,11 @@ const newsItems = pressItems
   })} />
   <main id="main-content" class="relative z-10 min-h-screen px-6 pt-16 pb-20">
     <section class="max-w-5xl mx-auto">
-      <p class="text-accent text-sm font-mono tracking-widest uppercase mb-3" data-lang="es">Prensa</p>
-      <p class="text-accent text-sm font-mono tracking-widest uppercase mb-3" data-lang="en" hidden>Newsroom</p>
+      <T as="p" class="text-accent text-sm font-mono tracking-widest uppercase mb-3" es="Prensa" en="Newsroom" />
 
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="es">Noticias, prensa y apariciones</h1>
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="en" hidden>News, Press, and Features</h1>
+      <T as="h1" class="text-4xl md:text-5xl font-bold text-primary mb-5" es="Noticias, prensa y apariciones" en="News, Press, and Features" />
 
-      <p class="text-secondary text-lg leading-relaxed max-w-3xl" data-lang="es">
-        Esta sección reúne apariciones en prensa, noticias y menciones donde participo o soy citado.
-      </p>
-      <p class="text-secondary text-lg leading-relaxed max-w-3xl" data-lang="en" hidden>
-        This section gathers press mentions, news, and pages where I am featured or referenced.
-      </p>
+      <T as="p" class="text-secondary text-lg leading-relaxed max-w-3xl" es="Esta sección reúne apariciones en prensa, noticias y menciones donde participo o soy citado." en="This section gathers press mentions, news, and pages where I am featured or referenced." />
     </section>
 
     <section class="max-w-5xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -90,8 +84,7 @@ const newsItems = pressItems
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 p-6">
                   <span class="inline-flex items-center gap-2 text-white/90 text-sm font-medium">
-                    <span data-lang="es">{isInstagram ? 'Ver en Instagram' : isPdf ? 'Ver PDF' : 'Leer artículo'}</span>
-                    <span data-lang="en" hidden>{isInstagram ? 'View on Instagram' : isPdf ? 'View PDF' : 'Read article'}</span>
+                    <T es={isInstagram ? 'Ver en Instagram' : isPdf ? 'Ver PDF' : 'Leer artículo'} en={isInstagram ? 'View on Instagram' : isPdf ? 'View PDF' : 'Read article'} />
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
@@ -110,8 +103,7 @@ const newsItems = pressItems
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 p-6">
                   <span class="inline-flex items-center gap-2 text-white/90 text-sm font-medium">
-                    <span data-lang="es">Ver en Instagram</span>
-                    <span data-lang="en" hidden>View on Instagram</span>
+                    <T es="Ver en Instagram" en="View on Instagram" />
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
@@ -130,8 +122,7 @@ const newsItems = pressItems
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 p-6">
                   <span class="inline-flex items-center gap-2 text-white/90 text-sm font-medium">
-                    <span data-lang="es">Ver PDF</span>
-                    <span data-lang="en" hidden>View PDF</span>
+                    <T es="Ver PDF" en="View PDF" />
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
@@ -155,12 +146,7 @@ const newsItems = pressItems
 
             <div class="p-5 md:p-6">
               <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-accent/15 text-primary border border-accent/10" data-lang="es">
-                  {item.kindEs}
-                </span>
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-accent/15 text-primary border border-accent/10" data-lang="en" hidden>
-                  {item.kindEn}
-                </span>
+                <T class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-accent/15 text-primary border border-accent/10" es={item.kindEs} en={item.kindEn} />
                 <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium bg-surface/50 text-secondary border border-border/30">
                   {item.source}
                 </span>
@@ -168,17 +154,14 @@ const newsItems = pressItems
                   <time class="text-xs text-muted font-mono tracking-wide" datetime={item.date}>{item.date}</time>
                 ) : (
                   <>
-                    <span class="text-xs text-muted font-mono tracking-wide" data-lang="es">Fecha no indicada</span>
-                    <span class="text-xs text-muted font-mono tracking-wide" data-lang="en" hidden>Date not specified</span>
+                    <T class="text-xs text-muted font-mono tracking-wide" es="Fecha no indicada" en="Date not specified" />
                   </>
                 )}
               </div>
 
-              <h2 class="text-xl md:text-2xl font-bold text-primary leading-snug mb-2" data-lang="es">{item.titleEs}</h2>
-              <h2 class="text-xl md:text-2xl font-bold text-primary leading-snug mb-2" data-lang="en" hidden>{item.titleEn}</h2>
+              <T as="h2" class="text-xl md:text-2xl font-bold text-primary leading-snug mb-2" es={item.titleEs} en={item.titleEn} />
 
-              <p class="text-secondary text-sm leading-relaxed mb-3" data-lang="es">{item.summaryEs}</p>
-              <p class="text-secondary text-sm leading-relaxed mb-3" data-lang="en" hidden>{item.summaryEn}</p>
+              <T as="p" class="text-secondary text-sm leading-relaxed mb-3" es={item.summaryEs} en={item.summaryEn} />
             </div>
           </article>
         )
@@ -190,8 +173,7 @@ const newsItems = pressItems
         href="/#projects"
         class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent/15 text-primary font-medium hover:bg-accent/25 transition-all border border-accent/10 no-underline group"
       >
-        <span data-lang="es">Explorar proyectos destacados</span>
-        <span data-lang="en" hidden>Explore featured projects</span>
+        <T es="Explorar proyectos destacados" en="Explore featured projects" />
         <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
@@ -202,35 +184,33 @@ const newsItems = pressItems
       <div class="relative bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 rounded-2xl overflow-hidden">
         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-accent to-accent-secondary z-10" />
         <div class="p-8 md:p-10">
-          <p class="text-accent text-sm font-mono tracking-widest uppercase mb-2" data-lang="es">Press Kit</p>
-          <p class="text-accent text-sm font-mono tracking-widest uppercase mb-2" data-lang="en" hidden>Press Kit</p>
+          <T as="p" class="text-accent text-sm font-mono tracking-widest uppercase mb-2" es="Press Kit" en="Press Kit" />
 
-          <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4" data-lang="es">Emmanuel Norambuena</h2>
-          <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4" data-lang="en" hidden>Emmanuel Norambuena</h2>
+          <T as="h2" class="text-2xl md:text-3xl font-bold text-primary mb-4" es="Emmanuel Norambuena" en="Emmanuel Norambuena" />
 
-          <p class="text-secondary leading-relaxed mb-6" data-lang="es">
-            Product Engineer chileno. Construyo productos digitales full-stack: apps web/mobile, sistemas en tiempo real e infraestructura IA. Reduje costos de IA de &gt;$200/mes a $0 implementando Cursor Rules. Ingeniería Civil Industrial mención Computación en la Pontificia Universidad Católica de Chile (GPA {GPA}). Creador de Kalmate (terminal financiera estilo Bloomberg), emmy-dom (Functional Web Components) y Loopaas (coevaluaciones, 1,500+ estudiantes, 500+ usuarios concurrentes). Pasé por NeuralWorks (fullstack intern, AWS), Acofuz (freelance, GIS para minería) e IDS UC (full ownership de plataforma universitaria).
-          </p>
-          <p class="text-secondary leading-relaxed mb-6" data-lang="en" hidden>
-            Chilean Product Engineer. I build full-stack digital products: web/mobile apps, real-time systems, and AI infrastructure. Reduced AI costs from &gt;$200/mo to $0 by implementing Cursor Rules. B.S. in Computer Engineering at Pontificia Universidad Católica de Chile (GPA {GPA}). Creator of Kalmate (Bloomberg-style financial terminal), emmy-dom (Functional Web Components), and Loopaas (peer evaluations, 1,500+ students, 500+ concurrent users). Experience at NeuralWorks (fullstack intern, AWS), Acofuz (freelance, GIS for mining), and IDS UC (full ownership of university platform).
-          </p>
+          <T
+            as="p"
+            class="text-secondary leading-relaxed mb-6"
+            es={`Product Engineer chileno. Construyo productos digitales full-stack: apps web/mobile, sistemas en tiempo real e infraestructura IA. Reduje costos de IA de >$200/mes a $0 implementando Cursor Rules. Ingeniería Civil Industrial mención Computación en la Pontificia Universidad Católica de Chile (GPA ${GPA}). Creador de Kalmate (terminal financiera estilo Bloomberg), emmy-dom (Functional Web Components) y Loopaas (coevaluaciones, 1,500+ estudiantes, 500+ usuarios concurrentes). Pasé por NeuralWorks (fullstack intern, AWS), Acofuz (freelance, GIS para minería) e IDS UC (full ownership de plataforma universitaria).`}
+            en={`Chilean Product Engineer. I build full-stack digital products: web/mobile apps, real-time systems, and AI infrastructure. Reduced AI costs from >$200/mo to $0 by implementing Cursor Rules. B.S. in Computer Engineering at Pontificia Universidad Católica de Chile (GPA ${GPA}). Creator of Kalmate (Bloomberg-style financial terminal), emmy-dom (Functional Web Components), and Loopaas (peer evaluations, 1,500+ students, 500+ concurrent users). Experience at NeuralWorks (fullstack intern, AWS), Acofuz (freelance, GIS for mining), and IDS UC (full ownership of university platform).`}
+          />
 
           <div class="flex flex-wrap gap-4 mb-6">
             <div class="bg-surface/40 border border-border/30 rounded-xl px-4 py-3 text-center min-w-[80px]">
               <div class="text-lg font-bold text-accent">3+</div>
-              <div class="text-[10px] text-muted"><span data-lang="es">años exp.</span><span data-lang="en" hidden>years exp.</span></div>
+              <div class="text-[10px] text-muted"><T es="años exp." en="years exp." /></div>
             </div>
             <div class="bg-surface/40 border border-border/30 rounded-xl px-4 py-3 text-center min-w-[80px]">
               <div class="text-lg font-bold text-accent">4+</div>
-              <div class="text-[10px] text-muted"><span data-lang="es">proyectos</span><span data-lang="en" hidden>projects</span></div>
+              <div class="text-[10px] text-muted"><T es="proyectos" en="projects" /></div>
             </div>
             <div class="bg-surface/40 border border-border/30 rounded-xl px-4 py-3 text-center min-w-[80px]">
               <div class="text-lg font-bold text-accent">15+</div>
-              <div class="text-[10px] text-muted"><span data-lang="es">tecnologías</span><span data-lang="en" hidden>technologies</span></div>
+              <div class="text-[10px] text-muted"><T es="tecnologías" en="technologies" /></div>
             </div>
             <div class="bg-surface/40 border border-border/30 rounded-xl px-4 py-3 text-center min-w-[80px]">
               <div class="text-lg font-bold text-accent">1,500+</div>
-              <div class="text-[10px] text-muted"><span data-lang="es">usuarios</span><span data-lang="en" hidden>users</span></div>
+              <div class="text-[10px] text-muted"><T es="usuarios" en="users" /></div>
             </div>
           </div>
 
@@ -243,8 +223,7 @@ const newsItems = pressItems
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span data-lang="es">Descargar foto (HQ)</span>
-              <span data-lang="en" hidden>Download photo (HQ)</span>
+              <T es="Descargar foto (HQ)" en="Download photo (HQ)" />
             </a>
             <a
               href="/press/presskit.zip"
@@ -254,8 +233,7 @@ const newsItems = pressItems
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <span data-lang="es">Descargar Press Kit (.zip)</span>
-              <span data-lang="en" hidden>Download Press Kit (.zip)</span>
+              <T es="Descargar Press Kit (.zip)" en="Download Press Kit (.zip)" />
             </a>
           </div>
         </div>

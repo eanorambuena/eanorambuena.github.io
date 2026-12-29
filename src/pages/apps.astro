@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { apps, categorias } from '../data/apps'
+import T from '../components/T.astro'
 
 const grupos = categorias
   .map((c) => ({ ...c, apps: apps.filter((a) => a.categoria === c.id) }))
@@ -13,15 +14,9 @@ const textoBuscable = (a, g) =>
 <Layout title="Apps | Emmanuel Norambuena" description="Las aplicaciones de Emmanuel Norambuena en un solo lugar: música, estudio, finanzas e inteligencia artificial. Búscalas y ábrelas desde aquí." hideMusicWidget>
   <main id="main-content" class="relative z-10 min-h-screen px-6 pt-1 pb-20">
     <section class="max-w-5xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="es">Mis aplicaciones</h1>
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-5" data-lang="en" hidden>My apps</h1>
+      <T as="h1" class="text-4xl md:text-5xl font-bold text-primary mb-5" es="Mis aplicaciones" en="My apps" />
 
-      <p class="text-secondary text-lg leading-relaxed max-w-3xl" data-lang="es">
-        Lo que he construido y se puede usar hoy. Toca una para abrirla.
-      </p>
-      <p class="text-secondary text-lg leading-relaxed max-w-3xl" data-lang="en" hidden>
-        What I have built and you can use today. Tap one to open it.
-      </p>
+      <T as="p" class="text-secondary text-lg leading-relaxed max-w-3xl" es="Lo que he construido y se puede usar hoy. Toca una para abrirla." en="What I have built and you can use today. Tap one to open it." />
     </section>
 
     <section id="boveda" class="boveda">
@@ -48,8 +43,7 @@ const textoBuscable = (a, g) =>
       {grupos.map((g) => (
         <div class="grupo">
           <h2>
-            <span data-lang="es">{g.es}</span>
-            <span data-lang="en" hidden>{g.en}</span>
+            <T es={g.es} en={g.en} />
           </h2>
           <ul>
             {g.apps.map((a) => (
@@ -66,13 +60,11 @@ const textoBuscable = (a, g) =>
                   <span class="texto">
                     <span class="nombre">{a.nombre}</span>
                     <span class="desc">
-                      <span data-lang="es">{a.es}</span>
-                      <span data-lang="en" hidden>{a.en}</span>
+                      <T es={a.es} en={a.en} />
                     </span>
                     {a.nota && (
                       <span class="nota">
-                        <span data-lang="es">{a.nota.es}</span>
-                        <span data-lang="en" hidden>{a.nota.en}</span>
+                        <T es={a.nota.es} en={a.nota.en} />
                       </span>
                     )}
                   </span>
@@ -85,12 +77,10 @@ const textoBuscable = (a, g) =>
 
       <div id="sin-apps" class="vacio" hidden>
         <p>
-          <span data-lang="es">Ninguna app coincide con tu búsqueda.</span>
-          <span data-lang="en" hidden>No app matches your search.</span>
+          <T es="Ninguna app coincide con tu búsqueda." en="No app matches your search." />
         </p>
         <button type="button" id="ver-todas">
-          <span data-lang="es">Ver todas</span>
-          <span data-lang="en" hidden>Show all</span>
+          <T es="Ver todas" en="Show all" />
         </button>
       </div>
     </section>

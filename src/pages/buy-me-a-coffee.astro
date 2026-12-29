@@ -1,19 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { donateEs, donateEn } from '../i18n/translations'
+import T from '../components/T.astro'
 ---
 
 <Layout title="Donar | Emmanuel Norambuena" description="Apoya a Emmanuel Norambuena donando en Bitcoin vía Buda. Los fondos mantienen sus proyectos open source y herramientas gratuitas para la comunidad." noindex={true}>
   <main id="main-content" class="relative z-10 min-h-screen flex items-center justify-center px-6 py-24">
     <div class="max-w-lg w-full text-center">
-      <div class="mb-2 text-accent text-sm font-mono tracking-widest uppercase" data-lang="es">{donateEs.subtitle}</div>
-      <div class="mb-2 text-accent text-sm font-mono tracking-widest uppercase" data-lang="en" hidden>{donateEn.subtitle}</div>
+      <T as="div" class="mb-2 text-accent text-sm font-mono tracking-widest uppercase" es={donateEs.subtitle} en={donateEn.subtitle} />
 
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4" data-lang="es">{donateEs.title}</h1>
-      <h1 class="text-4xl md:text-5xl font-bold text-primary mb-4" data-lang="en" hidden>{donateEn.title}</h1>
+      <T as="h1" class="text-4xl md:text-5xl font-bold text-primary mb-4" es={donateEs.title} en={donateEn.title} />
 
-      <p class="text-secondary text-lg leading-relaxed mb-8" data-lang="es">{donateEs.desc}</p>
-      <p class="text-secondary text-lg leading-relaxed mb-8" data-lang="en" hidden>{donateEn.desc}</p>
+      <T as="p" class="text-secondary text-lg leading-relaxed mb-8" es={donateEs.desc} en={donateEn.desc} />
 
       <div class="bg-surface-elevated border border-border rounded-2xl p-8 mb-6">
         <div class="w-16 h-16 rounded-full bg-[#00c853]/10 flex items-center justify-center mx-auto mb-4">
@@ -21,10 +19,8 @@ import { donateEs, donateEn } from '../i18n/translations'
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         </div>
-        <p class="text-primary font-bold text-xl mb-2" data-lang="es">{donateEs.buda}</p>
-        <p class="text-primary font-bold text-xl mb-2" data-lang="en" hidden>{donateEn.buda}</p>
-        <p class="text-muted text-sm mb-6" data-lang="es">{donateEs.budaDesc}</p>
-        <p class="text-muted text-sm mb-6" data-lang="en" hidden>{donateEn.budaDesc}</p>
+        <T as="p" class="text-primary font-bold text-xl mb-2" es={donateEs.buda} en={donateEn.buda} />
+        <T as="p" class="text-muted text-sm mb-6" es={donateEs.budaDesc} en={donateEn.budaDesc} />
         <a
           href="https://www.buda.com/link/eanorambuena"
           target="_blank"
@@ -42,8 +38,7 @@ import { donateEs, donateEn } from '../i18n/translations'
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
-        <span data-lang="es">Volver al inicio</span>
-        <span data-lang="en" hidden>Back to home</span>
+        <T es="Volver al inicio" en="Back to home" />
       </a>
     </div>
   </main>

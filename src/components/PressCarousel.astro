@@ -1,5 +1,6 @@
 ---
 import { pressItems } from '../data/press'
+import T from './T.astro'
 
 const kindGradient = {
   'Prensa': 'from-blue-500 to-cyan-500',
@@ -23,16 +24,13 @@ const kindIcon = {
 <section class="py-28 overflow-hidden">
   <div class="text-center mb-12 px-4">
     <p class="text-accent font-mono text-sm tracking-widest uppercase mb-3">
-      <span data-lang="es">Prensa</span>
-      <span data-lang="en" hidden>Press</span>
+      <T es="Prensa" en="Press" />
     </p>
     <h2 class="text-3xl md:text-4xl font-bold gradient-text">
-      <span data-lang="es">Apariciones en prensa</span>
-      <span data-lang="en" hidden>Press mentions</span>
+      <T es="Apariciones en prensa" en="Press mentions" />
     </h2>
     <p class="text-secondary max-w-lg mx-auto mt-4 text-sm">
-      <span data-lang="es">Noticias, entrevistas y menciones en medios y organizaciones.</span>
-      <span data-lang="en" hidden>News, interviews, and mentions across media and organizations.</span>
+      <T es="Noticias, entrevistas y menciones en medios y organizaciones." en="News, interviews, and mentions across media and organizations." />
     </p>
   </div>
 
@@ -65,15 +63,12 @@ const kindIcon = {
                   </svg>
                   <span class="text-xs font-medium text-secondary">{item.source}</span>
                 </div>
-                <h3 class="text-sm font-semibold text-primary leading-snug line-clamp-2" data-lang="es">{item.titleEs}</h3>
-                <h3 class="text-sm font-semibold text-primary leading-snug line-clamp-2" data-lang="en" hidden>{item.titleEn}</h3>
-                <p class="text-[11px] text-secondary leading-snug mt-1 line-clamp-2" data-lang="es">{item.summaryEs}</p>
-                <p class="text-[11px] text-secondary leading-snug mt-1 line-clamp-2" data-lang="en" hidden>{item.summaryEn}</p>
+                <T as="h3" class="text-sm font-semibold text-primary leading-snug line-clamp-2" es={item.titleEs} en={item.titleEn} />
+                <T as="p" class="text-[11px] text-secondary leading-snug mt-1 line-clamp-2" es={item.summaryEs} en={item.summaryEn} />
               </div>
               <div class="flex items-center justify-between">
                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium bg-accent/15 text-primary border border-accent/10">
-                  <span data-lang="es">{item.kindEs}</span>
-                  <span data-lang="en" hidden>{item.kindEn}</span>
+                  <T es={item.kindEs} en={item.kindEn} />
                 </span>
                 {item.date ? (
                   <time class="text-[10px] text-muted font-mono">{item.date}</time>
@@ -91,8 +86,7 @@ const kindIcon = {
       href="/news"
       class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent/15 text-primary font-medium hover:bg-accent/25 transition-all border border-accent/10 no-underline group"
     >
-      <span data-lang="es">Ver todas las apariciones</span>
-      <span data-lang="en" hidden>View all mentions</span>
+      <T es="Ver todas las apariciones" en="View all mentions" />
       <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
       </svg>

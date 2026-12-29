@@ -4,6 +4,7 @@ import MusicWidget from '../components/MusicWidget.jsx'
 import { es, en } from '../i18n/translations'
 import 'flag-icons/css/flag-icons.min.css'
 import ClientRouter from 'astro/components/ClientRouter.astro'
+import T from '../components/T.astro'
 interface Props {
   title?: string
   description?: string
@@ -486,8 +487,7 @@ for (const part of pathParts) {
         </div>
         <div class="border-t border-surface/50 pt-6 text-center">
           <p class="text-xs text-muted">
-            <span data-lang="es">{es.footer.built}</span>
-            <span data-lang="en" hidden>{en.footer.built}</span>
+            <T es={es.footer.built} en={en.footer.built} />
           </p>
         </div>
       </div>

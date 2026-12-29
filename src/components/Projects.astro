@@ -4,6 +4,7 @@ import AnimatedSection from './AnimatedSection.jsx'
 import Card from './Card.astro'
 import Badge from './Badge.astro'
 import { centrarUltimaImpar } from '../utils/grid'
+import T from './T.astro'
 
 const projects = [
   {
@@ -106,16 +107,13 @@ const descES = {
   <div class="max-w-5xl mx-auto">
     <AnimatedSection client:load className="text-center mb-20">
       <p class="text-accent font-mono text-sm tracking-widest uppercase mb-4">
-        <span data-lang="es">{es.projects.subtitle}</span>
-        <span data-lang="en" hidden>{en.projects.subtitle}</span>
+        <T es={es.projects.subtitle} en={en.projects.subtitle} />
       </p>
       <h2 class="text-4xl md:text-5xl font-bold gradient-text">
-        <span data-lang="es">{es.projects.title}</span>
-        <span data-lang="en" hidden>{en.projects.title}</span>
+        <T es={es.projects.title} en={en.projects.title} />
       </h2>
       <p class="text-secondary mt-4 max-w-md mx-auto">
-        <span data-lang="es">{es.projects.desc}</span>
-        <span data-lang="en" hidden>{en.projects.desc}</span>
+        <T es={es.projects.desc} en={en.projects.desc} />
       </p>
     </AnimatedSection>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 auto-rows-fr">
@@ -137,12 +135,10 @@ const descES = {
               )}
             <div class="p-6 flex-1 flex flex-col">
               <h3 class="text-2xl font-bold text-primary mb-2 relative" transition:name={`${p.slug}-title`}>
-                <span data-lang="es">{p.titleEs}</span>
-                <span data-lang="en" hidden>{p.titleEn}</span>
+                <T es={p.titleEs} en={p.titleEn} />
               </h3>
               <p class="text-secondary text-lg mb-4 leading-relaxed relative">
-                <span data-lang="es">{descES[p.descKey]}</span>
-                <span data-lang="en" hidden>{descEN[p.descKey]}</span>
+                <T es={descES[p.descKey]} en={descEN[p.descKey]} />
               </p>
               <div class="flex flex-wrap gap-2 flex-1 items-end">
                 {p.tags.map((tag) => (

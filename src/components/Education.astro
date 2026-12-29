@@ -1,18 +1,17 @@
 ---
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
+import T from './T.astro'
 ---
 
 <section id="education" aria-label={es.education.subtitle} class="relative py-16 md:py-20 px-6 overflow-hidden">
   <div class="max-w-5xl mx-auto">
     <AnimatedSection client:load className="space-y-4 mb-10 text-center">
       <p class="text-accent text-sm font-semibold tracking-widest uppercase">
-        <span data-lang="es">{es.education.subtitle}</span>
-        <span data-lang="en" hidden>{en.education.subtitle}</span>
+        <T es={es.education.subtitle} en={en.education.subtitle} />
       </p>
       <h2 class="text-3xl md:text-4xl font-bold text-primary">
-        <span data-lang="es">{es.education.title}</span>
-        <span data-lang="en" hidden>{en.education.title}</span>
+        <T es={es.education.title} en={en.education.title} />
       </h2>
     </AnimatedSection>
 
@@ -28,17 +27,14 @@ import AnimatedSection from './AnimatedSection.jsx'
             <div class="flex-1 min-w-0">
               <div class="flex flex-col md:flex-row md:items-center gap-1 md:gap-3 mb-1">
                 <span class="font-bold text-primary text-lg block">
-                  <span data-lang="es">{item.school}</span>
-                  <span data-lang="en" hidden>{en.education.items[i].school}</span>
+                  <T es={item.school} en={en.education.items[i].school} />
                 </span>
                 <span class="text-xs text-muted font-mono whitespace-nowrap">
-                  <span data-lang="es">{item.period}</span>
-                  <span data-lang="en" hidden>{en.education.items[i].period}</span>
+                  <T es={item.period} en={en.education.items[i].period} />
                 </span>
               </div>
               <span class="text-sm text-secondary block mb-1">
-                <span data-lang="es">{item.degree}</span>
-                <span data-lang="en" hidden>{en.education.items[i].degree}</span>
+                <T es={item.degree} en={en.education.items[i].degree} />
               </span>
               {item.gpa && (
                 <span class="text-xs text-muted block">
@@ -47,8 +43,7 @@ import AnimatedSection from './AnimatedSection.jsx'
               )}
               {item.note && (
                 <span class="text-xs text-accent block mt-1 italic">
-                  <span data-lang="es">{item.note}</span>
-                  <span data-lang="en" hidden>{en.education.items[i].note}</span>
+                  <T es={item.note} en={en.education.items[i].note} />
                 </span>
               )}
             </div>

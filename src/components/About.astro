@@ -2,6 +2,7 @@
 import { es, en } from '../i18n/translations'
 import AnimatedSection from './AnimatedSection.jsx'
 import CVDialog from './CVDialog.jsx'
+import T from './T.astro'
 ---
 
 <section id="about" class="py-28 px-4 relative bg-surface-white/[.02] overflow-hidden">
@@ -22,12 +23,10 @@ import CVDialog from './CVDialog.jsx'
   <div class="max-w-3xl mx-auto relative z-10">
     <AnimatedSection client:load className="text-center mb-12">
       <p class="text-accent font-mono text-sm tracking-widest uppercase mb-4">
-        <span data-lang="es">{es.about.subtitle}</span>
-        <span data-lang="en" hidden>{en.about.subtitle}</span>
+        <T es={es.about.subtitle} en={en.about.subtitle} />
       </p>
       <h2 class="text-4xl md:text-5xl font-bold gradient-text">
-        <span data-lang="es">{es.about.title}</span>
-        <span data-lang="en" hidden>{en.about.title}</span>
+        <T es={es.about.title} en={en.about.title} />
       </h2>
     </AnimatedSection>
     <AnimatedSection client:load delay={0.1}>
@@ -48,8 +47,7 @@ import CVDialog from './CVDialog.jsx'
             <svg class="w-4 h-4 transition-transform group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            <span data-lang="es">{es.about.downloadCV}</span>
-            <span data-lang="en" hidden>{en.about.downloadCV}</span>
+            <T es={es.about.downloadCV} en={en.about.downloadCV} />
           </a>
           <CVDialog client:load labelEs="¿Qué buscas?" labelEn="What are you looking for?" />
         </div>
