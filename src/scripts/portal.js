@@ -51,6 +51,16 @@ for (const cta of document.querySelectorAll('.cta')) {
   })
 }
 
+// A file for each computer: the page brings the Windows one and here it becomes the visitor's.
+const system = /Mac/.test(navigator.userAgent) ? 'mac' : /Linux/.test(navigator.userAgent) ? 'linux' : 'windows'
+for (const cta of document.querySelectorAll('[data-by-system]')) {
+  const own = JSON.parse(cta.dataset.bySystem)[system]
+  if (!own || root.dataset.device !== 'computer') continue
+  cta.href = own.href
+  cta.querySelector('.file-info').dataset.file = own.href
+  for (const language of ['es', 'en']) cta.querySelector(`.cta-label [data-lang='${language}']`).textContent = own[language]
+}
+
 async function readVersion({ version, versionPattern }) {
   const response = await fetch(version, { cache: 'no-cache' })
   if (!response.ok) return ''

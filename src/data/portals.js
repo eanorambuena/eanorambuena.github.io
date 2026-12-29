@@ -4,6 +4,7 @@
 // `ctas`: the big buttons, main one first. `devices` says where each one is the best choice (android, iphone, computer, tv).
 //   kind 'pwa'  installs the web app from `manifest`; where the browser can't do it in one tap it shows the steps.
 //   kind 'file' downloads `href`; version and size are read from the published files, never written here.
+//               `bySystem` swaps the file and label on a Mac or Linux computer.
 // `guides`: how to install, by device. The one for the visitor's device goes first and open.
 
 const BROWSER_GUIDES = (name, url) => [
@@ -227,5 +228,83 @@ export const portals = [
     guides: [APK_GUIDE('Kunde')],
     note: { es: 'Las versiones nuevas llegan solas a la app.', en: 'New versions reach the app on their own.' },
     links: [{ href: '/kilo-drenado/privacidad.html', es: 'Qué guarda Kunde de ti', en: 'What Kunde keeps about you' }],
+  },
+  {
+    slug: 'buscacursos-uc',
+    name: 'Buscacursos UC',
+    icon: '/apps/iconos/buscacursos-uc.svg',
+    shareImage: '/buscacursos-dl/tutorial/paso-0.png',
+    themeColor: '#f7f7f5',
+    title: { es: 'Pregúntale a Claude por los ramos de la UC', en: 'Ask Claude about UC courses' },
+    lead: {
+      es: 'Horarios, profesores, vacantes, requisitos y programas, en una conversación.',
+      en: 'Schedules, professors, seats, requirements and syllabi, in a conversation.',
+    },
+    notice: {
+      devices: ['android', 'iphone', 'tv'],
+      es: 'Se instala en un computador, dentro de Claude Desktop.',
+      en: 'It installs on a computer, inside Claude Desktop.',
+    },
+    ctas: [
+      {
+        kind: 'file',
+        devices: ['computer'],
+        guide: 'computer',
+        label: { es: 'Descargar para Windows', en: 'Download for Windows' },
+        detail: { es: 'Gratis', en: 'Free' },
+        href: '/buscacursos-dl/buscacursos-uc-windows.mcpb',
+        version: '/buscacursos-dl/',
+        versionPattern: '<option value="([^"]+)" selected>',
+        bySystem: {
+          mac: { es: 'Descargar para Mac', en: 'Download for Mac', href: '/buscacursos-dl/buscacursos-uc-macos.mcpb' },
+          linux: { es: 'Descargar para Linux', en: 'Download for Linux', href: '/buscacursos-dl/buscacursos-uc-linux.mcpb' },
+        },
+      },
+    ],
+    open: {
+      href: '/buscacursos-dl/',
+      es: 'Otros sistemas, tutorial y versiones anteriores',
+      en: 'Other systems, tutorial and earlier versions (in Spanish)',
+    },
+    features: {
+      title: { es: 'Todo el catálogo, al instante', en: 'The whole catalog, instantly' },
+      items: [
+        {
+          title: { es: 'Arma tu horario', en: 'Build your timetable' },
+          text: { es: 'Pide las secciones que no chocan con lo que ya tienes.', en: 'Ask for the sections that fit with what you already have.' },
+        },
+        {
+          title: { es: 'Entiende los requisitos', en: 'Understand requirements' },
+          text: { es: 'Qué necesitas para un ramo y qué ramos abre.', en: 'What a course needs and which courses it opens.' },
+        },
+        {
+          title: { es: 'Lee los programas', en: 'Read the syllabi' },
+          text: { es: 'Busca por tema entre más de 43 mil ramos.', en: 'Search by topic among more than 43 thousand courses.' },
+        },
+      ],
+    },
+    guides: [
+      {
+        id: 'computer',
+        devices: ['computer'],
+        title: { es: 'En Claude Desktop', en: 'In Claude Desktop' },
+        steps: [
+          { es: 'Descarga el archivo.', en: 'Download the file.' },
+          {
+            es: 'En Claude Desktop abre Configuración, Extensiones y arrastra el archivo a esa ventana.',
+            en: 'In Claude Desktop open Settings, Extensions and drag the file into that window.',
+          },
+          {
+            es: 'Haz clic en «Instalar». Si pide «Cookies de Buscacursos», déjalo vacío.',
+            en: 'Click “Install”. If it asks for “Cookies de Buscacursos”, leave it empty.',
+          },
+          { es: 'Abre un chat nuevo y pregunta.', en: 'Open a new chat and ask.' },
+        ],
+      },
+    ],
+    note: {
+      es: 'Proyecto independiente, no afiliado a la Pontificia Universidad Católica de Chile. Se actualiza solo.',
+      en: 'Independent project, not affiliated with Pontificia Universidad Católica de Chile. It updates on its own.',
+    },
   },
 ]

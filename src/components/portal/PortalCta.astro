@@ -14,6 +14,7 @@ const isFile = cta.kind === 'file'
   data-devices={cta.devices.join(' ')}
   data-guide={cta.guide}
   data-manifest={cta.manifest}
+  data-by-system={cta.bySystem && JSON.stringify(cta.bySystem)}
 >
   {cta.icon && <img src={cta.icon} alt="" width="48" height="48" />}
   <span class="cta-text">

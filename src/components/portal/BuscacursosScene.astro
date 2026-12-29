@@ -1,0 +1,18 @@
+---
+// A question to Claude over a weekly timetable, as in the extension's logo. The blocks are only decoration.
+import T from '../T.astro'
+
+const DAYS = ['L', 'M', 'W', 'J', 'V']
+const ROWS = 5
+const busy = new Set(['0-1', '2-1', '1-2', '3-2', '4-0', '1-4', '3-4'])
+const found = new Set(['0-3', '2-3'])
+const slots = Array.from({ length: ROWS * DAYS.length }, (_, i) => `${i % DAYS.length}-${Math.floor(i / DAYS.length)}`)
+---
+
+<div class="buscacursos-scene">
+  <p class="question"><T es="¿Qué secciones de cálculo no chocan con mi horario?" en="Which calculus sections fit my timetable?" /></p>
+  <div class="timetable" aria-hidden="true">
+    {DAYS.map((day) => <b>{day}</b>)}
+    {slots.map((slot) => <i class:list={{ busy: busy.has(slot), found: found.has(slot) }} />)}
+  </div>
+</div>
