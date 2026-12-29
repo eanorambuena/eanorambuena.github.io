@@ -14,13 +14,15 @@ const repos = [
     iframe: 'https://emmyjs.pages.dev',
   },
   {
-    name: 'Sígueme',
-    descEs: 'App de rastreo GPS en tiempo real con React Native, Expo, Supabase y MapLibre. Compartí tu ubicación con quien quieras.',
-    descEn: 'Real-time GPS tracking app with React Native, Expo, Supabase and MapLibre. Share your location with anyone.',
-    lang: 'TypeScript',
-    url: 'https://github.com/eanorambuena/sigueme',
-    color: 'from-green-500 to-emerald-500',
-    iframe: 'https://norambuena.org/sigueme/',
+    // Su repositorio es privado: la ficha lleva a la app y no a GitHub.
+    name: 'Safe & Found',
+    descEs: 'App Android para que una familia vea dónde está cada uno y pida ayuda con un toque. Ubicación cifrada de extremo a extremo, con Expo, Kotlin, MapLibre y Cloudflare Workers.',
+    descEn: 'Android app for a family to see where everyone is and ask for help with one tap. End-to-end encrypted location, built with Expo, Kotlin, MapLibre and Cloudflare Workers.',
+    lang: 'TypeScript, Kotlin',
+    url: 'https://norambuena.org/safeAndFound/',
+    color: 'from-red-500 to-orange-500',
+    iframe: 'https://norambuena.org/safeAndFound/',
+    icono: '/apps/iconos/safe-and-found.png',
   },
 ]
 ---
@@ -57,9 +59,13 @@ const repos = [
             )}
             <div class="p-6 flex-1 flex flex-col">
               <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center group-hover:bg-accent/30 transition-colors">
-                  <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </div>
+                {repo.icono ? (
+                  <img src={repo.icono} alt="" width="40" height="40" class="w-10 h-10 rounded-xl" loading="lazy" />
+                ) : (
+                  <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center group-hover:bg-accent/30 transition-colors">
+                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                  </div>
+                )}
                 <h3 class="text-lg font-bold text-primary group-hover:text-accent transition-colors">{repo.name}</h3>
               </div>
               <p class="text-secondary text-sm leading-relaxed mb-5 flex-1">
@@ -73,8 +79,8 @@ const repos = [
                 </span>
               </div>
               <div class="mt-4 text-sm text-accent opacity-0 group-hover:opacity-100 transition-opacity font-medium">
-                <span data-lang="es">{es.opensourceGH}</span>
-                <span data-lang="en" hidden>{en.opensourceGH}</span>
+                <span data-lang="es">{repo.icono ? es.opensourceApp : es.opensourceGH}</span>
+                <span data-lang="en" hidden>{repo.icono ? en.opensourceApp : en.opensourceGH}</span>
               </div>
             </div>
           </Card>

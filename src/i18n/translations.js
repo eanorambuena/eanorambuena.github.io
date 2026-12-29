@@ -110,6 +110,7 @@ const es = {
     title: 'Empresas que confían en mi trabajo',
   },
   opensourceGH: 'Ver en GitHub →',
+  opensourceApp: 'Ver la app →',
   testimonios: {
     subtitle: 'Testimonios',
     title: 'Lo que dicen de mí',
@@ -248,6 +249,7 @@ const en = {
     title: 'Companies That Trust Me',
   },
   opensourceGH: 'View on GitHub →',
+  opensourceApp: 'View the app →',
   testimonios: {
     subtitle: 'Testimonials',
     title: 'What People Say',
