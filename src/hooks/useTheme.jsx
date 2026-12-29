@@ -1,35 +1,25 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useEffect, useState } from 'react'
 
-const THEMES = ['dark', 'light'] 
 const STORAGE_KEY = 'portfolio-theme'
-const THEME_COLORS = { dark: '#0a0a0a', light: '#fafafa' }
+const BROWSER_COLOR = { dark: '#0a0a0a', light: '#fafafa' }
 
-function getInitialTheme() {
+function initialTheme() {
   if (typeof window === 'undefined') return 'dark'
   const saved = localStorage.getItem(STORAGE_KEY)
-  if (saved && THEMES.includes(saved)) return saved
+  if (saved in BROWSER_COLOR) return saved
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme] || THEME_COLORS.dark)
-}
-
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme)
+  const [theme, setTheme] = useState(initialTheme)
 
   useEffect(() => {
-    applyTheme(theme)
+    document.documentElement.setAttribute('data-theme', theme)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BROWSER_COLOR[theme])
     localStorage.setItem(STORAGE_KEY, theme)
   }, [theme])
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const idx = THEMES.indexOf(prev)
-      return THEMES[(idx + 1) % THEMES.length]
-    })
-  }, [])
+  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark')
 
-  return { theme, setTheme, toggleTheme, themes: THEMES }
+  return { theme, toggleTheme }
 }
