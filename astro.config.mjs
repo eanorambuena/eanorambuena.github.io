@@ -9,11 +9,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
-    optimizeDeps: {
-      include: ['detect-gpu'],
-    },
     ssr: {
-      noExternal: ['three', '@react-three/fiber', '@react-three/drei', 'detect-gpu'],
+      noExternal: ['three', '@react-three/fiber', '@react-three/drei'],
     },
   },
 });
