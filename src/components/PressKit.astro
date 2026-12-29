@@ -1,0 +1,59 @@
+---
+// Short biography, figures and downloads for the press.
+import { GPA } from '../data/profile'
+import Icon from './Icon.jsx'
+import T from './T.astro'
+
+const STATS = [
+  { value: '3+', label: { es: 'años exp.', en: 'years exp.' } },
+  { value: '4+', label: { es: 'proyectos', en: 'projects' } },
+  { value: '15+', label: { es: 'tecnologías', en: 'technologies' } },
+  { value: '1,500+', label: { es: 'usuarios', en: 'users' } },
+]
+---
+
+<section id="press-kit" class="max-w-5xl mx-auto mt-16 mb-10">
+  <div class="relative bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 rounded-2xl overflow-hidden">
+    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-accent to-accent-secondary z-10" />
+    <div class="p-8 md:p-10">
+      <T as="p" class="text-accent text-sm font-mono tracking-widest uppercase mb-2" es="Press Kit" en="Press Kit" />
+
+      <T as="h2" class="text-2xl md:text-3xl font-bold text-primary mb-4" es="Emmanuel Norambuena" en="Emmanuel Norambuena" />
+
+      <T
+        as="p"
+        class="text-secondary leading-relaxed mb-6"
+        es={`Product Engineer chileno. Construyo productos digitales full-stack: apps web/mobile, sistemas en tiempo real e infraestructura IA. Reduje costos de IA de >$200/mes a $0 implementando Cursor Rules. Ingeniería Civil Industrial mención Computación en la Pontificia Universidad Católica de Chile (GPA ${GPA}). Creador de Kalmate (terminal financiera estilo Bloomberg), emmy-dom (Functional Web Components) y Loopaas (coevaluaciones, 1,500+ estudiantes, 500+ usuarios concurrentes). Pasé por NeuralWorks (fullstack intern, AWS), Acofuz (freelance, GIS para minería) e IDS UC (full ownership de plataforma universitaria).`}
+        en={`Chilean Product Engineer. I build full-stack digital products: web/mobile apps, real-time systems, and AI infrastructure. Reduced AI costs from >$200/mo to $0 by implementing Cursor Rules. B.S. in Computer Engineering at Pontificia Universidad Católica de Chile (GPA ${GPA}). Creator of Kalmate (Bloomberg-style financial terminal), emmy-dom (Functional Web Components), and Loopaas (peer evaluations, 1,500+ students, 500+ concurrent users). Experience at NeuralWorks (fullstack intern, AWS), Acofuz (freelance, GIS for mining), and IDS UC (full ownership of university platform).`}
+      />
+
+      <div class="flex flex-wrap gap-4 mb-6">
+        {STATS.map(({ value, label }) => (
+          <div class="bg-surface/40 border border-border/30 rounded-xl px-4 py-3 text-center min-w-[80px]">
+            <div class="text-lg font-bold text-accent">{value}</div>
+            <div class="text-[10px] text-muted"><T {...label} /></div>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/press/headshot.jpg"
+          download
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-all border-0 no-underline"
+        >
+          <Icon name="download" />
+          <T es="Descargar foto (HQ)" en="Download photo (HQ)" />
+        </a>
+        <a
+          href="/press/presskit.zip"
+          download
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-accent/30 text-primary text-sm font-medium hover:bg-accent/10 transition-all no-underline"
+        >
+          <Icon name="download" />
+          <T es="Descargar Press Kit (.zip)" en="Download Press Kit (.zip)" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
