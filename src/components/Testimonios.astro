@@ -11,7 +11,7 @@ import Icon from './Icon.jsx'
 
     <div class="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
       {es.testimonios.items.map((item, i) => (
-        <blockquote class="bg-surface-elevated/40 backdrop-blur-sm border border-border rounded-2xl p-4 flex flex-col gap-2">
+        <blockquote class="bg-surface-elevated/40 backdrop-blur-sm border border-border rounded-2xl p-4 flex flex-col gap-2 md:last:odd:col-span-2">
           <footer>
             <span class="text-sm font-bold text-primary block">
               <T es={item.name} en={en.testimonios.items[i].name} />
@@ -26,6 +26,11 @@ import Icon from './Icon.jsx'
               <T es={`"${item.text}"`} en={`"${en.testimonios.items[i].text}"`} />
             </p>
           </div>
+          {item.context && (
+            <p class="text-xs text-secondary">
+              <T es={item.context} en={en.testimonios.items[i].context} />
+            </p>
+          )}
         </blockquote>
       ))}
     </div>

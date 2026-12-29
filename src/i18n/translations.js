@@ -145,6 +145,12 @@ export const es = {
         role: 'Game Developer & Computer Science Student, PUC',
         text: 'Tuve el privilegio de trabajar con Emmanuel en múltiples contextos exigentes. Destaca su capacidad de traducir requisitos complejos en soluciones sólidas. Su compromiso con la ejecución, liderazgo natural y habilidad para gestionar equipos demuestran que es un profesional extremadamente confiable y proactivo.',
       },
+      {
+        name: 'Analista curricular',
+        role: 'Pontificia Universidad Católica de Chile',
+        text: 'Muchas gracias Emmanuel, funciona super bien',
+        context: 'Sobre el historial que agregué a GEODA.',
+      },
     ],
   },
 }
@@ -293,6 +299,12 @@ export const en = {
         name: 'Alejandro Held',
         role: 'Game Developer & Computer Science Student, PUC',
         text: 'I had the privilege of working with Emmanuel in multiple demanding contexts. His ability to translate complex requirements into solid, well-structured solutions stands out. His commitment to execution, natural leadership, and ability to manage teams prove he is an extremely reliable and proactive professional.',
+      },
+      {
+        name: 'Curriculum analyst',
+        role: 'Pontificia Universidad Católica de Chile',
+        text: 'Thank you so much Emmanuel, it works super well',
+        context: 'About the history I added to GEODA.',
       },
     ],
   },
