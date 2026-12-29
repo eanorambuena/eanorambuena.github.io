@@ -1,10 +1,10 @@
 # Emmanuel Norambuena — Portfolio
 
-Personal portfolio website built with **Astro 5**, **React 19**, **Three.js**, and **Tailwind CSS v4**. Deployed to GitHub Pages.
+Personal portfolio website built with **Astro 6**, **React 19**, **Three.js**, and **Tailwind CSS v4**. Deployed to GitHub Pages.
 
 ## Stack
 
-- **Framework**: Astro 5 (islands architecture)
+- **Framework**: Astro 6 (islands architecture)
 - **UI**: React 19 + TypeScript
 - **3D Graphics**: Three.js via @react-three/fiber, @react-three/drei, @react-three/postprocessing
 - **Styling**: Tailwind CSS v4 (JIT)
@@ -37,20 +37,18 @@ pnpm deploy
 
 ```
 src/
-├── components/          # UI components (Astro + React)
-│   ├── Hero.astro       # Hero section (static)
-│   ├── Hero3D.jsx       # Three.js 3D scene (React island)
-│   ├── Navbar.jsx       # Navigation with scroll spy, i18n toggle
-│   ├── Skills3D.jsx     # Interactive skill cards (React island)
-│   └── ...              # About, Projects, Experience, Contact, etc.
-├── layouts/
-│   └── Layout.astro     # Root layout, SEO, fonts, global scripts
-├── pages/
-│   └── index.astro      # Main page composition
-└── i18n/
-    ├── translations.js  # ES/EN translation objects
-    └── useLang.jsx      # React hook for language state
+├── pages/        # One file per page: home, /news, /apps, /radio, /projects/[slug]…
+├── layouts/      # Layout.astro: head, navbar, footer and the look of the whole site
+├── components/   # Pieces of the pages: .astro (static) and .jsx (React islands)
+│   └── project/  # Pieces of the page of a project
+├── data/         # What the site shows: projects, press, talks, radio, skills, logos, contact
+├── i18n/         # Texts in Spanish and English, and the chosen language
+├── hooks/        # React logic shared between components
+├── scripts/      # Browser scripts of the static pieces
+└── utils/        # Small helpers
 ```
+
+To add a project, a press article, a talk or a song, edit its file in `src/data/`. Texts in both languages are written as `{ es, en }` and shown with `<T es="…" en="…" />`.
 
 ## Features
 
