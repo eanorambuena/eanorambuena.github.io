@@ -84,7 +84,7 @@ function SkillBox({ group, index }) {
 
 export default function Skills3D() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 max-w-5xl mx-auto">
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-5xl mx-auto">
       {skillGroups.map((group, i) => <SkillBox key={group.title} group={group} index={i} />)}
     </div>
   )
