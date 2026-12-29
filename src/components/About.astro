@@ -7,39 +7,35 @@ import T from './T.astro'
 import Icon from './Icon.jsx'
 ---
 
-<section id="about" class="py-28 px-4 relative bg-surface-white/[.02] overflow-hidden">
-  <div class="absolute inset-0 z-0">
-    <img src="/about-bg-2.jpeg" alt="" class="w-full h-full object-cover opacity-40" aria-hidden="true" loading="lazy" />
-    <div class="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/60 to-surface/80" />
-  </div>
-  <div class="absolute left-2 md:left-[12%] top-[14%] z-10 hidden md:block">
-    <div class="relative flex items-start">
-      <svg width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="-rotate-12">
-        <path d="M3 7v6h6" stroke="var(--accent)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" stroke="var(--accent)" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<section id="about" class="pb-14 md:pb-20 md:pt-10 relative">
+  <div class="relative max-w-5xl mx-auto h-[262px] md:h-[420px] md:rounded-t-2xl overflow-hidden">
+    <T as="span" class="sr-only" es="Foto: Emmanuel de pie frente a una pizarra, hablando con un grupo de estudiantes" en="Photo: Emmanuel standing by a whiteboard, talking to a group of students" />
+    <img src="/about-bg.jpeg" alt="" width="1280" height="675" class="w-full h-full object-cover object-[50%_45%]" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent to-60%" />
+    <div class="absolute inset-0 text-[#d8b4fe]" aria-hidden="true">
+      <svg class="absolute left-[calc(50%+2px)] top-11 w-[62px] md:top-[4.5rem] md:w-[100px]" viewBox="0 0 62 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M56 6C38 4 18 12 9 34M4 22l5 13 12-6" />
       </svg>
-      <span class="absolute top-1 left-[60px] text-accent text-lg font-['caveat',cursive] font-medium" style="font-family: 'Caveat', cursive;">me</span>
+      <T
+        class="absolute left-[calc(50%+62px)] top-7 md:left-[calc(50%+100px)] md:top-14 px-3 pt-0.5 pb-1 rounded-[10px] bg-[#0a0a0a]/70 font-hand text-[26px] md:text-4xl leading-none font-medium"
+        es="yo"
+        en="me"
+      />
     </div>
   </div>
-  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent z-10" />
-  <div class="max-w-3xl mx-auto relative z-10">
-    <AnimatedSection client:load className="text-center mb-12">
-      <SectionHeading es={es.about} en={en.about} />
-    </AnimatedSection>
+  <div class="max-w-3xl mx-auto relative px-4 -mt-6 md:-mt-16">
+    <SectionHeading es={es.about} en={en.about} class="mb-7" />
     <AnimatedSection client:load delay={0.1}>
-      <div class="bg-surface-elevated/60 backdrop-blur-sm border border-surface/10 rounded-2xl p-8 md:p-10 space-y-5 text-secondary text-xl leading-relaxed max-w-2xl mx-auto about-text">
-        <p data-lang="es" set:html={es.about.p1} />
-        <p data-lang="en" hidden set:html={en.about.p1} />
-        <p data-lang="es" set:html={es.about.p2} />
-        <p data-lang="en" hidden set:html={en.about.p2} />
-        <p data-lang="es" set:html={es.about.p3} />
-        <p data-lang="en" hidden set:html={en.about.p3} />
-        <div class="pt-2 flex gap-3">
+      <div class="bg-card border border-border rounded-2xl p-7 md:p-10 space-y-5 text-secondary text-lg leading-relaxed max-w-2xl mx-auto con-destacados">
+        <T as="p" html es={es.about.p1} en={en.about.p1} />
+        <T as="p" html es={es.about.p2} en={en.about.p2} />
+        <T as="p" html es={es.about.p3} en={en.about.p3} />
+        <div class="pt-2 flex flex-wrap gap-3">
           <a
             href="/cv.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-all border-0 group no-underline"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-strong text-white text-sm font-medium hover:brightness-110 transition-all border-0 group no-underline"
           >
             <Icon name="download" className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
             <T es={es.about.downloadCV} en={en.about.downloadCV} />

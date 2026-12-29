@@ -50,7 +50,7 @@ const SERVICES = [
 ]
 
 const LABEL = 'text-xs text-muted font-semibold uppercase tracking-wider block mb-1.5'
-const FIELD = 'w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border/40 text-primary text-sm focus:outline-none focus:border-accent/50 transition-colors'
+const FIELD = 'w-full px-3.5 py-2.5 rounded-xl bg-surface border border-border text-primary text-sm focus:outline-none focus:border-accent/50 transition-colors'
 
 function downloadCV() {
   const link = document.createElement('a')
@@ -104,10 +104,10 @@ function LeadForm({ texts, lead, onChange, onSubmit, onSkip }) {
         </select>
       </div>
       <div className="flex gap-3 pt-2">
-        <button type="submit" className="flex-1 px-4 py-2.5 rounded-xl bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-all cursor-pointer border-0">
+        <button type="submit" className="flex-1 px-4 py-2.5 rounded-xl bg-accent-strong text-white text-sm font-medium hover:brightness-110 transition-all cursor-pointer border-0">
           {texts.download}
         </button>
-        <button type="button" onClick={onSkip} className="px-4 py-2.5 rounded-xl text-muted hover:text-primary text-sm transition-colors bg-transparent border border-border/30 hover:border-border/60 cursor-pointer">
+        <button type="button" onClick={onSkip} className="px-4 py-2.5 rounded-xl text-muted hover:text-primary text-sm transition-colors bg-transparent border border-border hover:border-accent/40 cursor-pointer">
           {texts.skip}
         </button>
       </div>
@@ -157,7 +157,7 @@ export default function CVDialog({ label }) {
             role="dialog"
             aria-modal="true"
             aria-label={texts.dialog}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md bg-surface-elevated border border-border/30 rounded-2xl shadow-2xl shadow-black/40 p-8"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md bg-surface-elevated border border-border rounded-2xl shadow-2xl shadow-black/40 p-8"
           >
             {submitted ? <Thanks texts={texts} /> : (
               <>
