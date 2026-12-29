@@ -7,7 +7,7 @@
 [data-app='waving'] {
   --title-font: 'Fredoka', system-ui, sans-serif;
   --title-weight: 600;
-  --title-size: clamp(2.5rem, 1.6rem + 4.4vw, 4.75rem);
+  --title-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem);
   --title-leading: 1;
   --text-font: 'Inter', system-ui, sans-serif;
   --radius: 1.375rem;
@@ -53,7 +53,7 @@
 @keyframes whale-float { 50% { translate: 0 -14px; } }
 @keyframes staff-drift { to { transform: translateX(-320px); } }
 @media (min-width: 56rem) {
-  .waving-scene { width: 100%; }
+  .waving-scene { width: min(100%, calc(100dvh - 10rem)); }
   /* The staff fades out before it reaches the text. */
-  [data-app='waving'] .scene { margin-right: calc(-1 * max(1.25rem, (100vw - 70rem) / 2)); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .waving-scene .sea { mask: url(#staff-fade); }
 }

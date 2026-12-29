@@ -69,10 +69,10 @@ function showFileInfo() {
     const { current, bytes } = place.dataset
     const megabytes = bytes / 1e6
     const parts = [
-      current && `${root.lang === 'en' ? 'version' : 'versión'} ${current}`,
+      current && `${root.lang === 'en' ? 'Version' : 'Versión'} ${current}`,
       megabytes > 0 && `${number.format(megabytes < 10 ? megabytes : Math.round(megabytes))} MB`,
     ].filter(Boolean)
-    place.textContent = parts.map((part) => `, ${part}`).join('')
+    place.textContent = parts.join(', ')
   }
 }
 

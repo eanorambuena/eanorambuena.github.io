@@ -19,7 +19,8 @@ const isFile = cta.kind === 'file'
   <span class="cta-text">
     <span class="cta-label"><T {...cta.label} /></span>
     <small>
-      <T {...cta.detail} />{isFile && <span class="file-info" data-file={cta.href} data-version={cta.version} data-version-pattern={cta.versionPattern} />}
+      <T {...cta.detail} />
+      {isFile && <span class="file-info" data-file={cta.href} data-version={cta.version} data-version-pattern={cta.versionPattern} />}
     </small>
   </span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
