@@ -94,6 +94,7 @@ const projects: Record<string, any> = {
     titleEn: 'Smartlokus: GIS App for Mining',
     tags: ['React', 'TypeScript', 'GIS', 'Vite'],
     image: '/projects/smartlokus.png',
+    imageAspect: '1599/728',
     color: 'from-orange-500 to-red-500',
     metrics: [
       { value: '100%', labelEs: 'Frontend desde cero', labelEn: 'Scaffolded from scratch' },
@@ -282,7 +283,7 @@ if (!project) {
               <div class="absolute inset-0 bg-gradient-to-t from-surface-elevated via-surface-elevated/10 to-transparent pointer-events-none" />
             </div>
           ) : project.image && (
-            <div class="relative w-full" style="aspect-ratio: 16/9;" transition:name={`${slug}-media`}>
+            <div class="relative w-full" style={`aspect-ratio: ${project.imageAspect || '16/9'};`} transition:name={`${slug}-media`}>
               <img
                 src={project.image}
                 alt={project.titleEs}
