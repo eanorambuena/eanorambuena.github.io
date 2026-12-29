@@ -1,6 +1,6 @@
 ---
 // Header of a project page: its live site or, if there is none to show, a screenshot.
-const { slug, title, iframe, image, imageAspect = '16/9' } = Astro.props.project
+const { slug, title, iframe, image, imageAspect = '16/9', sandbox = 'allow-scripts allow-same-origin' } = Astro.props.project
 ---
 
 {(iframe || image) && (
@@ -11,7 +11,7 @@ const { slug, title, iframe, image, imageAspect = '16/9' } = Astro.props.project
         title={title.es}
         class="w-full h-full border-0"
         loading="lazy"
-        sandbox="allow-scripts allow-same-origin"
+        sandbox={sandbox}
         allow="geolocation 'none'"
         style="pointer-events: none;"
       />
