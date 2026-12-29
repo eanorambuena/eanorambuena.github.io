@@ -78,11 +78,11 @@ export default function AccessibilityMenu() {
   const triggerRef = useRef(null)
   const mobileTriggerRef = useRef(null)
   const [reduceMotion, setReduceMotion] = useState(() => {
-    if (typeof window !== 'undefined') return document.documentElement.classList.contains('reduce-motion')
+    if (typeof window !== 'undefined') return localStorage.getItem('portfolio-reduce-motion') === 'true'
     return false
   })
   const [highContrast, setHighContrast] = useState(() => {
-    if (typeof window !== 'undefined') return document.documentElement.classList.contains('high-contrast')
+    if (typeof window !== 'undefined') return localStorage.getItem('portfolio-high-contrast') === 'true'
     return false
   })
   const [fontSize, setFontSize] = useState(() => {
