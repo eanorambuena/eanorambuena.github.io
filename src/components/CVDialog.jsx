@@ -5,7 +5,7 @@ import Icon from './Icon.jsx'
 
 const CV_URL = '/cv.pdf'
 const CV_FILE_NAME = 'CV_Emmanuel_Norambuena.pdf'
-const LEADS_KEY = 'cv-leads'
+const LEAD_URL = 'https://norambuena.org/api/interes'
 const THANKS_MS = 1500
 
 const TEXTS = {
@@ -59,16 +59,12 @@ function downloadCV() {
   link.click()
 }
 
-// The answers stay in the visitor's browser: they are not sent anywhere.
-function saveLead({ email, service }) {
+// The Worker in cloudflare/dominio.js mails the answers to Emmanuel.
+// A text body with no-cors also works from github.io, and keepalive lets it finish if the page closes.
+// If it cannot be sent, the CV is downloaded anyway.
+function sendLead({ email, service }) {
   if (!email && !service) return
-  try {
-    const leads = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]')
-    leads.push({ email, service, date: new Date().toISOString() })
-    localStorage.setItem(LEADS_KEY, JSON.stringify(leads))
-  } catch {
-    // Without storage the CV is downloaded anyway.
-  }
+  fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ email, service }) }).catch(() => {})
 }
 
 function Thanks({ texts }) {
@@ -126,7 +122,7 @@ export default function CVDialog({ label }) {
   useEscape(open, close)
 
   const submit = () => {
-    saveLead(lead)
+    sendLead(lead)
     setSubmitted(true)
     downloadCV()
     setTimeout(() => {
