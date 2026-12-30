@@ -17,12 +17,12 @@ r = await ir('https://norambuena.org/', { method: 'POST', body: 'a' }); assert.e
 await ir('https://norambuena.org/waving/a.mp3', { headers: { range: 'bytes=0-9', cookie: 'c=1' } });
 assert.equal(visto.o.headers.get('range'), 'bytes=0-9'); assert.equal(visto.o.headers.get('cookie'), null);
 const enviados = [];
-const env = { LIMITE: { limit: async () => ({ success: true }) }, CORREO: { send: async (c) => enviados.push(c) } };
+const env = { DESTINO: 'yo@ejemplo.cl', LIMITE: { limit: async () => ({ success: true }) }, CORREO: { send: async (c) => enviados.push(c) } };
 const pedir = (body, origin = 'https://norambuena.org', e = env) =>
   w.fetch(new Request('https://norambuena.org/api/interes', { method: 'POST', body, headers: origin ? { origin } : {} }), e);
 const dato = JSON.stringify({ email: 'ana@ejemplo.cl', service: 'cloud' });
 assert.equal((await pedir(dato)).status, 204);
-assert.equal(enviados[0].to, 'emmanuel@norambuena.org'); assert.equal(enviados[0].replyTo, 'ana@ejemplo.cl');
+assert.equal(enviados[0].to, env.DESTINO); assert.equal(enviados[0].replyTo, 'ana@ejemplo.cl');
 assert.match(enviados[0].text, /ana@ejemplo\.cl[\s\S]*Cloud \/ DevOps/);
 assert.equal((await pedir(JSON.stringify({ service: 'other' }), 'https://eanorambuena.github.io')).status, 204);
 assert.equal(enviados[1].replyTo, undefined);
